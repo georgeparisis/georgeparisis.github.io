@@ -43,7 +43,7 @@ nav: true
 
 #### Conference and Workshop Papers
 [C45] M. Mazilu, J. Knowles, and G. Parisis, Olympus: A Modular Framework for Training Deployment-Ready Reinforcement Learning-Based Congestion Control, in Proc. of *IEEE INFOCOM*, 2027.
-<br>
+<br> 
 [C44] A. Valentine, M. Mazilu, J. Knowles, I. Wakeman and George Parisis, Emulation vs Simulation: A Case Study from Congestion Control Algorithms in Low Earth Orbit Satellite Networks, in Proc. of *MASCOTS*, 2026.
 <br>
 [C43] A. Salehin, G. Parisis, and L. Berthouze, Tempest: A GPU-Accelerated Engine for Streaming Temporal Random Walks, in Proc. of *ICPP*, 2026.
