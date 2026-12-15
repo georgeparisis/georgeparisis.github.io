@@ -14,7 +14,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       - name: Set up Ruby
         uses: ruby/setup-ruby@v1
@@ -38,6 +38,7 @@ jobs:
             year = {2026}
           }
           EOF
+
           cat > scholar-test.html <<'EOF'
           ---
           layout: null
@@ -49,4 +50,6 @@ jobs:
         run: bundle exec jekyll build --trace
 
       - name: Verify Scholar output
-        run: grep -i 'Scholar Build Verification' _site/scholar-test.html
+        run: |
+          cat _site/scholar-test.html
+          grep -i 'Scholar Build Verification' _site/scholar-test.html
