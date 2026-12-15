@@ -1,14 +1,17 @@
 ---
 ---
 <div class="paper-entry" id="paper-{{ key }}">
-[{{ key }}] {{ entry.byline | escape }}, {% if type == 'article' or entry.quoted %}“{{ entry.title | escape }}”{% else %}{{ entry.title | escape }}{% endif %}, {% if type == 'article' %}in{% elsif entry.quoted %}In Proceedings of{% else %}in Proc. of{% endif %} <em>{{ entry.venue | escape }}</em>, {{ entry.year }}.{% if entry.note %} <em>({{ entry.note | escape }})</em>{% endif %}{% if entry.rate %} (Acceptance rate <a href="{{ entry.ratesource }}" title="{{ entry.counts }} papers accepted">{{ entry.rate }}%</a>){% endif %}
+[{{ key }}] {{ entry.byline | escape }}, {% if type == 'article' or type == 'misc' or entry.quoted %}“{{ entry.title | escape }}”{% else %}{{ entry.title | escape }}{% endif %}, {% if type == 'article' %}in {% elsif type == 'misc' %}{% elsif entry.quoted %}In Proceedings of {% else %}in Proc. of {% endif %}<em>{{ entry.venue | escape }}</em>, {{ entry.year }}.{% if entry.note %} <em>({{ entry.note | escape }})</em>{% endif %}{% if entry.rate %} (Acceptance rate <a href="{{ entry.ratesource }}" title="{{ entry.counts }} papers accepted">{{ entry.rate }}%</a>){% endif %}
 <div class="paper-tools">
-{% if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">DOI</a> · {% endif %}{% if entry.pdf %}<a href="{{ entry.pdf | escape }}">PDF</a> · {% endif %}{% if entry.preprint %}<a href="{{ entry.preprint }}">Preprint</a> · {% endif %}{% if entry.code %}<a href="{{ entry.code }}">Code</a> · {% endif %}{% if entry.archiveurl %}<a href="{{ entry.archiveurl }}">Code &amp; data</a> · {% endif %}{% if entry.dataset %}<a href="{{ entry.dataset }}">Dataset</a> · {% endif %}<details><summary aria-label="BibTeX for {{ key }}">BibTeX</summary>
+{% if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">DOI</a> · {% endif %}{% if entry.pdf %}<a href="{{ entry.pdf | escape }}">PDF</a> · {% endif %}{% if entry.preprint %}{% if type == 'misc' %}<a href="{{ entry.preprint | replace: '/abs/', '/pdf/' }}">PDF</a> · {% else %}<a href="{{ entry.preprint }}">Preprint</a> · {% endif %}{% endif %}{% if entry.code %}<a href="{{ entry.code }}">Code</a> · {% endif %}{% if entry.archiveurl %}<a href="{{ entry.archiveurl }}">Code &amp; data</a> · {% endif %}{% if entry.dataset %}<a href="{{ entry.dataset }}">Dataset</a> · {% endif %}<details><summary aria-label="BibTeX for {{ key }}">BibTeX</summary>
 <pre>@{{ type }}&#123;{{ key }},
   author = &#123;{{ entry.author | escape }}&#125;,
   title = &#123;&#123;{{ entry.title | escape }}&#125;&#125;,
 {% if entry.journal %}  journal = &#123;{{ entry.journal | escape }}&#125;,
-{% else %}  booktitle = &#123;{{ entry.booktitle | escape }}&#125;,
+{% elsif entry.booktitle %}  booktitle = &#123;{{ entry.booktitle | escape }}&#125;,
+{% endif %}{% if entry.howpublished %}  howpublished = &#123;{{ entry.howpublished | escape }}&#125;,
+{% endif %}{% if entry.eprint %}  eprint = &#123;{{ entry.eprint }}&#125;,
+{% endif %}{% if entry.archivePrefix %}  archivePrefix = &#123;{{ entry.archivePrefix }}&#125;,
 {% endif %}{% if entry.volume %}  volume = &#123;{{ entry.volume }}&#125;,
 {% endif %}{% if entry.number %}  number = &#123;{{ entry.number }}&#125;,
 {% endif %}{% if entry.pages %}  pages = &#123;{{ entry.pages }}&#125;,
