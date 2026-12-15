@@ -19,6 +19,12 @@ nav: true
 @media print{.paper-list .paper-tools{display:none}}
 </style>
 
+<h4 id="preprints">Preprints</h4>
+
+<div class="paper-list">
+{% bibliography --template publication --query @misc[category=preprint] %}
+</div>
+
 <h4 id="journal-papers">Journal papers</h4>
 
 <div class="paper-list">
