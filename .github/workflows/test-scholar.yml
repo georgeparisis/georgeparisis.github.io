@@ -33,7 +33,7 @@ jobs:
           from collections import Counter
           bib = Path('_bibliography/papers.bib').read_text()
           page = Path('_site/publications/index.html').read_text()
-          keys = re.findall(r'(?im)^\s*@(article|inproceedings)\s*[{(]\s*([^,\s]+)\s*,', bib)
+          keys = re.findall(r'(?im)^\s*@(article|inproceedings|misc)\s*[{(]\s*([^,\s]+)\s*,', bib)
           expected = Counter(k for _, k in keys)
           if not expected or any(n != 1 for n in expected.values()):
               raise SystemExit('Missing bibliography or duplicate citation keys')
