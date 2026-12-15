@@ -1,9 +1,31 @@
 ---
 ---
+{%- capture github_icon -%}
+<svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49C3.78 14.13 3.31 12.73 3.31 12.73c-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.72 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.77-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.84c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.74-3.65 3.94.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>
+{%- endcapture -%}
+{%- capture pdf_icon -%}
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5 2h9l5 5v15H5zM14 2v6h5M12 10v8m-4-4 4 4 4-4"/></svg>
+{%- endcapture -%}
 <div class="paper-entry" id="paper-{{ key }}">
-[{{ key }}] {{ entry.byline | escape }}, {% if type == 'article' or type == 'misc' or entry.quoted %}“{{ entry.title | escape }}”{% else %}{{ entry.title | escape }}{% endif %}, {% if type == 'article' %}in {% elsif type == 'misc' %}{% elsif entry.quoted %}In Proceedings of {% else %}in Proc. of {% endif %}<em>{{ entry.venue | escape }}</em>, {{ entry.year }}.{% if entry.note %} <em>({{ entry.note | escape }})</em>{% endif %}{% if entry.rate %} (Acceptance rate <a href="{{ entry.ratesource }}" title="{{ entry.counts }} papers accepted">{{ entry.rate }}%</a>){% endif %}
+[{{ key }}] {{ entry.byline | escape }}, {% if type == 'article' or type == 'misc' or entry.quoted %}“{{ entry.title | escape }}”{% else %}{{ entry.title | escape }}{% endif %}, {% if type == 'article' %}in {% elsif type == 'misc' %}{% elsif entry.quoted %}In Proceedings of {% else %}in Proc. of {% endif %}<em>{{ entry.venue | escape }}</em>, {{ entry.year }}.{% if entry.note %} <em>({{ entry.note | escape }})</em>{% endif %}{% if entry.rate %} (Acceptance rate <a href="{{ entry.ratesource | escape }}" title="{{ entry.counts | escape }} papers accepted">{{ entry.rate }}%</a>){% endif %}
 <div class="paper-tools">
-{% if entry.doi %}<a href="https://doi.org/{{ entry.doi }}">DOI</a> · {% endif %}{% if entry.pdf %}<a href="{{ entry.pdf | escape }}">PDF</a> · {% endif %}{% if entry.preprint %}{% if type == 'misc' %}<a href="{{ entry.preprint | replace: '/abs/', '/pdf/' }}">PDF</a> · {% else %}<a href="{{ entry.preprint }}">Preprint</a> · {% endif %}{% endif %}{% if entry.code %}<a href="{{ entry.code }}">Code</a> · {% endif %}{% if entry.archiveurl %}<a href="{{ entry.archiveurl }}">Code &amp; data</a> · {% endif %}{% if entry.dataset %}<a href="{{ entry.dataset }}">Dataset</a> · {% endif %}<details><summary aria-label="BibTeX for {{ key }}">BibTeX</summary>
+{% if entry.doi %}<a href="https://doi.org/{{ entry.doi | escape }}"><i class="ai ai-doi" aria-hidden="true"></i>DOI</a> · {% endif %}
+{% if entry.pdf %}<a href="{{ entry.pdf | escape }}">{{ pdf_icon }}PDF</a> · {% endif %}
+{% if entry.preprint %}
+  {% if type == 'misc' %}
+    {% unless entry.pdf %}<a href="{{ entry.preprint | replace: '/abs/', '/pdf/' | escape }}">{{ pdf_icon }}PDF</a> · {% endunless %}
+  {% else %}
+    <a href="{{ entry.preprint | escape }}">{% if entry.preprint contains 'arxiv.org/' %}<i class="ai ai-arxiv" aria-hidden="true"></i>{% endif %}Preprint</a> ·
+  {% endif %}
+{% endif %}
+{% assign fields = 'code,archiveurl,dataset' | split: ',' %}
+{% for field in fields %}
+  {% assign link = entry[field] %}
+  {% if link %}
+    <a href="{{ link | escape }}">{% if link contains '://github.com/' %}{{ github_icon }}{% elsif link contains '://figshare.com/' or link contains '.figshare.com/' %}<i class="ai ai-figshare" aria-hidden="true"></i>{% endif %}{% if field == 'code' %}Code{% elsif field == 'archiveurl' %}Code &amp; data{% else %}Dataset{% endif %}</a> ·
+  {% endif %}
+{% endfor %}
+<details><summary aria-label="BibTeX for {{ key }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h8v8l-5 7H3l4-7H3zm11 0h8v8l-5 7h-3l4-7h-4z"/></svg>BibTeX</summary>
 <pre>@{{ type }}&#123;{{ key }},
   author = &#123;{{ entry.author | escape }}&#125;,
   title = &#123;&#123;{{ entry.title | escape }}&#125;&#125;,
@@ -11,7 +33,7 @@
 {% elsif entry.booktitle %}  booktitle = &#123;{{ entry.booktitle | escape }}&#125;,
 {% endif %}{% if entry.howpublished %}  howpublished = &#123;{{ entry.howpublished | escape }}&#125;,
 {% endif %}{% if entry.eprint %}  eprint = &#123;{{ entry.eprint }}&#125;,
-{% endif %}{% if entry.archivePrefix %}  archivePrefix = &#123;{{ entry.archivePrefix }}&#125;,
+{% endif %}{% assign prefix = entry.archivePrefix | default: entry.archiveprefix %}{% if prefix %}  archivePrefix = &#123;{{ prefix }}&#125;,
 {% endif %}{% if entry.volume %}  volume = &#123;{{ entry.volume }}&#125;,
 {% endif %}{% if entry.number %}  number = &#123;{{ entry.number }}&#125;,
 {% endif %}{% if entry.pages %}  pages = &#123;{{ entry.pages }}&#125;,
