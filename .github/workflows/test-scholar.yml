@@ -1,9 +1,8 @@
-name: Test Jekyll Scholar
-
+name: Build and deploy Jekyll Scholar
 on:
   push:
-    branches:
-      - jekyll-scholar
+    branches: [jekyll-scholar, master]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -11,13 +10,9 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v6
-
-      - name: Set up Ruby
-        uses: ruby/setup-ruby@v1
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
         with:
           ruby-version: '3.2'
 
@@ -30,46 +25,44 @@ jobs:
       - name: Build website
         run: bundle exec jekyll build --trace
 
-      - name: Upload website preview
-        uses: actions/upload-artifact@v7
-        with:
-          name: website-preview
-          path: _site/
-          retention-days: 7
-          if-no-files-found: error
-
-      - name: Verify actual publications
+      - name: Verify publications and BibTeX controls
         run: |
           python3 - <<'PY'
-          from pathlib import Path
           import re
-
-          page = Path("_site/publications/index.html")
-          assert page.exists(), "Publications page missing"
-
-          html = page.read_text(encoding="utf-8")
-
-          journals = re.findall(r'id="paper-(J\d+)"', html)
-          conferences = re.findall(r'id="paper-(C\d+)"', html)
-          bibtex = re.findall(r'aria-label="BibTeX for ([JC]\d+)"', html)
-
-          print("Journal papers:", len(journals))
-          print("Conference papers:", len(conferences))
-          print("Total papers:", len(journals) + len(conferences))
-          print("BibTeX buttons:", len(bibtex))
-          print("DOI links:", html.count("https://doi.org/"))
-          print("PDF links:", html.count(">PDF</a>"))
-          print("Code links:", html.count(">Code</a>"))
-
-          expected_j = {f"J{i}" for i in range(1, 17)}
-          expected_c = {f"C{i}" for i in range(1, 46)}
-
-          assert len(journals) == 16, "Incorrect journal count"
-          assert len(conferences) == 45, "Incorrect conference count"
-          assert set(journals) == expected_j, "Incorrect journal IDs"
-          assert set(conferences) == expected_c, "Incorrect conference IDs"
-          assert len(bibtex) == 61, "Incorrect BibTeX button count"
-          assert set(bibtex) == expected_j | expected_c, "Missing BibTeX IDs"
-
-          print("All 61 publications and BibTeX controls found.")
+          from pathlib import Path
+          from collections import Counter
+          bib = Path('_bibliography/papers.bib').read_text()
+          page = Path('_site/publications/index.html').read_text()
+          keys = re.findall(r'(?im)^\s*@(article|inproceedings)\s*[{(]\s*([^,\s]+)\s*,', bib)
+          expected = Counter(k for _, k in keys)
+          if not expected or any(n != 1 for n in expected.values()):
+              raise SystemExit('Missing bibliography or duplicate citation keys')
+          for label, pattern in [('entries', r'id="paper-([^"]+)"'),
+                                 ('controls', r'aria-label="BibTeX for ([^"]+)"')]:
+              actual = Counter(re.findall(pattern, page))
+              if actual != expected:
+                  raise SystemExit(f'{label}: missing {expected-actual}, extra {actual-expected}')
+          print(f'Validated {len(expected)} publications and BibTeX controls')
           PY
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    concurrency:
+      group: github-pages
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
