@@ -27,44 +27,49 @@ jobs:
           rm -f Gemfile.lock
           bundle install
 
-      - name: Create Scholar test bibliography
-        run: |
-          mkdir -p _bibliography
-          cat > _bibliography/test.bib <<'EOF'
-          @article{scholartest,
-            author = {Example, Alex},
-            title = {Scholar Build Verification},
-            journal = {Test Journal},
-            year = {2026}
-          }
-          EOF
-
-      - name: Create Scholar test template
-        run: |
-          mkdir -p _layouts
-          cat > _layouts/scholartest.html <<'EOF'
-          ---
-          ---
-          <div class="publication">
-            {{ entry.title }}
-            {{ entry.year }}
-            {{ reference }}
-          </div>
-          EOF
-
-      - name: Create Scholar test page
-        run: |
-          cat > scholar-test.html <<'EOF'
-          ---
-          layout: null
-          ---
-          {% bibliography --file test --template scholartest %}
-          EOF
-
       - name: Build website
         run: bundle exec jekyll build --trace
 
-      - name: Verify Scholar output
+      - name: Upload website preview
+        uses: actions/upload-artifact@v7
+        with:
+          name: website-preview
+          path: _site/
+          retention-days: 7
+          if-no-files-found: error
+
+      - name: Verify actual publications
         run: |
-          cat _site/scholar-test.html
-          grep -i 'Scholar Build Verification' _site/scholar-test.html
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          page = Path("_site/publications/index.html")
+          assert page.exists(), "Publications page missing"
+
+          html = page.read_text(encoding="utf-8")
+
+          journals = re.findall(r'id="paper-(J\d+)"', html)
+          conferences = re.findall(r'id="paper-(C\d+)"', html)
+          bibtex = re.findall(r'aria-label="BibTeX for ([JC]\d+)"', html)
+
+          print("Journal papers:", len(journals))
+          print("Conference papers:", len(conferences))
+          print("Total papers:", len(journals) + len(conferences))
+          print("BibTeX buttons:", len(bibtex))
+          print("DOI links:", html.count("https://doi.org/"))
+          print("PDF links:", html.count(">PDF</a>"))
+          print("Code links:", html.count(">Code</a>"))
+
+          expected_j = {f"J{i}" for i in range(1, 17)}
+          expected_c = {f"C{i}" for i in range(1, 46)}
+
+          assert len(journals) == 16, "Incorrect journal count"
+          assert len(conferences) == 45, "Incorrect conference count"
+          assert set(journals) == expected_j, "Incorrect journal IDs"
+          assert set(conferences) == expected_c, "Incorrect conference IDs"
+          assert len(bibtex) == 61, "Incorrect BibTeX button count"
+          assert set(bibtex) == expected_j | expected_c, "Missing BibTeX IDs"
+
+          print("All 61 publications and BibTeX controls found.")
+          PY
