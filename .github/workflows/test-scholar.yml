@@ -27,7 +27,7 @@ jobs:
           rm -f Gemfile.lock
           bundle install
 
-      - name: Test Scholar bibliography
+      - name: Create Scholar test bibliography
         run: |
           mkdir -p _bibliography
           cat > _bibliography/test.bib <<'EOF'
@@ -39,11 +39,26 @@ jobs:
           }
           EOF
 
+      - name: Create Scholar test template
+        run: |
+          mkdir -p _layouts
+          cat > _layouts/scholartest.html <<'EOF'
+          ---
+          ---
+          <div class="publication">
+            {{ entry.title }}
+            {{ entry.year }}
+            {{ reference }}
+          </div>
+          EOF
+
+      - name: Create Scholar test page
+        run: |
           cat > scholar-test.html <<'EOF'
           ---
           layout: null
           ---
-          {% bibliography --file test --template none %}
+          {% bibliography --file test --template scholartest %}
           EOF
 
       - name: Build website
