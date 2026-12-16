@@ -8,3 +8,26 @@
   "layout",
   "base"
 ;
+
+// Selective text justification on desktop
+@media (min-width: 769px) {
+
+  // Homepage biography
+  .post article > .row > .col > p {
+    text-align: justify;
+    hyphens: none;
+  }
+
+  // Research projects
+  .post article > #research-projects-as-pi-or-co-pi ~ p {
+    text-align: justify;
+    hyphens: none;
+  }
+
+  // Teaching
+  .post article > #school-of-engineering-and-informatics-university-of-sussex ~ p {
+    text-align: justify;
+    hyphens: none;
+  }
+
+}
