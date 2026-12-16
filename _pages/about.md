@@ -33,6 +33,6 @@ I lead the packets research lab at the University of Sussex. My work spans five 
 
 ## PhD supervision
 
-I welcome enquiries from prospective PhD students interested in computer networks. Scholarships are sometimes available.
+I welcome enquiries from prospective PhD students interested in computer networks. Studentships are sometimes available so please do email me if you are interested in pursuing a PhD with me as the supervisor.
 
 [Apply to Sussex ↗](https://www.sussex.ac.uk/study/apply){: .iv-apply }
