@@ -1,0 +1,36 @@
+---
+layout: default
+---
+<div class="iv-home">
+  <aside class="iv-profile" aria-label="Profile">
+    <img src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="{{ site.title | escape }}" width="500" height="500">
+    <h1>{{ site.title | escape }}</h1>
+    <div class="iv-role">{{ page.profile.role | escape }}</div>
+    <div class="iv-job">{{ page.profile.position | escape }}<br>{{ page.profile.institution | escape }}</div>
+    <div class="iv-social">
+      {% if site.email %}<a href="mailto:{{ site.email | encode_email }}" aria-label="Email" title="Email"><i aria-hidden="true" class="fas fa-envelope"></i></a>{% endif %}
+      {% if site.scholar_userid %}<a href="https://scholar.google.com/citations?user={{ site.scholar_userid | escape }}" aria-label="Google Scholar" title="Google Scholar"><i aria-hidden="true" class="ai ai-google-scholar"></i></a>{% endif %}
+      {% if site.orcid_id %}<a href="https://orcid.org/{{ site.orcid_id | escape }}" aria-label="ORCID" title="ORCID"><i aria-hidden="true" class="ai ai-orcid"></i></a>{% endif %}
+      {% if site.linkedin_username %}<a href="https://www.linkedin.com/in/{{ site.linkedin_username | escape }}" aria-label="LinkedIn" title="LinkedIn"><i aria-hidden="true" class="fab fa-linkedin"></i></a>{% endif %}
+    </div>
+    <div class="iv-links"><a href="{{ page.profile.lab_url }}">packets lab ↗</a><a href="{{ page.profile.university_url }}">University profile ↗</a></div>
+    <address>{{ page.profile.office | escape }}<br>{{ page.profile.institution | escape }}<br>{{ page.profile.postcode | escape }}</address>
+  </aside>
+  <div class="iv-bio">
+    {{ content }}
+    {% if page.news %}
+      {% assign announcements = site.news | where: "paper_news", true | sort: "date" | reverse %}
+      {% assign limit_count = page.news_limit | default: 5 %}
+      {% if announcements.size > 0 %}
+      <section aria-labelledby="news" class="iv-news">
+        <h2 id="news">News</h2>
+        {% for item in announcements %}
+          {% if forloop.index0 == limit_count %}<details><summary>Earlier announcements</summary>{% endif %}
+          <a class="iv-event" href="{% if item.external_url %}{{ item.external_url | escape }}{% else %}{{ item.url | relative_url }}{% endif %}"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %-d, %Y" }}</time><span>{{ item.title | escape }}</span></a>
+        {% endfor %}
+        {% if announcements.size > limit_count %}</details>{% endif %}
+      </section>
+      {% endif %}
+    {% endif %}
+  </div>
+</div>

@@ -1,34 +1,39 @@
 ---
-layout: about
+layout: ivory
 title: about
 permalink: /
-description: Professor of Computer Networks. <br> Head of School of Engineering and Informatics. <br> <a href="https://packets-lab.github.io/" target="_blank">packets</a> lab lead.
-
 profile:
-  align: right
   image: gp.jpg
-  address: >
-    <p>Room 2R301, Chichester Building</p>
-    <p>School of Engineering and Informatics</p>
-    <p>University of Sussex</p>
-    <p>BN1 9RH, UK</p>
-
+  role: Professor of Computer Networks
+  position: Head of the School of Engineering and Informatics
+  institution: University of Sussex
+  office: Room 2R301, Chichester Building
+  postcode: Brighton BN1 9RH, UK
+  university_url: https://profiles.sussex.ac.uk/p334868-george-parisis
+  lab_url: https://packets-lab.github.io/
+topics:
+  - Network protocol design
+  - Network management
+  - Network verification
+  - Opportunistic networks
+  - Information-centric networks
 news: true
 news_limit: 5
-social: true
 ---
+## Background
 
-I was born in Athens and grew up in a small town called [Nafplio](https://en.wikipedia.org/wiki/Nafplio){:target="_blank"}. I received my Ph.D from the Department of Informatics, Athens University of Economics and Business, in June 2009. Before joining Sussex as a Lecturer in 2013, I was a Research Associate at the Computer Laboratory, University of Cambridge.
+I joined the University of Sussex in 2013 after working as a Research Associate at the Computer Laboratory, University of Cambridge. I received my PhD from the Athens University of Economics and Business in 2009.
 
-I am a Professor of Computer Networks at the School of Engineering and Informatics, University of Sussex. My University profile is [here](https://profiles.sussex.ac.uk/p334868-george-parisis){:target="_blank"}.
+## Research
 
-My research is in the following research areas:
+I lead the [packets research lab]({{ page.profile.lab_url }}) at the University of Sussex. My work spans five areas of computer networking.
 
-* network protocol design
-* network management
-* network verification
-* opportunistic networks
-* information-centric networks
+<ul class="iv-topics">
+{% for topic in page.topics %}<li>{{ topic | escape }}</li>
+{% endfor %}</ul>
 
-I am always interested in supervising talented students who want to do a PhD at the University of Sussex ([Brighton](https://www.visitbrighton.com/){:target="_blank"} is also an excellent place to live). We sometimes offer scholarships to exceptional students. Feel free to send me unofficial enquiries about PhD topics but you need to officially apply [here](https://www.sussex.ac.uk/study/apply){:target="_blank"}.
+## PhD supervision
 
+I welcome enquiries from prospective PhD students interested in computer networks. Scholarships are sometimes available.
+
+[Apply to Sussex ↗](https://www.sussex.ac.uk/study/apply){: .iv-apply }

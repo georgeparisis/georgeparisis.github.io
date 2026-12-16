@@ -1,0 +1,69 @@
+body.ivory {
+  --ink:#302a1c; --link:#805600; --rule:#96762538; --serif:"Bitstream Charter",Georgia,serif;
+  margin:0; padding:0; background:#fffdf6; color:var(--ink);
+  font:400 16px/1.6 Inter,Arial,sans-serif;
+}
+.ivory *, .ivory *::before, .ivory *::after {box-sizing:border-box}
+.ivory a, .ivory summary {color:var(--link);cursor:pointer;text-decoration:none}
+.ivory a:hover, .ivory summary:hover {color:#694500;text-decoration:underline;text-underline-offset:3px}
+.ivory :focus-visible {outline:2px solid var(--link);outline-offset:3px}
+.iv-skip {position:absolute;left:-9999px}
+.iv-skip:focus {left:1em;top:1em;background:white;padding:.4em;z-index:10}
+.iv-header,.iv-main {width:90%;max-width:1080px;margin:auto}
+.iv-header,.iv-header nav {display:flex;align-items:center}
+.iv-header {min-height:78px;justify-content:space-between;border-bottom:1px solid var(--rule)}
+.iv-header strong,.iv-header .iv-brand {font-weight:700;color:inherit}
+.iv-header nav {gap:30px;font-size:14px;flex-wrap:wrap}
+.iv-header nav a {color:inherit;padding:5px 0}
+.iv-header nav [aria-current] {color:var(--link);font-weight:600;border-bottom:2px solid #d8a618}
+.iv-main {padding:44px 0 60px;overflow-wrap:anywhere}
+.iv-main h1,.iv-main h2,.iv-main h3,.iv-main h4,.iv-main h5 {
+  font:400 34px/1.13 var(--serif);letter-spacing:-.035em;color:var(--ink);margin:0 0 18px;
+}
+.iv-main h1 {font-size:44px}
+.iv-main h4,.iv-main h5 {font-size:28px;margin-top:32px}
+.iv-main .post-title::first-letter {text-transform:uppercase}
+.iv-main .post p {line-height:1.7;margin-bottom:1.3rem}
+.iv-main .paper-list .paper-entry {border-top:1px solid var(--rule);padding:14px 0;margin:0}
+.iv-main .paper-tools {margin-top:5px;color:var(--link)}
+.iv-main .paper-tools pre {background:#fff4ce;padding:12px;color:var(--ink)}
+.iv-home {display:grid;grid-template-columns:290px minmax(0,1fr);gap:65px}
+.iv-profile {border-right:1px solid #90702530;padding-right:38px}
+.iv-profile img {width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:8px}
+.iv-profile h1 {font-size:39px;margin:23px 0 10px}
+.iv-role {color:var(--link);font-weight:550;margin-bottom:8px}
+.iv-job,.iv-links,.iv-profile address,.iv-apply,.iv-news summary {font-size:14px}
+.iv-profile address {font-style:normal;line-height:1.55;color:#62583f;margin-top:17px}
+.iv-social {display:flex;gap:7px;margin:12px 0 0 -10px;clear:both}
+.iv-social a {display:grid;place-items:center;width:44px;height:44px;font-size:23px;border-radius:50%}
+.iv-social a:hover,.iv-social a:focus-visible {background:#fff0bf;text-decoration:none}
+.iv-links {display:grid;gap:8px;padding:18px 0;border-block:1px solid #96762550;margin-top:10px}
+.iv-links,.iv-apply,.iv-news summary {font-weight:550}
+.iv-bio p {margin:14px 0;line-height:1.68;text-align:justify}
+.iv-bio h2:not(:first-child),.iv-news {margin-top:30px}
+.iv-topics {display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 32px;padding:0;list-style:none}
+.iv-topics li {font-size:14px;color:#674900;background:#fff4ce;padding:6px 12px;border-radius:20px}
+.iv-event {display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:baseline;padding:13px 0;border-top:1px solid var(--rule);font-size:15px}
+.iv-event time {font-size:13px;color:#6d6149;font-variant-numeric:tabular-nums}
+.iv-news summary {display:list-item;margin:16px 0}
+@media(max-width:850px){
+  body.ivory {font-size:15px}
+  .iv-header {display:block;padding:18px 0}
+  .iv-header nav {gap:5px 10px;justify-content:space-between;font-size:12px;margin-top:10px}
+  .iv-main {padding-top:24px}
+  .iv-home {display:block}
+  .iv-profile {border:0;padding:0;margin-bottom:30px}
+  .iv-profile img {float:left;width:104px;margin:0 16px 12px 0}
+  .iv-profile h1 {font-size:clamp(25px,8.1vw,36px);margin-top:0}
+  .iv-job {clear:both}
+  .iv-links {display:flex;gap:15px;flex-wrap:wrap;padding:12px 0}
+  .iv-profile address {font-size:13px}
+  .iv-bio p {text-align:left}
+  .iv-main h2,.iv-main h4,.iv-main h5 {font-size:24px}
+  .iv-event,.iv-event time {display:block}
+}
+@media(max-width:360px){.iv-profile img{width:80px}.iv-header nav{column-gap:6px}}
+@media(max-width:480px){
+  .iv-header nav {column-gap:0;font-size:clamp(10.5px,3.04vw,12px)}
+  .iv-header nav a {display:inline-flex;align-items:center;min-height:40px}
+}
