@@ -13,7 +13,8 @@ profile:
     <p>University of Sussex</p>
     <p>BN1 9RH, UK</p>
 
-news: false
+news: true
+news_limit: 5
 social: true
 ---
 
