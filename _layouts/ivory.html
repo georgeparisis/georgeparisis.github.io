@@ -13,7 +13,7 @@ layout: default
       {% if site.orcid_id %}<a href="https://orcid.org/{{ site.orcid_id | escape }}" aria-label="ORCID" title="ORCID"><i aria-hidden="true" class="ai ai-orcid"></i></a>{% endif %}
       {% if site.linkedin_username %}<a href="https://www.linkedin.com/in/{{ site.linkedin_username | escape }}" aria-label="LinkedIn" title="LinkedIn"><i aria-hidden="true" class="fab fa-linkedin"></i></a>{% endif %}
     </div>
-    <div class="iv-links"><a href="{{ page.profile.lab_url }}">packets lab ↗</a><a href="{{ page.profile.university_url }}">University profile ↗</a></div>
+    <div class="iv-links"><a href="{{ page.profile.university_url }}">University profile ↗</a></div>
     <address>{{ page.profile.office | escape }}<br>{{ page.profile.institution | escape }}<br>{{ page.profile.postcode | escape }}</address>
   </aside>
   <div class="iv-bio">
@@ -26,7 +26,7 @@ layout: default
         <h2 id="news">News</h2>
         {% for item in announcements %}
           {% if forloop.index0 == limit_count %}<details><summary>Earlier announcements</summary>{% endif %}
-          <a class="iv-event" href="{% if item.external_url %}{{ item.external_url | escape }}{% else %}{{ item.url | relative_url }}{% endif %}"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %-d, %Y" }}</time><span>{{ item.title | escape }}</span></a>
+          <a class="iv-event" href="{{ item.url | relative_url }}"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %-d, %Y" }}</time><span>{{ item.title | escape }}</span></a>
         {% endfor %}
         {% if announcements.size > limit_count %}</details>{% endif %}
       </section>

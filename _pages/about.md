@@ -10,7 +10,6 @@ profile:
   office: Room 2R301, Chichester Building
   postcode: Brighton BN1 9RH, UK
   university_url: https://profiles.sussex.ac.uk/p334868-george-parisis
-  lab_url: https://packets-lab.github.io/
 topics:
   - Network protocol design
   - Network management
@@ -26,7 +25,7 @@ I joined the University of Sussex in 2013 after working as a Research Associate 
 
 ## Research
 
-I lead the [packets research lab]({{ page.profile.lab_url }}) at the University of Sussex. My work spans five areas of computer networking.
+I lead the packets research lab at the University of Sussex. My work spans five areas of computer networking.
 
 <ul class="iv-topics">
 {% for topic in page.topics %}<li>{{ topic | escape }}</li>
