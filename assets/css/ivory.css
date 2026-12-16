@@ -67,3 +67,8 @@ body.ivory {
   .iv-header nav {column-gap:0;font-size:clamp(10.5px,3.04vw,12px)}
   .iv-header nav a {display:inline-flex;align-items:center;min-height:40px}
 }
+
+@media (max-width: 375px) {
+  .iv-header nav { max-width: 280px; margin-inline: auto; justify-content: center; gap: 0 16px; font-size: 13px; }
+  .iv-header nav a { padding-inline: 3px; }
+}
