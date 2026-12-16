@@ -7,7 +7,7 @@ profile:
   role: Professor of Computer Networks
   position: Head of the School of Engineering and Informatics
   institution: University of Sussex
-  office: Room 2R301, Chichester Building
+  office: Room C1-011, Chichester Building
   postcode: Brighton BN1 9RH, UK
   university_url: https://profiles.sussex.ac.uk/p334868-george-parisis
 topics:
