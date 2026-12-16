@@ -31,3 +31,35 @@
   }
 
 }
+
+// Homepage portrait and address
+.post .profile .address {
+  font: inherit;
+  line-height: 1.5;
+  margin-top: 12px;
+}
+
+@media (min-width: 992px) {
+  .post .profile {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    margin: 4px 0 1rem;
+  }
+
+  .post .profile img {
+    height: 0;
+    min-height: 100%;
+    object-position: center 32%;
+  }
+}
+
+@media (max-width: 767px) {
+  .post .profile {
+    flex: 0 0 100%;
+    max-width: 100%;
+  }
+
+  .post .profile img {
+    max-width: 280px;
+  }
+}
