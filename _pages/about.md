@@ -25,7 +25,7 @@ I joined the University of Sussex in 2013 after working as a Research Associate 
 
 ## Research
 
-I lead the packets research lab at the University of Sussex. My work spans five areas of computer networking.
+I lead the [packets research lab](https://packets-lab.github.io/) at the University of Sussex. My work spans five areas of computer networking.
 
 <ul class="iv-topics">
 {% for topic in page.topics %}<li>{{ topic | escape }}</li>
