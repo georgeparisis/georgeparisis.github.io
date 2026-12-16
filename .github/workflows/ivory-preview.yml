@@ -1,0 +1,74 @@
+name: Preview ivory design
+on:
+  push:
+    branches: [ivory-preview]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2'
+
+      - name: Disable analytics in the preview workspace
+        run: |
+          sed -i '1,/<meta charset=/{ /<meta charset=/!d; }' _includes/head.html
+          sed -i 's/^google_analytics:.*/google_analytics: false/' _config.yml
+
+      - name: Prepare dependencies
+        run: |
+          sed -i '/github-pages/d' Gemfile
+          rm -f Gemfile.lock
+          bundle install
+
+      - name: Build website
+        run: bundle exec jekyll build --trace
+
+      - name: Verify publications and BibTeX controls
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          from collections import Counter
+          bib = Path('_bibliography/papers.bib').read_text()
+          page = Path('_site/publications/index.html').read_text()
+          keys = re.findall(r'(?im)^\s*@(article|inproceedings|misc)\s*[{(]\s*([^,\s]+)\s*,', bib)
+          expected = Counter(k for _, k in keys)
+          if not expected or any(n != 1 for n in expected.values()):
+              raise SystemExit('Missing bibliography or duplicate citation keys')
+          for label, pattern in [('entries', r'id="paper-([^"]+)"'),
+                                 ('controls', r'aria-label="BibTeX for ([^"]+)"')]:
+              actual = Counter(re.findall(pattern, page))
+              if actual != expected:
+                  raise SystemExit(f'{label}: missing {expected-actual}, extra {actual-expected}')
+          print(f'Validated {len(expected)} publications and BibTeX controls')
+          PY
+
+      - name: Check homepage, archive and navigation
+        run: |
+          python3 - <<'PYTHON'
+          from pathlib import Path
+          import re
+          root = Path('_site')
+          home = (root/'index.html').read_text()
+          assert (root/'assets/css/ivory.css').is_file()
+          assert (root/'assets/img/gp.jpg').is_file()
+          assert home.count('class="iv-event"') >= 33
+          assert 'Earlier announcements' in home
+          assert home.count('class="iv-topics"') == 1
+          headings = re.findall(r'<h2[^>]*>([^<]*)</h2>',home)
+          assert headings == ['Background','Research','PhD supervision','News'], headings
+          for path in ['', 'projects', 'publications', 'supervisions', 'teaching']:
+              html = (root/path/'index.html').read_text()
+              assert 'ivory.css' in html and 'aria-current="page"' in html, path
+          PYTHON
+      - name: Save build output for review
+        uses: actions/upload-artifact@v7
+        with:
+          name: ivory-preview
+          path: _site/
+          retention-days: 7
+          if-no-files-found: error
