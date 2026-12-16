@@ -23,6 +23,39 @@ news_limit: 5
 
 I joined the University of Sussex as a Lecturer in Computer Science in 2013. I became Senior Lecturer in 2018, Reader in Computer Science in 2020 and Professor of Computer Networks in 2022. Before joining Sussex, I was a Research Associate at the University of Cambridge Computer Laboratory. I received my PhD from the Athens University of Economics and Business in 2009.
 
+## Research
+
+I lead the [packets research lab](https://packets-lab.github.io/) at the University of Sussex. My work spans five areas of computer networking.
+
+<ul class="iv-topics">
+{% for topic in page.topics %}<li>{{ topic | escape }}</li>
+{% endfor %}</ul>
+
+<style>
+#selected-publications .pick{display:block;padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.42;font-weight:550;color:#29251b;text-align:left}
+#selected-publications .pick:hover{color:var(--link)}
+#selected-publications .pick span{display:block;margin-top:4px;color:var(--link);font-size:13px;font-weight:500}
+#selected-publications summary,#selected-publications .all{display:list-item;font-size:14px;font-weight:550;color:var(--link);cursor:pointer;margin:14px 0}
+#selected-publications .all{display:inline-block;margin:0}
+#selected-publications details[open] {margin-bottom:14px}
+@media(max-width:600px){#selected-publications .pick{font-size:15px}}
+#selected-publications .bibliography,#selected-publications .bibliography li{list-style:none;margin:0;padding:0}
+</style>
+
+{% capture additional %}{% bibliography --template selected-paper --query @*[selected=true,booktitle!=IEEE INFOCOM,booktitle!=INFOCOM,journal!=IEEE/ACM Transactions on Networking,journal!=IEEE Transactions on Networking] %}{% endcapture %}
+{% assign additional_count = additional | split: 'class="pick"' | size | minus: 1 %}
+<section id="selected-publications" aria-labelledby="selected-heading">
+<h2 id="selected-heading">Selected publications</h2>
+{% bibliography --template selected-paper --query @article[journal=IEEE/ACM Transactions on Networking || journal=IEEE Transactions on Networking] || @inproceedings[booktitle=IEEE INFOCOM || booktitle=INFOCOM] %}
+{% if additional_count > 0 %}
+<details>
+<summary>More selected publications ({{ additional_count }})</summary>
+{{ additional }}
+</details>
+{% endif %}
+<a class="all" href="{{ '/publications/' | relative_url }}">View all publications →</a>
+</section>
+
 ## Academic leadership
 
 <style>
@@ -40,14 +73,6 @@ I joined the University of Sussex as a Lecturer in Computer Science in 2013. I b
   <li><span>2024–2025</span><div>Head of the Department of Informatics</div></li>
   <li><span>2021–2024</span><div>Director of Research and Knowledge Exchange<br><small>School of Engineering and Informatics</small></div></li>
 </ol>
-
-## Research
-
-I lead the [packets research lab](https://packets-lab.github.io/) at the University of Sussex. My work spans five areas of computer networking.
-
-<ul class="iv-topics">
-{% for topic in page.topics %}<li>{{ topic | escape }}</li>
-{% endfor %}</ul>
 
 ## PhD supervision
 
