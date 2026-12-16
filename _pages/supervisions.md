@@ -7,24 +7,24 @@ nav: true
 ---
 
 #### associates
-2024 - 2025: Giles Winchester, Rethinking large-scale network management through the lens of neuroscience.
+2024 - 2025: [Giles Winchester](https://uk.linkedin.com/in/giles-winchester-912625189){:target="_blank" rel="noopener"}, Rethinking large-scale network management through the lens of neuroscience.
 <br>
-2022 - 2024: Nick Toomey, Developing an industry 4.0-ready system for real-time management and monitoring of motor controllers.
+2022 - 2024: [Nick Toomey](https://www.linkedin.com/search/results/people/?keywords=Nick%20Toomey%20Sprint%20Electric "Search LinkedIn for Nick Toomey at Sprint Electric"){:target="_blank" rel="noopener"}, Developing an industry 4.0-ready system for real-time management and monitoring of motor controllers.
 <br>
 2023 - 2024: Russel Waller, Rethinking the management of large-scale networks through the lens of neuroscience.
 <br>
 2018 - 2021: [Shahriar Etemadi Tajbakhsh](https://uk.linkedin.com/in/shahriar-etemadi-tajbakhsh-471ba5b0){:target="_blank"}, Efficient and scalable computation of metrics for logical and physical IT infrastructure networks.
 
 #### PhD students
-2024 - present: Mihai Mazilu, Computer-generated congestion control algorithms.
+2024 - present: [Mihai Mazilu](https://uk.linkedin.com/in/mihai-mazilu-263327252){:target="_blank" rel="noopener"}, Computer-generated congestion control algorithms.
 <br>
-2024 - present: Ashfaq Salehin,  Next-generation network management (with Prof Berthouze).
+2024 - present: [Ashfaq Salehin](https://uk.linkedin.com/in/ashfaq-salehin){:target="_blank" rel="noopener"},  Next-generation network management (with Prof Berthouze).
 <br>
-2022 - present: [Aiden Valentine](https://profiles.sussex.ac.uk/p433938-aiden-valentine){:target="_blank"}, Data transport protocols for LEO satellite constellations.
+2022 - present: [Aiden Valentine](https://uk.linkedin.com/in/aiden-valentine26){:target="_blank" rel="noopener"}, Data transport protocols for LEO satellite constellations.
 <br>
 2021 - 2025: [Giles Winchester](https://uk.linkedin.com/in/giles-winchester-912625189){:target="_blank"}, Next-generation network management (with Prof Berthouze).
 <br>
-2019 - 2024: [Amani Ibraheem](){:target="_blank"}, Machine-learned network tomography (with Prof Sheng).
+2019 - 2024: [Amani Ibraheem](https://sa.linkedin.com/in/amani-ibraheem-071ab842){:target="_blank" rel="noopener"}, Machine-learned network tomography (with Prof Sheng).
 <br>
 2016 - 2024: [Luca Giacomoni](https://uk.linkedin.com/in/luca-giacomoni-343b8582){:target="_blank"}, Machine-learned congestion control.
 <br>
