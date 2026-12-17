@@ -64,6 +64,15 @@ jobs:
           def norm(text)
             text.to_s.downcase.gsub(/[^a-z0-9]/,'')
           end
+          # Reviewed exceptions use BibTeX keys and normalised titles, not display numbers.
+          accepted = []
+          no_link = {
+            'C25' => 'Functional Topology Inference from Network Events',
+            'C12' => 'Implementation and Evaluation of an Information-Centric Network',
+            'C7'  => 'Mobility Work Re-Visited Not Considered Harmful',
+            'C5'  => 'Towards an implementation of an information-centric network'
+          }
+          shared_title = norm('Filling the gaps of unused capacity through a fountain coded dissemination of information')
           titles = {}
           entries.each do |entry|
             k = entry.key
@@ -82,8 +91,12 @@ jobs:
             required.each { |f| errors << "#{name}: missing #{f}" if field[f].empty? }
             errors << "#{name}: invalid year" unless field[:year].match?(/\A\d{4}\z/)
             title=norm(field[:title])
-            notes << "#{name}: same title as #{titles[title]}" if titles[title]
-            titles[title]=name
+            if titles[title]
+              previous_key, previous_name = titles[title]
+              reviewed = [previous_key,k].sort == %w[C14 J5] && title == shared_title
+              (reviewed ? accepted : notes) << "#{name}: same title as #{previous_name}"
+            end
+            titles[title]=[k,name]
             doi=field[:doi].downcase.sub(%r{\A(?:https?://(?:dx\.)?doi\.org/|doi:\s*)},'')
             unless doi.empty?
               errors << "#{name}: duplicate DOI with #{dois[doi]}" if dois[doi]
@@ -91,7 +104,8 @@ jobs:
               notes << "#{name}: check DOI syntax" unless doi.match?(%r{\A10\.\d{4,9}/\S+\z})
             end
             if [:doi,:url,:pdf,:preprint].all? { |f| field[f].empty? }
-              notes << "#{name}: no DOI, URL, PDF or preprint recorded"
+              reviewed = no_link.key?(k) && title == norm(no_link[k])
+              (reviewed ? accepted : notes) << "#{name}: no DOI, URL, PDF or preprint recorded"
             end
             paper=papers.find { |p| p['id']=="paper-#{k}" }
             next unless paper
@@ -162,7 +176,7 @@ jobs:
           end
           File.write('links.json',links.to_json)
           lines=["### Site integrity", "", "#{docs.size} pages · #{keys.size} papers · #{announcements.size} announcements · #{links.size} external destinations", ""]
-          [['Errors',errors],['Review',notes]].each do |kind,list|
+          [['Errors',errors],['Review',notes],['Previously reviewed',accepted]].each do |kind,list|
             lines << "**#{kind} (#{list.uniq.size})**" << ''
             list.uniq.each { |msg| lines << "- <code>#{CGI.escapeHTML(msg)}</code>" }
             lines << ''
