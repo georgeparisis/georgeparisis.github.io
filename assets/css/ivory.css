@@ -72,3 +72,10 @@ body.ivory {
   .iv-header nav { max-width: 280px; margin-inline: auto; justify-content: center; gap: 0 16px; font-size: 13px; }
   .iv-header nav a { padding-inline: 3px; }
 }
+
+/* Keep inline links distinguishable without relying on colour. */
+.iv-main :is(p, li, .paper-entry) a:not(.pick, .iv-event) {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .18em;
+}
