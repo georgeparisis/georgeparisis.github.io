@@ -64,8 +64,8 @@ nav: true
 <section>
 <h2>Advisory roles</h2>
 <ul>
-<li>Member of the External Academic Board, Department of Informatics, Athens University of Economics and Business</li>
-<li>Member of the UK Telecoms Innovation Network (UKTIN) Expert Working Group on Network Management</li>
+<li>Member of the External Academic Board&nbsp;<span class="date">· 2025–present</span><small class="affiliation">Department of Informatics, Athens University of Economics and Business</small></li>
+<li>Member of the Expert Working Group on Network Management&nbsp;<span class="date">· 2023–2025</span><small class="affiliation">UK Telecoms Innovation Network (UKTIN)</small></li>
 </ul>
 </section>
 
