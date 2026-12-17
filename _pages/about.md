@@ -70,11 +70,12 @@ I lead the [packets research lab](https://packets-lab.github.io/) at the Univers
 .iv-career li::before {content:"";position:absolute;left:-5px;top:.45rem;width:9px;height:9px;border:1.5px solid #ac790f;background:#fffcf4;border-radius:50%}
 .iv-career li:first-child::before {background:#ac790f}
 .iv-career span {font-size:.82rem;color:#805600;font-weight:600}
+.iv-career small {display:block;color:#6d6149;font-size:.84rem;margin-top:.12rem}
 @media(max-width:580px){.iv-career li {grid-template-columns:1fr;gap:.1rem}}
 </style>
 
 <ol class="iv-career">
-  <li><span>2025–present</span><strong>Head of the School of Engineering and Informatics</strong></li>
-  <li><span>2024–2025</span><div>Head of the Department of Informatics</div></li>
-  <li><span>2021–2024</span><div>Director of Research and Knowledge Exchange<br><small>School of Engineering and Informatics</small></div></li>
+  <li><span>2025–present</span><div><strong>Head of the School of Engineering and Informatics</strong><small>University of Sussex</small></div></li>
+  <li><span>2024–2025</span><div>Head of the Department of Informatics<small>University of Sussex</small></div></li>
+  <li><span>2021–2024</span><div>Director of Research and Knowledge Exchange<small>School of Engineering and Informatics, University of Sussex</small></div></li>
 </ol>
