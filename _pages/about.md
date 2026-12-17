@@ -10,12 +10,6 @@ profile:
   office: Room C1-011, Chichester Building
   postcode: Brighton BN1 9RH, UK
   university_url: https://profiles.sussex.ac.uk/p334868-george-parisis
-topics:
-  - Network protocol design
-  - Network management
-  - Network verification
-  - Opportunistic networks
-  - Information-centric networks
 news: true
 news_limit: 5
 ---
@@ -25,11 +19,22 @@ I joined the University of Sussex as a Lecturer in Computer Science in 2013. I b
 
 ## Research
 
-I lead the [packets research lab](https://packets-lab.github.io/) at the University of Sussex. My work spans five areas of computer networking.
+I lead the [packets research lab](https://packets-lab.github.io/) at the University of Sussex. My research focuses on the design, modelling and management of large-scale communication networks and distributed systems. My current research interests include:
 
-<ul class="iv-topics">
-{% for topic in page.topics %}<li>{{ topic | escape }}</li>
-{% endfor %}</ul>
+<style>
+.iv-research-areas{padding:0;margin:18px 0 32px;list-style:none}
+.iv-research-areas li{border-top:1px solid var(--rule);padding:13px 0 13px 35px;position:relative;font-size:15px;line-height:1.55;text-align:left}
+.iv-research-areas li:last-child{padding-bottom:0}
+.iv-research-areas b{display:block;font-size:16px;font-weight:600;margin-bottom:3px;line-height:1.4}
+.iv-research-areas small{position:absolute;left:0;top:15px;color:var(--link);font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.iv-research-areas li{padding-left:26px;font-size:14px}.iv-research-areas b{font-size:15px}.iv-research-areas small{font-size:12px}}
+</style>
+
+<ol class="iv-research-areas">
+  <li><small aria-hidden="true">01</small><b>AI-driven networking and data transport</b>Machine learning and reinforcement learning for network optimisation and protocol design, with a particular focus on congestion control and multipath communication in data centres, LEO satellite constellations and integrated terrestrial–non-terrestrial networks.</li>
+  <li><small aria-hidden="true">02</small><b>Network observability and root cause analysis</b>Functional connectivity, temporal graph analysis and machine learning to uncover dependencies, detect anomalies and identify root causes in large-scale distributed systems and microservice architectures.</li>
+  <li><small aria-hidden="true">03</small><b>Network simulation and digital twins</b>Simulation and emulation platforms for the design, evaluation and validation of next-generation network protocols and learning-based systems.</li>
+</ol>
 
 <style>
 #selected-publications .pick{display:block;padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.42;font-weight:550;color:#29251b;text-align:left}
