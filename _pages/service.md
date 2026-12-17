@@ -21,6 +21,7 @@ nav: true
 .service-page .venues {columns:1}
 .service-page h1 {font-size:36px}
 }
+.service-page .affiliation {display:block;color:#6d6149;font-size:.84rem;margin-top:.12rem}
 </style>
 
 <article class="service-page">
@@ -38,6 +39,7 @@ nav: true
 <section>
 <h2>Conference service</h2>
 <ul>
+<li><b>IEEE ICDCS</b><br>Technical programme committee member&nbsp;<span class="date">· 2027</span></li>
 <li><b>IEEE INFOCOM</b><br>Technical programme committee member&nbsp;<span class="date">· 2019–2026</span><small class="review-note">Distinguished Reviewer, 2019–2025</small></li>
 <li><b>IEEE/IFIP International Workshop on Analytics for Network and Service Management (AnNet)</b><br>Technical programme co-chair&nbsp;<span class="date">· 2023</span><br>Technical programme committee member&nbsp;<span class="date">· 2019, 2023</span></li>
 <li><b>IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks (WoWMoM)</b><br>Technical programme committee member&nbsp;<span class="date">· 2018, 2021</span></li>
@@ -60,20 +62,19 @@ nav: true
 </section>
 
 <section>
-<h2>Advisory roles and fellowship</h2>
+<h2>Advisory roles</h2>
 <ul>
 <li>Member of the External Academic Board, Department of Informatics, Athens University of Economics and Business</li>
 <li>Member of the UK Telecoms Innovation Network (UKTIN) Expert Working Group on Network Management</li>
-<li>Fellow of the Higher Education Academy</li>
 </ul>
 </section>
 
 <section>
 <h2>University service</h2>
 <ul>
-<li>Steering group member, Sussex Web State Project&nbsp;<span class="date">· 2024–present</span></li>
-<li>Steering group member, Sussex Cybersecurity Programme&nbsp;<span class="date">· 2020–2024</span></li>
-<li>Academic misconduct investigator, School of Engineering and Informatics, University of Sussex&nbsp;<span class="date">· 2014–2021</span></li>
+<li>Steering group member, Sussex Web State Project&nbsp;<span class="date">· 2024–present</span><small class="affiliation">University of Sussex</small></li>
+<li>Steering group member, Sussex Cybersecurity Programme&nbsp;<span class="date">· 2020–2024</span><small class="affiliation">University of Sussex</small></li>
+<li>Academic misconduct investigator&nbsp;<span class="date">· 2014–2021</span><small class="affiliation">School of Engineering and Informatics, University of Sussex</small></li>
 </ul>
 </section>
 </article>
