@@ -1,5 +1,28 @@
-{% include head.html %} Skip to content
-{% if page.url == '/' %}University of Sussex{% else %}{{ site.title | escape }}{% endif %}
-About {% assign pages_by_title = site.pages | sort: 'title' %} {% assign publications = pages_by_title | where: 'url', '/publications/' %} {% assign other_pages = pages_by_title | where_exp: 'item', "item.url != '/publications/'" %} {% assign menu_pages = publications | concat: other_pages %} {% for link in menu_pages %} {% if link.nav and link.url != '/' %} {{ link.title | capitalize | escape }} {% endif %} {% endfor %}
-{{ content }}
-{% include hemline.html %}
+<!doctype html>
+<html lang="en-GB">
+<head>
+  {% include head.html %}
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+  <link rel="stylesheet" href="{{ '/assets/css/ivory.css' | relative_url }}">
+</head>
+<body class="ivory">
+  <a class="iv-skip" href="#main">Skip to content</a>
+  <header class="iv-header">
+    {% if page.url == '/' %}<strong>University of Sussex</strong>{% else %}<a class="iv-brand" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>{% endif %}
+    <nav aria-label="Main">
+      <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>About</a>
+      {% assign pages_by_title = site.pages | sort: 'title' %}
+      {% assign publications = pages_by_title | where: 'url', '/publications/' %}
+      {% assign other_pages = pages_by_title | where_exp: 'item', "item.url != '/publications/'" %}
+      {% assign menu_pages = publications | concat: other_pages %}
+      {% for link in menu_pages %}
+        {% if link.nav and link.url != '/' %}
+          <a href="{{ link.url | relative_url }}"{% if page.url == link.url %} aria-current="page"{% endif %}>{{ link.title | capitalize | escape }}</a>
+        {% endif %}
+      {% endfor %}
+    </nav>
+  </header>
+  <main id="main" class="iv-main">{{ content }}</main>
+  {% include hemline.html %}
+</body>
+</html>
