@@ -15,7 +15,7 @@ news_limit: 5
 ---
 ## Background
 
-I joined the University of Sussex as a Lecturer in Computer Science in 2013. I became Senior Lecturer in 2018, Reader in 2020 and Professor of Computer Networks in 2022. Before joining Sussex, I was a Research Associate at the University of Cambridge Computer Laboratory working with Dirk Trossen and Jon Crowcroft. I received my PhD from the Athens University of Economics and Business in 2009.
+I joined the University of Sussex as a Lecturer in Computer Science in 2013. I became Senior Lecturer in 2018, Reader in 2020 and Professor of Computer Networks in 2022. Before joining Sussex, I was a Research Associate at the University of Cambridge Computer Laboratory working with [Dirk Trossen](http://www.dirk-trossen.de/){:target="_blank" rel="noopener noreferrer"} and [Jon Crowcroft](https://www.cl.cam.ac.uk/~jac22/){:target="_blank" rel="noopener noreferrer"}. I received my PhD from the Athens University of Economics and Business in 2009.
 
 ## Research
 
