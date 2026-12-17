@@ -1,0 +1,45 @@
+.iv-header {position:relative}
+.iv-header .appearance:not([hidden]) {
+  display:inline-flex;align-items:center;position:relative;margin:0;color:var(--link);
+}
+.appearance svg {position:absolute;left:8px;pointer-events:none}
+.appearance select {
+  font:500 13px/1.4 Inter,Arial,sans-serif;color:inherit;background:transparent;
+  border:1px solid var(--rule);border-radius:20px;cursor:pointer;
+  min-height:36px;padding:0 6px 0 29px;margin:0;
+}
+.appearance select:hover {border-color:currentColor}
+.appearance option {color:CanvasText;background:Canvas}
+@media(min-width:851px) {
+  .iv-header nav {margin-left:auto;margin-right:24px;gap:clamp(12px,2vw,30px)}
+}
+@media(max-width:850px) {
+  .iv-header .appearance {position:absolute!important;right:0;top:11px}
+  .iv-header nav {margin-top:16px}
+}
+@media(max-width:340px) {.iv-header strong {font-size:13px}}
+@media print {.iv-header .appearance {display:none!important}}
+@media screen {
+  html[data-theme=dark] {color-scheme:dark;background:#191a19}
+  [data-theme=dark] body.ivory {
+    --ink:#f2eee3;--link:#f2cf78;--rule:#49463d;--muted:#c1bcaf;
+    --panel:#262725;--tint:#393323;background:#191a19;color:var(--ink)
+  }
+  [data-theme=dark] .ivory :is(.iv-profile,.iv-links,.iv-career) {border-color:var(--rule)}
+  [data-theme=dark] .ivory :is(.iv-profile address,.iv-event time,.iv-career small,
+  .teaching small,.service-page .affiliation,.service-page .review-note,
+  .iv-paper-news .venue,.iv-paper-news .notice,.post-description,.post-meta) {color:var(--muted)}
+  [data-theme=dark] .ivory :is(.iv-topics li,.iv-paper-news .notice span,.iv-skip:focus,
+  .iv-social a:hover,.iv-social a:focus-visible) {color:var(--link);background:var(--tint)}
+  [data-theme=dark] .ivory a:hover,[data-theme=dark] .ivory summary:hover {color:#ffe7aa}
+  [data-theme=dark] .ivory .iv-career span {color:var(--link)}
+  [data-theme=dark] .ivory .iv-career li::before {border-color:var(--link);background:#191a19}
+  [data-theme=dark] .ivory .iv-career li:first-child::before {background:var(--link)}
+  [data-theme=dark] #selected-publications .pick {color:var(--ink)}
+  [data-theme=dark] #pf :is(input[type=search],select) {background-color:var(--panel);border-color:#8d8778;color:var(--ink)}
+  [data-theme=dark] #pf :is(.status,button:disabled) {color:var(--muted)}
+  [data-theme=dark] #pf input::placeholder {color:var(--muted);opacity:1}
+  [data-theme=dark] .iv-main .paper-tools pre {background:var(--panel);color:var(--ink)}
+  [data-theme=dark] .ivory :focus-visible {outline-color:var(--link)}
+  [data-theme=dark] ::selection {color:#191a19;background:#f2cf78}
+}

@@ -1,7 +1,37 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
+
   {% include head.html %}
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const key = 'gp-appearance';
+      const system = matchMedia('(prefers-color-scheme: dark)');
+      let mode = 'auto';
+      try { mode = localStorage.getItem(key) || 'auto'; } catch {}
+      function apply(value) {
+        mode = ['light','dark'].includes(value) ? value : 'auto';
+        root.dataset.theme = mode === 'auto' ? (system.matches ? 'dark' : 'light') : mode;
+        const control = document.getElementById('appearance');
+        if (control) control.value = mode;
+      }
+      apply(mode);
+      system.addEventListener('change', () => apply(mode));
+      window.addEventListener('storage', e => {
+        if (e.key === key || e.key === null) apply(e.newValue);
+      });
+      document.addEventListener('DOMContentLoaded', () => {
+        const control = document.getElementById('appearance');
+        apply(mode);
+        control.addEventListener('change', () => {
+          apply(control.value);
+          try { localStorage.setItem(key, mode); } catch {}
+        });
+        control.parentElement.hidden = false;
+      });
+    })();
+  </script>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/ivory.css' | relative_url }}">
   <style>
@@ -10,6 +40,7 @@
       .iv-header nav a {display:inline-flex;align-items:center;justify-self:center;min-height:40px;padding-inline:0}
     }
   </style>
+  <link rel="stylesheet" href="{{ '/assets/css/appearance.css' | relative_url }}">
 </head>
 <body class="ivory">
   <a class="iv-skip" href="#main">Skip to content</a>
@@ -29,6 +60,16 @@
         {% endif %}
       {% endfor %}
     </nav>
+    <label class="appearance" hidden title="Colour theme · Auto follows your device">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5">
+        <circle cx="10" cy="10" r="8"/><path fill="currentColor" stroke="none" d="M10 2a8 8 0 0 1 0 16Z"/>
+      </svg>
+      <select id="appearance" aria-label="Colour theme">
+        <option value="auto">Auto</option>
+        <option value="light">Light</option>
+        <option value="dark">Dark</option>
+      </select>
+    </label>
   </header>
   <main id="main" class="iv-main">{{ content }}</main>
   {% include hemline.html %}
