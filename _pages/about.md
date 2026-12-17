@@ -11,7 +11,7 @@ profile:
   postcode: Brighton BN1 9RH, UK
   university_url: https://profiles.sussex.ac.uk/p334868-george-parisis
 news: true
-news_limit: 5
+news_limit: 6
 ---
 ## Background
 

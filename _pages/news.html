@@ -1,0 +1,49 @@
+---
+layout: default
+title: News archive
+description: Browse George Parisis’s research announcements by year, with paper titles, abstracts and links to publications.
+permalink: /news/
+sitemap: true
+nav: false
+---
+{% assign items = site.news | where: "paper_news", true | sort: "date" | reverse %}
+{% assign years = items | group_by_exp: "item", "item.date | date: '%Y'" %}
+<style>
+.archive-index{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 28px;font-size:15px}
+.archive-index a{border-bottom:1px solid #dbb13f;padding:4px 0}
+.news-archive section{display:grid;grid-template-columns:15% minmax(0,1fr);border-top:1px solid var(--rule);padding:24px 0;scroll-margin-top:12px}
+.news-archive h2{font-size:30px;margin:0}
+.news-archive .iv-event{grid-template-columns:82px 1fr;padding:16px 0;gap:12px}
+.news-archive .iv-event:first-child{border:0;padding-top:3px}
+.news-archive .iv-event:last-child{padding-bottom:2px}
+.news-archive .iv-event time{font-size:14px}
+.news-archive .iv-event small{display:block;color:var(--ink);font-size:15px;line-height:1.5;margin-top:3px}
+.news-archive .iv-event strong{font-size:16px;font-weight:550}
+.news-archive .iv-event:hover{text-decoration:none}
+.news-archive .iv-event:hover strong{text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){
+.news-archive section,.news-archive .iv-event,.news-archive time{display:block}
+.news-archive h2{margin-bottom:12px}
+.archive-index{gap:5px 16px}
+}
+</style>
+<article class="news-archive">
+<h1 id="archive-top">News archive</h1>
+<nav class="archive-index" aria-label="Jump to year">
+{% for year in years %}<a href="#year-{{ year.name }}">{{ year.name }}</a>{% endfor %}
+</nav>
+{% for year in years %}
+<section id="year-{{ year.name }}" aria-labelledby="heading-{{ year.name }}">
+<h2 id="heading-{{ year.name }}">{{ year.name }}</h2>
+<div>
+{% for item in year.items %}
+<a class="iv-event" href="{{ item.url | relative_url }}">
+<time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: '%-d %b' }}</time>
+<span><strong>{{ item.title | escape }}</strong>{% if item.paper_title %}<small>{{ item.paper_title | escape }}</small>{% endif %}</span>
+</a>
+{% endfor %}
+</div>
+</section>
+{% endfor %}
+<p><a href="#archive-top">Back to top ↑</a></p>
+</article>

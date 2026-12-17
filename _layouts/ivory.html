@@ -20,15 +20,14 @@ layout: default
     {{ content }}
     {% if page.news %}
       {% assign announcements = site.news | where: "paper_news", true | sort: "date" | reverse %}
-      {% assign limit_count = page.news_limit | default: 5 %}
+      {% assign limit_count = page.news_limit | default: 6 %}
       {% if announcements.size > 0 %}
       <section aria-labelledby="news" class="iv-news">
         <h2 id="news">News</h2>
-        {% for item in announcements %}
-          {% if forloop.index0 == limit_count %}<details><summary>Earlier announcements</summary>{% endif %}
+        {% for item in announcements limit:limit_count %}
           <a class="iv-event" href="{{ item.url | relative_url }}"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %-d, %Y" }}</time><span>{{ item.title | escape }}</span></a>
         {% endfor %}
-        {% if announcements.size > limit_count %}</details>{% endif %}
+        {% if announcements.size > limit_count %}<p style="margin:16px 0 0;font-size:15px"><a href="{{ '/news/' | relative_url }}">View all news →</a></p>{% endif %}
       </section>
       {% endif %}
     {% endif %}
