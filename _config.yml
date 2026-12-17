@@ -4,12 +4,12 @@
 
 title: George Parisis
 email: G.Parisis@sussex.ac.uk
-description: George Parisis' personal website
+description: George Parisis, Professor of Computer Networks and Head of the School of Engineering and Informatics at the University of Sussex. Research, publications and teaching.
 footer_text: >
   Powered by <a href="http://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
 
-url:
+url: https://georgeparisis.github.io
 baseurl:
 last_updated: true
 
@@ -26,8 +26,8 @@ footer_fixed: true
 # Display links to the page with a preview object on social media.
 # To achieve this, change serve_og_meta to true and then provide the URL of the
 # preview image as the value of og_image.
-serve_og_meta: false # Include Open Graph meta tags in the HTML head
-og_image: # The site-wide (default for all links) Open Graph preview image
+serve_og_meta: true # Include Open Graph meta tags in the HTML head
+og_image: /assets/img/george-parisis.png
 
 # -----------------------------------------------------------------------------
 # Social integration
@@ -47,7 +47,6 @@ orcid_id: 0000-0002-1298-7143
 #contact_note: >
 #  You can even add a little note about which of these is the best way to reach you.
 
-google_analytics: UA-172133420-1 # out your google-analytics code
 
 # -----------------------------------------------------------------------------
 # Blog
@@ -139,7 +138,6 @@ scholar:
 # Optional Features
 # -----------------------------------------------------------------------------
 
-enable_google_analytics:  true
 enable_katex:             true
 enable_mansory:           true
 enable_progressbar:       true
