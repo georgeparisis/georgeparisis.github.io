@@ -10,7 +10,7 @@ I welcome enquiries from prospective PhD students interested in computer network
 
 [Apply to Sussex ↗](https://www.sussex.ac.uk/study/apply){: .iv-apply }
 
-#### Associates
+#### Research Associates
 2024 - 2025: [Giles Winchester](https://uk.linkedin.com/in/giles-winchester-912625189){:target="_blank" rel="noopener"}, Rethinking large-scale network management through the lens of neuroscience.
 <br>
 2022 - 2024: [Nick Toomey](https://www.linkedin.com/search/results/people/?keywords=Nick%20Toomey%20Sprint%20Electric "Search LinkedIn for Nick Toomey at Sprint Electric"){:target="_blank" rel="noopener"}, Developing an industry 4.0-ready system for real-time management and monitoring of motor controllers.
