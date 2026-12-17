@@ -1,23 +1,63 @@
 ---
-layout: page
-permalink: /teaching/
+layout: default
 title: teaching
-description: I have been very fortunate to convene and teach a wide range of modules.
+permalink: /teaching/
 nav: true
 ---
+<style>
+.teaching section{display:grid;grid-template-columns:26% 1fr;gap:4%;padding:26px 0;border-bottom:1px solid var(--rule)}
+.teaching h2{font-size:27px;margin:0}
+.teaching h3{font:inherit;font-weight:600;margin:0}
+.teaching small{display:block;color:#6d6149;font-size:.84rem;margin:2px 0 16px}
+.teaching ul{list-style:none;margin:0;padding:0}
+.teaching li+li{margin-top:15px}
+.teaching li header{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
+.teaching b{font-weight:550}
+.teaching span{font-size:14px;color:var(--link);white-space:nowrap}
+.teaching p{font-size:16px;margin:4px 0 0;line-height:1.55}
+.teaching ul+h3{margin-top:24px}
+@media(max-width:760px){
+.teaching section{display:block;padding:20px 0}
+.teaching h2{margin-bottom:14px}
+.teaching h1{font-size:36px}
+.teaching li header{display:grid;gap:0}
+}
+</style>
 
-##### School of Engineering and Informatics, University of Sussex
-
-2021 - present: Operating Systems ([G6059](http://www.sussex.ac.uk/ei/internal/coursesandmodules/informatics/modules/2020/84525){:target="_blank"})
-<br>
-2013 - present: Computer Networks ([G5115](http://www.sussex.ac.uk/ei/internal/coursesandmodules/informatics/modules/2020/81736){:target="_blank"})
-<br>
-2013 - 2018: Topics in Computer Science ([948G5](https://www.sussex.ac.uk/study/modules/undergraduate/2020/948G5-topics-in-computer-science){:target="_blank"})
-<br>
-2013 - 2020: Web Applications and Services ([G6060](https://www.sussex.ac.uk/modules/2019/G6060-web-applications-and-services){:target="_blank"}, [944G5](https://www.sussex.ac.uk/study/modules/undergraduate/2019/944G5-web-applications-and-services){:target="_blank"})
-
-##### Department of Informatics, Athens University of Economics and Business
-
-2010: Mobile and Ubiquitous Systems (as Adjunct Lecturer)
-<br>
-2005 - 2009: Computer Networks, Programming in C++ (as Teaching Assistant)
+<article class="teaching">
+<h1>Teaching</h1>
+<section>
+<h2>Current teaching</h2>
+<div>
+<h3>University of Sussex</h3>
+<small>School of Engineering and Informatics</small>
+<ul>
+<li>
+<header><b>Operating Systems <a href="https://www.sussex.ac.uk/study/modules/undergraduate/2026/108335-operating-systems" target="_blank" rel="noopener noreferrer">G6059</a></b><span>2021–present</span></header>
+<p>How operating systems manage processes, threads, memory and file systems. Students explore how processes synchronise and communicate through shared memory and message passing.</p>
+</li>
+<li>
+<header><b>Computer Networks <a href="https://www.sussex.ac.uk/study/modules/undergraduate/2026/89285-computer-networks" target="_blank" rel="noopener noreferrer">G5115</a></b><span>2013–present</span></header>
+<p>A top-down introduction to the Internet, from programming with TCP/IP to routing and packet switching. Topics include local area networks, congestion control and network security.</p>
+</li>
+</ul>
+</div>
+</section>
+<section>
+<h2>Previous teaching</h2>
+<div>
+<h3>University of Sussex</h3>
+<small>School of Engineering and Informatics</small>
+<ul>
+<li><header><b>Web Applications and Services (G6060, 944G5)</b><span>2013–2020</span></header></li>
+<li><header><b>Topics in Computer Science (948G5)</b><span>2013–2018</span></header></li>
+</ul>
+<h3>Athens University of Economics and Business</h3>
+<small>Department of Informatics</small>
+<ul>
+<li><header><b>Mobile and Ubiquitous Systems</b><span>2010</span></header><p>Adjunct Lecturer</p></li>
+<li><header><b>Computer Networks, Programming in C++</b><span>2005–2009</span></header><p>Teaching Assistant</p></li>
+</ul>
+</div>
+</section>
+</article>
