@@ -36,19 +36,12 @@ nav: true
 </section>
 
 <section>
-<h2>Conference organisation</h2>
+<h2>Conference service</h2>
 <ul>
-<li><b>Technical programme co-chair</b>, IEEE/IFIP International Workshop on Analytics for Network and Service Management (AnNet)&nbsp;<span class="date">· 2023</span></li>
-<li><b>Local chair and organiser</b>, <a href="https://monmeetings.org/meeting16/">16th Mathematics of Networks meeting</a>, University of Sussex&nbsp;<span class="date">· 2017</span></li>
-</ul>
-</section>
-
-<section>
-<h2>Technical programme committees</h2>
-<ul>
-<li>IEEE INFOCOM&nbsp;<span class="date">· 2019–2023</span><small class="review-note">Distinguished Reviewer, 2019–2025</small></li>
-<li>IEEE/IFIP AnNet&nbsp;<span class="date">· 2019, 2023</span></li>
-<li>IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks (WoWMoM)&nbsp;<span class="date">· 2018, 2021</span></li>
+<li><b>IEEE INFOCOM</b><br>Technical programme committee member&nbsp;<span class="date">· 2019–2026</span><small class="review-note">Distinguished Reviewer, 2019–2025</small></li>
+<li><b>IEEE/IFIP International Workshop on Analytics for Network and Service Management (AnNet)</b><br>Technical programme co-chair&nbsp;<span class="date">· 2023</span><br>Technical programme committee member&nbsp;<span class="date">· 2019, 2023</span></li>
+<li><b>IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks (WoWMoM)</b><br>Technical programme committee member&nbsp;<span class="date">· 2018, 2021</span></li>
+<li><b><a href="https://monmeetings.org/meeting16/">16th Mathematics of Networks meeting</a></b><br>Local chair and organiser, University of Sussex&nbsp;<span class="date">· 2017</span></li>
 </ul>
 </section>
 
