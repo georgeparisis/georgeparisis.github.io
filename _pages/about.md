@@ -39,24 +39,14 @@ I lead the [packets research lab](https://packets-lab.github.io/) at the Univers
 #selected-publications .pick{display:block;padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.42;font-weight:550;color:#29251b;text-align:left}
 #selected-publications .pick:hover{color:var(--link)}
 #selected-publications .pick span{display:block;margin-top:4px;color:var(--link);font-size:13px;font-weight:500}
-#selected-publications summary,#selected-publications .all{display:list-item;font-size:14px;font-weight:550;color:var(--link);cursor:pointer;margin:14px 0}
-#selected-publications .all{display:inline-block;margin:0}
-#selected-publications details[open] {margin-bottom:14px}
+#selected-publications .all{display:inline-block;margin:14px 0 0;font-size:14px;font-weight:550;color:var(--link)}
 @media(max-width:600px){#selected-publications .pick{font-size:15px}}
 #selected-publications .bibliography,#selected-publications .bibliography li{list-style:none;margin:0;padding:0}
 </style>
 
-{% capture additional %}{% bibliography --template selected-paper --query @*[selected=true,booktitle!=IEEE INFOCOM,booktitle!=INFOCOM,journal!=IEEE/ACM Transactions on Networking,journal!=IEEE Transactions on Networking] %}{% endcapture %}
-{% assign additional_count = additional | split: 'class="pick"' | size | minus: 1 %}
 <section id="selected-publications" aria-labelledby="selected-heading">
 <h2 id="selected-heading">Selected publications</h2>
 {% bibliography --template selected-paper --query @article[journal=IEEE/ACM Transactions on Networking || journal=IEEE Transactions on Networking] || @inproceedings[booktitle=IEEE INFOCOM || booktitle=INFOCOM] %}
-{% if additional_count > 0 %}
-<details>
-<summary>More selected publications ({{ additional_count }})</summary>
-{{ additional }}
-</details>
-{% endif %}
 <a class="all" href="{{ '/publications/' | relative_url }}">View all publications →</a>
 </section>
 
