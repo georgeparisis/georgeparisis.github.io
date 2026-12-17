@@ -7,15 +7,15 @@ nav: true
 <style>
 .teaching section{display:grid;grid-template-columns:26% 1fr;gap:4%;padding:26px 0;border-bottom:1px solid var(--rule)}
 .teaching h2{font-size:27px;margin:0}
-.teaching h3{font:inherit;font-weight:600;margin:0}
+.teaching section h3{font:400 22px/1.6 Georgia,serif;margin:0}
 .teaching small{display:block;color:#6d6149;font-size:.84rem;margin:2px 0 16px}
 .teaching ul{list-style:none;margin:0;padding:0}
 .teaching li+li{margin-top:15px}
 .teaching li header{display:flex;justify-content:space-between;align-items:baseline;gap:4px 16px;flex-wrap:wrap}
-.teaching b{font-weight:550}
+.teaching b{font-weight:500}
 .teaching span{font-size:14px;color:var(--link);white-space:nowrap}
 .teaching p{font-size:16px;margin:4px 0 0;line-height:1.55}
-.teaching ul+h3{margin-top:24px}
+.teaching ul+h3{border-top:1px solid var(--rule);padding-top:23px;margin-top:24px}
 @media(max-width:760px){
 .teaching section{display:block;padding:20px 0}
 .teaching h2{margin-bottom:14px}
