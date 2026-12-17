@@ -242,7 +242,14 @@ jobs:
                 if(url.pathname.endsWith('/')) file=path.join(file,'index.html');
                 return fs.existsSync(file)?route.fulfill({path:file}):route.abort();
               });
-              const pages = fs.readdirSync(root,{recursive:true}).filter(s=>s.endsWith('.html'));
+              // Skip only root-level Google verification files with matching content.
+              function isGoogleVerification(file) {
+                return /^google[0-9a-f]+\.html$/i.test(file) &&
+                  fs.readFileSync(path.join(root,file),'utf8').trim() ===
+                    'google-site-verification: ' + file;
+              }
+              const pages = fs.readdirSync(root,{recursive:true})
+                .filter(file => file.endsWith('.html') && !isGoogleVerification(file));
               const issues=new Map();
               function note(rule,where,what) {
                 if(!issues.has(rule)) issues.set(rule,{where:new Set(),what});
