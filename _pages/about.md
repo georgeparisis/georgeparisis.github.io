@@ -31,7 +31,7 @@ I lead the [packets research lab](https://packets-lab.github.io/) at the Univers
 </style>
 
 <ol class="iv-research-areas">
-  <li><small aria-hidden="true">01</small><b>AI-driven networking and data transport</b>Machine learning and reinforcement learning for network optimisation and protocol design, with a particular focus on congestion control and multipath communication in data centres, LEO satellite constellations and integrated terrestrial–non-terrestrial networks.</li>
+  <li><small aria-hidden="true">01</small><b>AI-driven networking and data transport</b>Machine learning and reinforcement learning for network optimisation and protocol design, with a particular focus on congestion control and multipath communication in data centres, and LEO satellite constellations.</li>
   <li><small aria-hidden="true">02</small><b>Network observability and root cause analysis</b>Functional connectivity, temporal graph analysis and machine learning to uncover dependencies, detect anomalies and identify root causes in large-scale distributed systems and microservice architectures.</li>
   <li><small aria-hidden="true">03</small><b>Network simulation and digital twins</b>Simulation and emulation platforms for the design, evaluation and validation of next-generation network protocols and learning-based systems.</li>
 </ol>
