@@ -23,18 +23,17 @@ I lead the [packets research lab](https://packets-lab.github.io/) at the Univers
 
 <style>
 .iv-research-areas{padding:0;margin:18px 0 32px;list-style:none}
-.iv-research-areas li{border-top:1px solid var(--rule);padding:13px 0 13px 35px;position:relative;font-size:15px;line-height:1.55;text-align:left}
+.iv-research-areas li{border-top:1px solid var(--rule);padding:13px 0;font-size:15px;line-height:1.55;text-align:left}
 .iv-research-areas li:last-child{padding-bottom:0}
 .iv-research-areas b{display:block;font-size:16px;font-weight:600;margin-bottom:3px;line-height:1.4}
-.iv-research-areas small{position:absolute;left:0;top:15px;color:var(--link);font-weight:600;font-size:13px;font-variant-numeric:tabular-nums}
-@media(max-width:600px){.iv-research-areas li{padding-left:26px;font-size:14px}.iv-research-areas b{font-size:15px}.iv-research-areas small{font-size:12px}}
+@media(max-width:600px){.iv-research-areas li{font-size:14px}.iv-research-areas b{font-size:15px}}
 </style>
 
-<ol class="iv-research-areas">
-  <li><small aria-hidden="true">01</small><b>AI-driven networking and data transport</b>Machine learning and reinforcement learning for network optimisation and protocol design, with a particular focus on congestion control and multipath communication in data centres, and LEO satellite constellations.</li>
-  <li><small aria-hidden="true">02</small><b>Network observability and root cause analysis</b>Functional connectivity, temporal graph analysis and machine learning to uncover dependencies, detect anomalies and identify root causes in large-scale distributed systems and microservice architectures.</li>
-  <li><small aria-hidden="true">03</small><b>Network simulation and digital twins</b>Simulation and emulation platforms for the design, evaluation and validation of next-generation network protocols and learning-based systems.</li>
-</ol>
+<ul class="iv-research-areas">
+  <li><b>AI-driven networking and data transport</b>Machine learning and reinforcement learning for network optimisation and protocol design, with a particular focus on congestion control and multipath communication in data centres, and LEO satellite constellations.</li>
+  <li><b>Network observability and root cause analysis</b>Functional connectivity, temporal graph analysis and machine learning to uncover dependencies, detect anomalies and identify root causes in large-scale distributed systems and microservice architectures.</li>
+  <li><b>Network simulation and digital twins</b>Simulation and emulation platforms for the design, evaluation and validation of next-generation network protocols and learning-based systems.</li>
+</ul>
 
 <style>
 #selected-publications .pick{display:block;padding:12px 0;border-bottom:1px solid var(--rule);font-size:16px;line-height:1.42;font-weight:550;color:#29251b;text-align:left}
