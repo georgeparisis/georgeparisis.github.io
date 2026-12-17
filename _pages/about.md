@@ -78,9 +78,3 @@ I lead the [packets research lab](https://packets-lab.github.io/) at the Univers
   <li><span>2024–2025</span><div>Head of the Department of Informatics</div></li>
   <li><span>2021–2024</span><div>Director of Research and Knowledge Exchange<br><small>School of Engineering and Informatics</small></div></li>
 </ol>
-
-## PhD supervision
-
-I welcome enquiries from prospective PhD students interested in computer networks. Studentships are sometimes available so please do email me if you are interested in pursuing a PhD with me as the supervisor.
-
-[Apply to Sussex ↗](https://www.sussex.ac.uk/study/apply){: .iv-apply }

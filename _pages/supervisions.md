@@ -6,6 +6,12 @@ description: I am passionate about training and mentoring early career researche
 nav: true
 ---
 
+#### PhD supervision
+
+I welcome enquiries from prospective PhD students interested in computer networks. Studentships are sometimes available so please do email me if you are interested in pursuing a PhD with me as the supervisor.
+
+[Apply to Sussex ↗](https://www.sussex.ac.uk/study/apply){: .iv-apply }
+
 #### associates
 2024 - 2025: [Giles Winchester](https://uk.linkedin.com/in/giles-winchester-912625189){:target="_blank" rel="noopener"}, Rethinking large-scale network management through the lens of neuroscience.
 <br>
