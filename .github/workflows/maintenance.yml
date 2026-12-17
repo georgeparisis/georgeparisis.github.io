@@ -114,7 +114,14 @@ jobs:
           home='https://georgeparisis.github.io'
           announcements=docs.select { |_,d| d.at_css('.iv-paper-news') }
           events=docs.fetch('/').css('.iv-event').map{ |e| e['href'] }
-          errors << 'News links and generated announcements differ' unless events.sort==announcements.keys.sort
+          if docs.key?('/news/')
+            archive=docs.fetch('/news/').css('.iv-event').map { |e| e['href'] }
+            errors << 'Archive and paper announcements differ' unless archive.sort == announcements.keys.sort
+            errors << 'Homepage should show the latest six announcements' unless events == archive.first(6)
+            errors << 'Missing archive link' if archive.size > 6 && !docs.fetch('/').at_css('.iv-news a[href="/news/"]')
+          else
+            errors << 'News links and generated announcements differ' unless events.sort == announcements.keys.sort
+          end
           announcements.each do |path,d|
             id=d.at_css('.paper-link')&.[]('href').to_s.delete_prefix('/publications/#paper-')
             entry=bib.entries[id]
