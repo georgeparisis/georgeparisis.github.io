@@ -1,9 +1,4 @@
 ---
 ---
-{%- assign venue = entry.journal | default: entry.booktitle | default: entry.venue -%}
-{%- if venue contains '(WoWMoM)' -%}
-  {%- assign venue = 'WoWMoM' -%}
-{%- elsif venue == 'HotNets-XII' -%}
-  {%- assign venue = 'HotNets' -%}
-{%- endif -%}
+{%- assign venue = entry.journal | default: entry.venue | default: entry.booktitle -%}
 <a class="pick" href="{{ '/publications/' | relative_url }}{{ key | escape }}/">{{ entry.title | escape }}<span>{{ venue | escape }} &nbsp;·&nbsp; {{ entry.year | escape }}</span></a>

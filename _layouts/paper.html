@@ -25,7 +25,7 @@ paper_detail: true
 </style>
 <article class="paper-view">
 <a class="back" href="{{ '/publications/' | relative_url }}#paper-{{ key | escape }}">← All publications</a>
-<div class="where">{{ entry.venue | default: entry.journal | default: entry.booktitle | escape }} · {{ entry.year }}</div>
+<div class="where">{{ entry.venue | default: entry.journal | default: entry.booktitle | escape }}{% if entry.presentation %} ({{ entry.presentation | escape }}){% endif %} · {{ entry.year }}</div>
 <h1>{{ entry.title | escape }}</h1>
 <div class="authors">{{ entry.byline | default: entry.author | escape }}</div>
 <p class="tools">
