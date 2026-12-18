@@ -45,8 +45,8 @@ nav: true
   {% assign items = past | where: 'group', group %}
   {% case group %}
   {% when 'current' %}{% assign items = current %}{% assign heading = 'Ongoing projects' %}{% assign label = 'Ongoing' %}{% assign anchor = 'ongoing' %}
-  {% when 'lead' %}{% assign heading = 'Completed research as PI or Co-PI' %}{% assign label = 'PI or Co-PI' %}{% assign anchor = 'research-projects-as-pi-or-co-pi' %}
-  {% when 'associate' %}{% assign heading = 'Completed research as Research Associate' %}{% assign label = 'Research Associate' %}{% assign anchor = 'research-projects-as-research-associate' %}
+  {% when 'lead' %}{% assign heading = 'Projects as PI or Co-PI' %}{% assign label = 'PI or Co-PI' %}{% assign anchor = 'research-projects-as-pi-or-co-pi' %}
+  {% when 'associate' %}{% assign heading = 'Projects as Research Associate' %}{% assign label = 'Research Associate' %}{% assign anchor = 'research-projects-as-research-associate' %}
   {% when 'consultancy' %}{% assign heading = 'Consultancy projects' %}{% assign label = 'Consultancy' %}{% assign anchor = 'consultancy-projects' %}
   {% endcase %}
   {% if items.size > 0 %}
