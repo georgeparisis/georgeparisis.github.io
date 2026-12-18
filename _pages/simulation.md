@@ -6,11 +6,9 @@ sitemap: true
 research_order: 3
 filter_name: Simulation and emulation
 topics: [Simulation and emulation]
-description: Simulation and emulation for testing transport protocols, training reinforcement learning agents and modelling data centres and satellite networks.
+description: Combining network simulation, emulation and operational measurements to evaluate transport protocols and assess the reliability of network digital twins.
 ---
 
-Which details of a real network must a model capture for an experiment to be useful? I investigate this question by comparing how transport protocols behave in simulations and in emulated networks running real protocol implementations.
+Network simulations make it possible to evaluate transport protocols across a wide range of workloads and network configurations. Yet differences in how simulators and operating systems implement packet pacing and loss recovery can change how a congestion control algorithm behaves. I investigate which of these mechanisms a model needs to capture by comparing simulations with experiments that run real transport protocols in emulated networks. With **RayNet**, we also use simulation to train and evaluate reinforcement learning agents under controlled, repeatable conditions.
 
-My work includes models of data centre networks and low Earth orbit satellite constellations. With **RayNet**, we connect network simulations to reinforcement learning tools so researchers can train and evaluate protocol designs under controlled, repeatable conditions.
-
-These experiments inform my interest in network digital twins. I am interested in how measurements from an operating network can be used to keep a model up to date, and how to tell when its predictions are reliable enough to guide a change to the network.
+A network digital twin must remain a useful model of a particular network as traffic patterns, routes and available capacity change. I am interested in how measurements from the operational network can guide model updates and reveal when predictions become unreliable. For example, before deploying a new congestion control algorithm, I want to establish how accurately the twin can predict changes in throughput and delay, and which predictions need further validation through emulation.

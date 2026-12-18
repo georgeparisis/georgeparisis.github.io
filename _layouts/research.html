@@ -33,10 +33,9 @@ layout: default
 {% endcapture %}
 <style>
 .research-page .return{font-size:14px}
-.research-page h1{font-size:clamp(32px,3.6vw,43px);margin:20px 0 28px;line-height:1.12}
-.research-page .columns{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(0,1fr);gap:clamp(36px,6vw,80px)}
+.research-page h1{font-size:clamp(27px,2.6vw,33px);text-wrap:balance;margin:20px 0 28px;line-height:1.12}
+.research-page .columns,.research-page .area-title{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(0,1fr);gap:clamp(36px,6vw,80px)}
 .research-page p{line-height:1.7;margin:0 0 15px;text-align:left}
-.research-page p:first-child{font:normal 21px/1.48 var(--serif);letter-spacing:-.01em}
 .research-page h2{font-size:27px;margin:0 0 10px}
 .research-page section{margin-top:32px}
 .research-page aside section:first-child{margin-top:0}
@@ -49,11 +48,11 @@ layout: default
 .research-page aside li{font-size:14px}
 .research-page aside h2{font-size:24px}
 .research-page nav{border-top:1px solid var(--rule);margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;gap:12px 35px;font-size:14px}
-@media(max-width:800px){.research-page .columns{grid-template-columns:1fr}.research-page p:first-child{font-size:19px}.research-page h1{margin-bottom:18px}}
+@media(max-width:800px){.research-page .columns,.research-page .area-title{grid-template-columns:1fr}.research-page h1{margin-bottom:18px}}
 </style>
 <article class="research-page">
 <a class="return" href="{{ '/' | relative_url }}#research">← Research interests</a>
-<h1>{{ page.title | escape }}</h1>
+<div class="area-title"><h1>{{ page.title | escape }}</h1></div>
 <div class="columns">
 <div>
 {{ content }}
