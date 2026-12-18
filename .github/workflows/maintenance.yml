@@ -140,10 +140,13 @@ jobs:
             errors << 'News links and generated announcements differ' unless events.sort == announcements.keys.sort
           end
           announcements.each do |path,d|
-            id=d.at_css('.paper-link')&.[]('href').to_s.delete_prefix('/publications/#paper-')
+            target=d.at_css('.paper-link')&.[]('href').to_s
+            id=target[%r{\A/publications/([^/]+)/\z},1]
+            errors << "#{path}: missing return link" unless docs[target]&.css('.paper-announcement a')&.any? { |a| a['href']==path }
+            errors << "#{path}: missing research link" unless d.at_css('.topic-links a')
             entry=bib.entries[id]
             errors << "#{path}: missing or mismatched paper" unless entry && norm(d.at_css('h1')&.text)==norm(entry[:title])
-            errors << "#{path}: missing abstract" if d.at_css('.abstract')&.text.to_s.strip.empty?
+            errors << "#{path}: missing summary" if d.at_css('.contribution')&.text.to_s.strip.empty?
           end
           docs.each do |path,d|
             duplicates(d.css('[id]').map{|el|el['id']}).each { |id| errors << "#{path}: duplicate HTML id #{id}" }
