@@ -9,8 +9,10 @@
 {% endif %}{% if entry.volume %}  volume = &#123;{{ entry.volume }}&#125;,
 {% endif %}{% if entry.number %}  number = &#123;{{ entry.number }}&#125;,
 {% endif %}{% if entry.articleno %}  articleno = &#123;{{ entry.articleno }}&#125;,
-{% endif %}{% if entry.pages %}  pages = &#123;{{ entry.pages }}&#125;,
-{% endif %}{% if entry.doi %}  doi = &#123;{{ entry.doi }}&#125;,
+{% endif %}{% if entry.pages %}  pages = &#123;{{ entry.pages | replace: '–', '--' }}&#125;,
+{% endif %}{% if entry.numpages %}  numpages = &#123;{{ entry.numpages | escape }}&#125;,
+{% if entry.presentation %}  note = &#123;{{ entry.presentation | escape }}&#125;,
+{% endif %}{% endif %}{% if entry.doi %}  doi = &#123;{{ entry.doi }}&#125;,
 {% elsif entry.preprint %}  url = &#123;{{ entry.preprint }}&#125;,
 {% endif %}  year = &#123;{{ entry.year }}&#125;
 &#125;</pre>
