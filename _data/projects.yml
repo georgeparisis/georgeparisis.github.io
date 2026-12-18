@@ -59,7 +59,6 @@
   start: '2019'
   end: '2021'
   funder: Innovate UK KTP and Moogsoft
-  url: https://info.ktponline.org.uk/action/details/partnership.aspx?id=10949
   amount: £276,803
   summary: Working with Professor Berthouze, we investigated distributed algorithms for calculating graph metrics and approximations tailored to large computer networks.
   papers: [C21, J7]
@@ -69,7 +68,6 @@
   start: '2015'
   end: '2016'
   funder: Sussex Research Development Fund
-  url: http://www.sussex.ac.uk/staff/research/sussexresearch/rdf/rdfawarded
   amount: £10,000
   papers: [C27, C16]
 - id: trilogy
@@ -78,7 +76,6 @@
   start: '2012'
   end: '2013'
   funder: European Union
-  url: http://www.trilogy2.it.uc3m.es
   summary: The project explored how applications could discover and use spare bandwidth, storage and computing capacity across networks, data centres and end systems.
 - id: pursuit
   group: associate
@@ -86,7 +83,6 @@
   start: '2010'
   end: '2013'
   funder: European Union
-  url: http://www.fp7-pursuit.eu/PursuitWeb/
   summary: I developed an information-centric network stack deployed on an international testbed and studied how to organise, locate and forward information. Our Cambridge team led PURSUIT, which won the EU Future Internet Award.
   papers: [J3, J4, J2, C8]
 - id: eiffel
@@ -95,7 +91,6 @@
   start: '2010'
   end: '2012'
   funder: European Union
-  url: http://www.fp7-eiffel.eu/
   summary: EIFFEL brought European researchers together to debate the future of the internet under the EU’s Seventh Framework Programme.
 - id: pened
   group: associate

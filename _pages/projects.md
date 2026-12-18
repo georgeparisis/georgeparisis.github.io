@@ -16,7 +16,7 @@ nav: true
 .gp-projects .award{display:block;color:var(--ink);font-weight:600;margin-top:3px}
 .gp-projects h3{font:600 18px/1.4 Inter,Arial,sans-serif;letter-spacing:-.018em;margin:0}
 .gp-projects p{font-size:15px;line-height:1.65;margin:8px 0 0;text-align:left}
-.gp-projects details,.gp-projects .record{font-size:14px;margin-top:10px;line-height:1.55}
+.gp-projects details{font-size:14px;margin-top:10px;line-height:1.55}
 .gp-projects summary{font-weight:550}
 .gp-projects .bibliography{list-style:none;margin:4px 0 0;padding:0 0 0 15px;border-left:2px solid var(--rule)}
 .gp-projects li{padding:5px 0}
@@ -67,7 +67,6 @@ nav: true
 <div>
 <h3>{{ p.title | escape }}</h3>
 {% if p.summary %}<p>{{ p.summary | escape }}</p>{% endif %}
-{% if p.url %}<div class="record"><a href="{{ p.url | escape }}" target="_blank" rel="noopener noreferrer">Project record ↗</a></div>{% endif %}
 {% if p.papers %}
 <details><summary>Related publications ({{ p.papers.size }})</summary>
 {% capture filter %}{% for k in p.papers %}@*[key={{ k }}]{% unless forloop.last %} || {% endunless %}{% endfor %}{% endcapture %}
