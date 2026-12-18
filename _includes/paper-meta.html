@@ -1,0 +1,24 @@
+{% assign entry = page.entry %}
+{% assign key = page.key %}
+<meta name="citation_title" content="{{ entry.title | escape }}">
+{% assign names = entry.author | split: ' and ' %}
+{% for name in names %}<meta name="citation_author" content="{{ name | strip | escape }}">
+{% endfor %}
+<meta name="citation_publication_date" content="{{ entry.year }}">
+{% assign announcement = site.news | where: "paper_key", key | first %}
+{% if entry.abstract or announcement %}
+<meta name="citation_abstract_html_url" content="{{ canonical | escape }}">
+{% endif %}
+{% if entry.journal %}<meta name="citation_journal_title" content="{{ entry.journal | escape }}">{% endif %}
+{% if entry.booktitle %}<meta name="citation_conference_title" content="{{ entry.booktitle | escape }}">{% endif %}
+{% if entry.volume %}<meta name="citation_volume" content="{{ entry.volume | replace: '--','–' | escape }}">{% endif %}
+{% if entry.number %}<meta name="citation_issue" content="{{ entry.number | escape }}">{% endif %}
+{% if entry.pages %}
+{% assign range = entry.pages | replace: '--','-' | replace: '–','-' | split: '-' %}
+<meta name="citation_firstpage" content="{{ range | first | escape }}">
+{% if range.size > 1 %}<meta name="citation_lastpage" content="{{ range | last | escape }}">{% endif %}
+{% endif %}
+{% if entry.doi %}<meta name="citation_doi" content="{{ entry.doi | escape }}">{% endif %}
+{% if entry.eprint %}<meta name="citation_arxiv_id" content="{{ entry.eprint | escape }}">{% endif %}
+{% if entry.pdf %}{% assign pdf = entry.pdf | absolute_url %}{% assign prefix = canonical | split: '/publications/' | first | append: '/publications/' %}{% assign start = pdf | slice: 0, prefix.size %}{% if start == prefix %}<meta name="citation_pdf_url" content="{{ pdf | escape }}">{% endif %}{% endif %}
+{% include paper-schema.html %}

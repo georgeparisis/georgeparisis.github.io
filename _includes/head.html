@@ -34,6 +34,15 @@
     {% capture summary %}{{ page.date | date: '%-d %B %Y' }} — {{ page.title }}. News from George Parisis at the University of Sussex.{% endcapture %}
   {% endif %}
 {% endif %}
+{% if page.paper_detail %}
+  {% assign heading = page.entry.title %}
+  {% assign summary = page.entry.abstract | default: site.data.paper_summaries[page.key] %}
+  {% unless summary %}
+    {% assign item = site.news | where: "paper_key", page.key | first %}
+    {% assign summary = item.content | default: page.entry.venue %}
+  {% endunless %}
+  {% include paper-meta.html %}
+{% endif %}
 {% unless page.url == '/' %}{% assign heading = heading | append: ' | ' | append: site.title %}{% endunless %}
 {% assign summary = summary | strip_html | normalize_whitespace | truncate: 190 %}
 <title>{{ heading | escape }}</title>
@@ -43,7 +52,7 @@
 {% assign card = site.og_image | absolute_url %}
 <meta property="og:locale" content="en_GB">
 <meta property="og:site_name" content="{{ site.title | escape }}">
-<meta property="og:type" content="{% if page.collection == 'news' %}article{% else %}website{% endif %}">
+<meta property="og:type" content="{% if page.collection == 'news' or page.paper_detail %}article{% else %}website{% endif %}">
 <meta property="og:title" content="{{ heading | escape }}">
 <meta property="og:description" content="{{ summary | escape }}">
 <meta property="og:url" content="{{ canonical | escape }}">

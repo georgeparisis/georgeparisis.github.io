@@ -128,9 +128,10 @@ scholar:
   replace_strings: true
   join_strings: true
 
-  details_dir: bibliography
-  details_layout: bibtex.html
-  details_link: Details
+  details_dir: publications
+  details_permalink: "/:details_dir/:key/"
+  details_layout: paper.html
+  details_link: false
 
   query: "@*"
 

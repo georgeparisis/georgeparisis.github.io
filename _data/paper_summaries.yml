@@ -1,0 +1,65 @@
+# Editorial summaries keyed by the permanent BibTeX key. Abstracts take precedence.
+P4: >-
+  FC-ADL tracks how relationships between microservice metrics change over time. It uses those changes to flag unusual behaviour and identify candidate causes. The evaluation compares fault detection and localisation across several scenarios and tests scalability using traces from Alibaba.
+P3: >-
+  How well do learned congestion controllers perform outside the conditions used to train them? This study compares publicly available algorithms with TCP Cubic and BBRv3, examining when fairness incentives built into the training objective carry over to new network conditions.
+P2: >-
+  Satellite handovers and changing routes make it difficult to distinguish congestion from other causes of delay and loss. OrbCC uses congestion measurements from individual hops to adjust the sending rate as conditions change along a satellite path.
+P1: >-
+  An analysis of Alibaba’s microservices examines how workloads, dependencies and service call graphs vary over time. A comparison with measurements from Meta highlights which assumptions about scaling and fault management need revisiting when designing realistic testbeds.
+J16: >-
+  The study examines how to design an in-vehicle network so that measurements taken along paths can distinguish the performance of individual links. It considers how the choice of topology affects whether every link can be identified.
+J5: >-
+  The paper examines how to distribute information using spare network capacity. Fountain coding lets receivers combine encoded packets from different sources and paths, with cached data also contributing to delivery as users move.
+J4: >-
+  The paper examines the interface between applications and an information-centric network. It considers how applications publish and retrieve named information and what support the underlying network must provide.
+J3: >-
+  This paper presents the design of a programmable information-centric network node. It describes how applications interact with the node, how its internal components process information and how researchers can use the platform to deploy and evaluate experimental applications.
+J2: >-
+  The paper follows an information-centric Internet architecture from design principles to a working prototype. It describes an open-source implementation, its deployment across a European testbed and early experiments assessing its performance.
+J1: >-
+  The paper explores how mobile devices can support financial transactions involving different banking and payment systems. It sets out an architecture for bringing those systems together while making use of services available on the device.
+C36: >-
+  The study compares network tomography methods for detecting and locating faults in centralised vehicle networks. It examines whether binary observations of paths can reveal where denial-of-service attacks affect the network.
+C34: >-
+  Two approaches to estimating internal link delays in vehicle networks are compared in simulation. Combining algebraic network tomography with a neural network reduced inference error relative to using the neural network alone.
+C27: >-
+  The authors implement NDP, a fat-tree topology and per-packet load balancing in OMNeT++ and INET. Simulation experiments illustrate how the models can be used to evaluate transport protocols under different data centre configurations.
+C22: >-
+  This poster explores how programmable control of an in-vehicle network could help connected vehicles maintain essential functions during failures. It considers the roles of network verification and security in that design.
+C18: >-
+  Multiple caches may hold copies of the same content. This work uses fountain codes to let caches transmit complementary packets simultaneously, and evaluates the resulting content delivery scheme in simulation.
+C17: >-
+  MMPTCP initially distributes packets across paths under a single congestion window, then changes how it uses those paths for longer transfers. The evaluation examines short-flow completion time alongside throughput and network utilisation.
+C16: >-
+  The paper describes an implementation of Multipath TCP for the ns-3 simulator. It explains how the model handles subflow management and loss recovery and illustrates its behaviour through example simulations.
+C15: >-
+  Trevi examines the interaction between data centre storage and network congestion. It explores how fountain coding and receiver-controlled transfers can spread demand when many clients compete for the same storage resources.
+C14: >-
+  This workshop paper considers how an information-centric network can make use of capacity that would otherwise go unused. The proposed design combines fountain coding, multiple delivery paths and caching to move information between publishers and mobile receivers.
+C13: >-
+  The paper explains how publishers and subscribers can exchange fountain-coded information. It traces the network operations needed to deliver encoded packets and reconstruct the requested content at the receiver.
+C12: >-
+  The authors implement an information-centric network and evaluate it on high-performance and wide-area testbeds. They examine how the prototype behaves under different experimental conditions and compare it with CCNx.
+C11: >-
+  Four demonstration applications illustrate how a single publish/subscribe interface can support different communication patterns. Each uses the services exposed by the underlying information-centric network nodes.
+C10: >-
+  This study explores where to replicate information to reduce network traffic. The algorithm distinguishes content by popularity and uses network information to guide placement. Experiments on a testbed and in simulation assess the approach.
+C9: >-
+  The paper considers which functions of an information-centric network could be controlled through software. It describes how those functions fit into a proposed architecture and outlines how to test the design.
+C8: >-
+  This demonstration uses the Blackadder prototype on an international testbed to run video, voice and web applications. The examples show how conventional application interactions can be supported by a publish/subscribe network.
+C7: >-
+  The authors compare two ways to maintain access to content as users move. One prepares subscriptions at likely reconnection points in advance, while the other moves buffered data after a change of attachment.
+C6: >-
+  DHTbd presents a block storage system for computing clusters built around a distributed hash table. Experiments examine input/output performance, scaling across a cluster and behaviour when multiple components fail.
+C5: >-
+  This workshop contribution considers how to implement a network organised around named information and the operations needed to exchange it.
+C4: >-
+  BLAST uses hashing to distribute storage across commodity cluster hardware. The paper examines whether a block-level interface can deliver an economical storage system while retaining compatibility with operating system storage services.
+C3: >-
+  A distributed hash table provides the storage layer beneath a block-level operating system interface. The paper examines how this separation lets different file systems use the same distributed storage infrastructure.
+C2: >-
+  KIXEM collects traffic measurements passively from routing nodes in a wireless community network. The authors evaluate the monitoring approach using a simulation based on part of the Athens Wireless Metropolitan Network.
+C1: >-
+  A mobile transaction scenario is used to identify what financial services must support when a phone participates in a payment. The analysis separates functional requirements from the technologies needed to implement them.

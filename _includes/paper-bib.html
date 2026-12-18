@@ -1,0 +1,16 @@
+<pre>@{{ type }}&#123;{{ entry.displayid | default: key }},
+  author = &#123;{{ entry.author | escape }}&#125;,
+  title = &#123;&#123;{{ entry.title | escape }}&#125;&#125;,
+{% if entry.journal %}  journal = &#123;{{ entry.journal | escape }}&#125;,
+{% elsif entry.booktitle %}  booktitle = &#123;{{ entry.booktitle | escape }}&#125;,
+{% endif %}{% if entry.howpublished %}  howpublished = &#123;{{ entry.howpublished | escape }}&#125;,
+{% endif %}{% if entry.eprint %}  eprint = &#123;{{ entry.eprint }}&#125;,
+{% endif %}{% assign prefix = entry.archivePrefix | default: entry.archiveprefix %}{% if prefix %}  archivePrefix = &#123;{{ prefix }}&#125;,
+{% endif %}{% if entry.volume %}  volume = &#123;{{ entry.volume }}&#125;,
+{% endif %}{% if entry.number %}  number = &#123;{{ entry.number }}&#125;,
+{% endif %}{% if entry.articleno %}  articleno = &#123;{{ entry.articleno }}&#125;,
+{% endif %}{% if entry.pages %}  pages = &#123;{{ entry.pages }}&#125;,
+{% endif %}{% if entry.doi %}  doi = &#123;{{ entry.doi }}&#125;,
+{% elsif entry.preprint %}  url = &#123;{{ entry.preprint }}&#125;,
+{% endif %}  year = &#123;{{ entry.year }}&#125;
+&#125;</pre>

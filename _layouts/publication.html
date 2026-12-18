@@ -16,6 +16,7 @@
 <div class="paper-entry" id="paper-{{ key }}" data-label="{{ label | escape }}" data-kind="{% if entry.category == 'workshop' %}workshop{% else %}{{ type }}{% endif %}" data-year="{{ entry.year | escape }}" data-areas="{{ topics | escape }}" data-resources="{% if entry.pdf or entry.preprint %}text {% endif %}{% if entry.code or entry.archiveurl contains 'github.com/' %}code {% endif %}{% if entry.dataset or entry.archiveurl contains 'figshare.com/' or entry.code contains 'InternetTraces' %}data{% endif %}">
 [{{ label }}] {{ entry.byline | escape }}, {% if type == 'article' or type == 'misc' or entry.quoted %}“{{ entry.title | escape }}”{% else %}{{ entry.title | escape }}{% endif %}, {% if type == 'article' %}in {% elsif type == 'misc' %}{% elsif entry.quoted %}In Proceedings of {% else %}in Proc. of {% endif %}<em>{{ entry.venue | escape }}</em>, {{ entry.year }}.{% if entry.note %} <em>({{ entry.note | escape }})</em>{% endif %}{% if entry.rate %} ({% if entry.ratetrack == 'full' %}Full-paper acceptance rate{% else %}Acceptance rate{% endif %} <a href="{{ entry.ratesource | replace: ' ', '~' | escape }}" title="{% if entry.ratetrack == 'full' %}Full papers: {% endif %}{% if entry.counts %}{{ entry.counts | escape }} papers accepted{% else %}Reported acceptance rate (see source){% endif %}">{{ entry.rate }}%</a>){% endif %}
 <div class="paper-tools">
+<a href="{{ '/publications/' | relative_url }}{{ key | escape }}/" aria-label="Details for {{ label | escape }}">Details</a> ·
 {% if entry.doi %}<a href="https://doi.org/{{ entry.doi | escape }}"><i class="ai ai-doi" aria-hidden="true"></i>DOI</a> · {% endif %}
 {% if entry.pdf %}<a href="{{ entry.pdf | escape }}">{{ pdf_icon }}PDF</a> · {% endif %}
 {% if entry.preprint %}
@@ -33,36 +34,10 @@
   {% endif %}
 {% endfor %}
 <details><summary aria-label="BibTeX for {{ key }}" aria-labelledby="bib-{{ key }}"><span id="bib-{{ key }}" hidden>BibTeX for {{ label }}</span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h8v8l-5 7H3l4-7H3zm11 0h8v8l-5 7h-3l4-7h-4z"/></svg>BibTeX</summary>
-<pre>@{{ type }}&#123;{{ label }},
-  author = &#123;{{ entry.author | escape }}&#125;,
-  title = &#123;&#123;{{ entry.title | escape }}&#125;&#125;,
-{% if entry.journal %}  journal = &#123;{{ entry.journal | escape }}&#125;,
-{% elsif entry.booktitle %}  booktitle = &#123;{{ entry.booktitle | escape }}&#125;,
-{% endif %}{% if entry.howpublished %}  howpublished = &#123;{{ entry.howpublished | escape }}&#125;,
-{% endif %}{% if entry.eprint %}  eprint = &#123;{{ entry.eprint }}&#125;,
-{% endif %}{% assign prefix = entry.archivePrefix | default: entry.archiveprefix %}{% if prefix %}  archivePrefix = &#123;{{ prefix }}&#125;,
-{% endif %}{% if entry.volume %}  volume = &#123;{{ entry.volume }}&#125;,
-{% endif %}{% if entry.number %}  number = &#123;{{ entry.number }}&#125;,
-{% endif %}{% if entry.pages %}  pages = &#123;{{ entry.pages }}&#125;,
-{% endif %}{% if entry.doi %}  doi = &#123;{{ entry.doi }}&#125;,
-{% elsif entry.preprint %}  url = &#123;{{ entry.preprint }}&#125;,
-{% endif %}  year = &#123;{{ entry.year }}&#125;
-&#125;</pre></details>
+{% include paper-bib.html %}</details>
 </div>
 </div>
 
 {% if page.url == '/publications/' %}
-{% assign authors = entry.author | split: ' and ' %}
-<script type="application/ld+json">
-{
- "@context":"https://schema.org",
- "@type":"ScholarlyArticle",
- "@id":"{{ '/publications/' | absolute_url }}#paper-{{ key }}",
- "headline":{{ entry.title | jsonify | replace: '<', '\u003c' }},
- "datePublished":"{{ entry.year }}",
- {% if entry.doi %}"sameAs":{{ entry.doi | prepend: 'https://doi.org/' | jsonify }},{% elsif entry.preprint %}"sameAs":{{ entry.preprint | jsonify }},{% endif %}
- {% if entry.journal %}"isPartOf":{"@type":"Periodical","name":{{ entry.journal | jsonify }}},{% elsif entry.booktitle %}"isPartOf":{"@type":"CreativeWork","name":{{ entry.booktitle | jsonify }}},{% endif %}
- "author":[{% for author in authors %}{% assign parts = author | split: ', ' %}{% assign person = parts | reverse | join: ' ' | strip %}{"@type":"Person",{% if person == 'G. Parisis' %}"@id":"{{ '/' | absolute_url }}#george-parisis","name":"George Parisis"{% else %}"name":{{ person | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]
-}
-</script>
+{% include paper-schema.html %}
 {% endif %}

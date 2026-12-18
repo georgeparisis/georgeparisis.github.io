@@ -6,4 +6,4 @@
 {%- elsif venue == 'HotNets-XII' -%}
   {%- assign venue = 'HotNets' -%}
 {%- endif -%}
-<a class="pick" href="{{ '/publications/' | relative_url }}#paper-{{ key | escape }}">{{ entry.title | escape }}<span>{{ venue | escape }} &nbsp;·&nbsp; {{ entry.year | escape }}</span></a>
+<a class="pick" href="{{ '/publications/' | relative_url }}{{ key | escape }}/">{{ entry.title | escape }}<span>{{ venue | escape }} &nbsp;·&nbsp; {{ entry.year | escape }}</span></a>
