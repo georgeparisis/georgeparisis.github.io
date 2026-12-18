@@ -46,6 +46,9 @@ nav: true
 #pf input[type=search],#pf select{display:block;width:100%;font:inherit;font-size:14px;color:var(--ink);background-color:#fffef9;border:1px solid #d8cdb1;border-radius:6px;padding:0 10px;min-height:42px}
 #pf input[type=search]{padding-left:44px;font-size:16px;min-height:48px}
 #pf .options{display:grid;grid-template-columns:1.6fr 2fr 1.5fr 1fr 1fr;gap:12px;margin:12px 0 16px}
+#pf .with-rate{grid-column:1/-1;display:flex;gap:9px;align-items:center;cursor:pointer;font-size:14px;font-weight:400;min-height:28px;width:fit-content}
+#pf .with-rate input{margin:0;width:17px;height:17px;accent-color:var(--link);cursor:pointer}
+#pf .with-rate input:focus-visible{outline:2px solid var(--link);outline-offset:3px}
 #pf label{font-weight:550;font-size:13px;min-width:0;display:block;margin:0}
 #pf select{font-weight:400;margin-top:4px}
 #pf .status{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;font-size:14px;color:#63573e}
@@ -79,6 +82,7 @@ nav: true
 <label>Resource<select name="resource"><option value="">All resources</option><option value="text">PDF or preprint</option><option value="code">Code</option><option value="data">Data or archive</option></select></label>
 <label>From<select name="from"><option value="">Any year</option></select></label>
 <label>To<select name="to"><option value="">Any year</option></select></label>
+<label class="with-rate"><input type="checkbox" name="rate" value="1">With acceptance rate</label>
 </div>
 <div class="status"><span role="status" aria-live="polite"></span><button type="reset">Clear filters</button></div>
 </form>
@@ -156,13 +160,14 @@ nav: true
     const s = {};
     for(const f of fields) {
       if(!f.name) continue;
-      s[f.name] = f.value;
+      s[f.name] = f.type==='checkbox' && !f.checked ? '' : f.value;
       if(s[f.name]) params.set(f.name,s[f.name]); else params.delete(f.name);
     }
     const selectedAreas = s.area===transportTheme ? transportAreas : [s.area];
     let count=0;
     for(const p of papers) {
       const match = (!s.kind || p.d.kind===s.kind) && (!s.area || selectedAreas.some(area=>p.areas.includes(area)))
+        && (!s.rate || !!p.d.rate)
         && (!s.resource || p.d.resources.split(' ').includes(s.resource))
         && (!s.from || p.year>=Number(s.from)) && (!s.to || p.year<=Number(s.to))
         && terms.every(t=>/^[cjpw]\d+$/.test(t) ? t===p.d.label.toLowerCase() : p.text.includes(t));
@@ -175,7 +180,7 @@ nav: true
     }
     empty.hidden = count>0;
     status.textContent = count+' of '+papers.length+' publications';
-    const active = [s.kind,s.area,s.resource,s.from,s.to].filter(Boolean).length;
+    const active = [s.kind,s.area,s.resource,s.rate,s.from,s.to].filter(Boolean).length;
     toggle.textContent = active ? 'Filters ('+active+')' : 'Filters';
     form.querySelector('button[type=reset]').disabled = !Object.values(s).some(Boolean);
     const url = new URL(location.href);
@@ -187,7 +192,8 @@ nav: true
   const params = new URLSearchParams(location.search);
   for(const f of fields) {
     if(!f.name || !params.has(f.name)) continue;
-    f.value=params.get(f.name);
+    if(f.type==='checkbox') f.checked=params.get(f.name)===f.value;
+    else f.value=params.get(f.name);
   }
   form.oninput = e => {
     const {from,to}=fields;
@@ -198,7 +204,7 @@ nav: true
   };
   form.onsubmit = e => e.preventDefault();
   form.onreset = () => setTimeout(update,0);
-  if(['kind','area','resource','from','to'].some(k=>fields[k].value)) toggle.setAttribute('aria-expanded','true');
+  if(fields.rate.checked || ['kind','area','resource','from','to'].some(k=>fields[k].value)) toggle.setAttribute('aria-expanded','true');
   form.hidden=false;
   update();
 })();
