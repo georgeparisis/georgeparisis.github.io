@@ -24,15 +24,17 @@ I lead the [packets research lab](https://packets-lab.github.io/) at the Univers
 <style>
 .iv-research-areas{padding:0;margin:18px 0 32px;list-style:none}
 .iv-research-areas li{border-top:1px solid var(--rule);padding:13px 0;font-size:15px;line-height:1.55;text-align:left}
+.iv-research-areas b a{color:var(--link);text-decoration:none;border:0}
+.iv-research-areas b a:hover,.iv-research-areas b a:focus-visible{text-decoration:underline;text-underline-offset:3px}
 .iv-research-areas li:last-child{padding-bottom:0}
 .iv-research-areas b{display:block;font-size:16px;font-weight:600;margin-bottom:3px;line-height:1.4}
 @media(max-width:600px){.iv-research-areas li{font-size:14px}.iv-research-areas b{font-size:15px}}
 </style>
 
 <ul class="iv-research-areas">
-  <li><b>AI-driven networking and data transport</b>Machine learning and reinforcement learning for network optimisation and protocol design, with a particular focus on congestion control and multipath communication in data centres, and LEO satellite constellations.</li>
-  <li><b>Network observability and root cause analysis</b>Functional connectivity, temporal graph analysis and machine learning to uncover dependencies, detect anomalies and identify root causes in large-scale distributed systems and microservice architectures.</li>
-  <li><b>Network simulation and digital twins</b>Simulation and emulation platforms for the design, evaluation and validation of next-generation network protocols and learning-based systems.</li>
+  <li><b><a href="{{ '/publications/' | relative_url }}?area=AI-driven+networking+and+data+transport" aria-label="AI-driven networking and data transport publications">AI-driven networking and data transport&nbsp;<span aria-hidden="true">→</span></a></b>Machine learning and reinforcement learning for network optimisation and protocol design, with a particular focus on congestion control and multipath communication in data centres, and LEO satellite constellations.</li>
+  <li><b><a href="{{ '/publications/' | relative_url }}?area=Observability+and+diagnosis" aria-label="Network observability and root cause analysis publications">Network observability and root cause analysis&nbsp;<span aria-hidden="true">→</span></a></b>Functional connectivity, temporal graph analysis and machine learning to uncover dependencies, detect anomalies and identify root causes in large-scale distributed systems and microservice architectures.</li>
+  <li><b><a href="{{ '/publications/' | relative_url }}?area=Simulation+and+emulation" aria-label="Network simulation and digital twins publications">Network simulation and digital twins&nbsp;<span aria-hidden="true">→</span></a></b>Simulation and emulation platforms for the design, evaluation and validation of next-generation network protocols and learning-based systems.</li>
 </ul>
 
 <style>

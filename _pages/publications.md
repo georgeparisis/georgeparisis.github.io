@@ -143,7 +143,11 @@ nav: true
   });
   const years = [...new Set(papers.map(p=>p.year))].sort((a,b)=>b-a);
   for (const y of years) for (const k of ['from','to']) fields[k].add(new Option(y,y));
-  for (const a of [...new Set(papers.flatMap(p=>p.areas))].sort()) fields.area.add(new Option(a,a));
+  const transportTheme = 'AI-driven networking and data transport';
+  const transportAreas = ['AI-driven networking', 'Transport and congestion control', 'Satellite networks'];
+  const options = new Set(papers.flatMap(p=>p.areas));
+  options.add(transportTheme);
+  for (const a of [...options].sort()) fields.area.add(new Option(a,a));
   function update() {
     const terms = clean(fields.q.value).split(' ');
     const params = new URLSearchParams(location.search);
@@ -153,9 +157,10 @@ nav: true
       s[f.name] = f.value;
       if(s[f.name]) params.set(f.name,s[f.name]); else params.delete(f.name);
     }
+    const selectedAreas = s.area===transportTheme ? transportAreas : [s.area];
     let count=0;
     for(const p of papers) {
-      const match = (!s.kind || p.d.kind===s.kind) && (!s.area || p.areas.includes(s.area))
+      const match = (!s.kind || p.d.kind===s.kind) && (!s.area || selectedAreas.some(area=>p.areas.includes(area)))
         && (!s.resource || p.d.resources.split(' ').includes(s.resource))
         && (!s.from || p.year>=Number(s.from)) && (!s.to || p.year<=Number(s.to))
         && terms.every(t=>/^[cjpw]\d+$/.test(t) ? t===p.d.label.toLowerCase() : p.text.includes(t));
