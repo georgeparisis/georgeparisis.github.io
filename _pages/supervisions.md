@@ -2,7 +2,6 @@
 layout: page
 permalink: /supervisions/
 title: supervisions
-description: I am passionate about training and mentoring early career researchers.
 nav: true
 ---
 
