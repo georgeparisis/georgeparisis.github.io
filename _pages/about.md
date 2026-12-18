@@ -32,9 +32,9 @@ My research focuses on the design, modelling and management of large-scale commu
 </style>
 
 <ul class="iv-research-areas">
-  <li><b><a href="{{ '/publications/' | relative_url }}?area=AI-driven+networking+and+data+transport" aria-label="AI-driven networking and data transport publications">AI-driven networking and data transport&nbsp;<span aria-hidden="true">→</span></a></b>Machine learning and reinforcement learning for network optimisation and protocol design, with a particular focus on congestion control and multipath communication in data centres, and LEO satellite constellations.</li>
-  <li><b><a href="{{ '/publications/' | relative_url }}?area=Observability+and+diagnosis" aria-label="Network observability and root cause analysis publications">Network observability and root cause analysis&nbsp;<span aria-hidden="true">→</span></a></b>Functional connectivity, temporal graph analysis and machine learning to uncover dependencies, detect anomalies and identify root causes in large-scale distributed systems and microservice architectures.</li>
-  <li><b><a href="{{ '/publications/' | relative_url }}?area=Simulation+and+emulation" aria-label="Network simulation and digital twins publications">Network simulation and digital twins&nbsp;<span aria-hidden="true">→</span></a></b>Simulation and emulation platforms for the design, evaluation and validation of next-generation network protocols and learning-based systems.</li>
+  <li><b><a href="{{ '/research/transport/' | relative_url }}">AI-driven networking and data transport&nbsp;<span aria-hidden="true">→</span></a></b>Machine learning and reinforcement learning for network optimisation and protocol design, with a particular focus on congestion control and multipath communication in data centres, and LEO satellite constellations.</li>
+  <li><b><a href="{{ '/research/observability/' | relative_url }}">Network observability and root cause analysis&nbsp;<span aria-hidden="true">→</span></a></b>Functional connectivity, temporal graph analysis and machine learning to uncover dependencies, detect anomalies and identify root causes in large-scale distributed systems and microservice architectures.</li>
+  <li><b><a href="{{ '/research/simulation/' | relative_url }}">Network simulation and digital twins&nbsp;<span aria-hidden="true">→</span></a></b>Simulation and emulation platforms for the design, evaluation and validation of next-generation network protocols and learning-based systems.</li>
 </ul>
 
 <style>

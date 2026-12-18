@@ -1,0 +1,9 @@
+fields: [code, dataset, archiveurl]
+# Optional short labels. Unlisted resources use the title of the associated paper.
+labels:
+  C45: Olympus experiments
+  J15: RayNet
+  C44: Mininet satellite testbed
+  C42: Mininet satellite testbed
+  C31: LEO satellite models for OMNeT++
+  C27: NDP model for OMNeT++/INET

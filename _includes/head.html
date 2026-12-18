@@ -3,6 +3,7 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 {% assign canonical = page.url | remove: 'index.html' | absolute_url %}
 {% assign heading = page.title | capitalize %}
+{% if page.layout == 'research' %}{% assign heading = page.title %}{% endif %}
 {% assign summary = page.description | default: site.description %}
 {% case page.url %}
 {% when '/404.html' %}
