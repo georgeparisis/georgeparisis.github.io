@@ -17,6 +17,25 @@ news_limit: 6
 
 I joined the University of Sussex as a Lecturer in Computer Science in 2013. I became Senior Lecturer in 2018, Reader in 2020 and Professor of Computer Networks in 2022. Before joining Sussex, I was a Research Associate at the University of Cambridge Computer Laboratory working with [Dirk Trossen](http://www.dirk-trossen.de/){:target="_blank" rel="noopener noreferrer"} and [Jon Crowcroft](https://www.cl.cam.ac.uk/~jac22/){:target="_blank" rel="noopener noreferrer"}. I received my PhD from the Athens University of Economics and Business in 2009.
 
+## Academic leadership
+
+<style>
+.iv-bio .iv-career {margin:1.1rem 0 1.6rem .28rem;padding:0;border-left:1px solid #dfca95;list-style:none}
+.iv-career li {position:relative;display:grid;grid-template-columns:8rem 1fr;align-items:baseline;padding:0 0 .7rem 1.15rem;line-height:1.5;text-align:left}
+.iv-career li:last-child {padding-bottom:0}
+.iv-career li::before {content:"";position:absolute;left:-5px;top:.45rem;width:9px;height:9px;border:1.5px solid #ac790f;background:#fffcf4;border-radius:50%}
+.iv-career li:first-child::before {background:#ac790f}
+.iv-career span {font-size:.82rem;color:#805600;font-weight:600}
+.iv-career small {display:block;color:#6d6149;font-size:.84rem;margin-top:.12rem}
+@media(max-width:580px){.iv-career li {grid-template-columns:1fr;gap:.1rem}}
+</style>
+
+<ol class="iv-career">
+  <li><span>2025–present</span><div><strong>Head of the School of Engineering and Informatics</strong><small>University of Sussex</small></div></li>
+  <li><span>2024–2025</span><div>Head of the Department of Informatics<small>University of Sussex</small></div></li>
+  <li><span>2021–2024</span><div>Director of Research and Knowledge Exchange<small>School of Engineering and Informatics, University of Sussex</small></div></li>
+</ol>
+
 ## Research
 
 My research focuses on the design, modelling and management of large-scale communication networks and distributed systems. My current research interests include:
@@ -51,22 +70,3 @@ My research focuses on the design, modelling and management of large-scale commu
 {% bibliography --template selected-paper --query @article[journal=IEEE/ACM Transactions on Networking || journal=IEEE Transactions on Networking] || @inproceedings[venue=IEEE INFOCOM && category=conference] %}
 <a class="all" href="{{ '/publications/' | relative_url }}">View all publications →</a>
 </section>
-
-## Academic leadership
-
-<style>
-.iv-bio .iv-career {margin:1.1rem 0 1.6rem .28rem;padding:0;border-left:1px solid #dfca95;list-style:none}
-.iv-career li {position:relative;display:grid;grid-template-columns:8rem 1fr;align-items:baseline;padding:0 0 .7rem 1.15rem;line-height:1.5;text-align:left}
-.iv-career li:last-child {padding-bottom:0}
-.iv-career li::before {content:"";position:absolute;left:-5px;top:.45rem;width:9px;height:9px;border:1.5px solid #ac790f;background:#fffcf4;border-radius:50%}
-.iv-career li:first-child::before {background:#ac790f}
-.iv-career span {font-size:.82rem;color:#805600;font-weight:600}
-.iv-career small {display:block;color:#6d6149;font-size:.84rem;margin-top:.12rem}
-@media(max-width:580px){.iv-career li {grid-template-columns:1fr;gap:.1rem}}
-</style>
-
-<ol class="iv-career">
-  <li><span>2025–present</span><div><strong>Head of the School of Engineering and Informatics</strong><small>University of Sussex</small></div></li>
-  <li><span>2024–2025</span><div>Head of the Department of Informatics<small>University of Sussex</small></div></li>
-  <li><span>2021–2024</span><div>Director of Research and Knowledge Exchange<small>School of Engineering and Informatics, University of Sussex</small></div></li>
-</ol>
