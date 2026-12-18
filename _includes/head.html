@@ -36,7 +36,7 @@
 {% endif %}
 {% if page.paper_detail %}
   {% assign heading = page.entry.title %}
-  {% assign summary = page.entry.abstract | default: site.data.paper_summaries[page.key] %}
+  {% assign summary = page.entry.abstract | default: site.data.paper_abstracts[page.key] | default: site.data.paper_summaries[page.key] %}
   {% unless summary %}
     {% assign item = site.news | where: "paper_key", page.key | first %}
     {% assign summary = item.content | default: page.entry.venue %}
