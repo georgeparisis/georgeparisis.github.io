@@ -5,6 +5,8 @@
 {% assign heading = page.title | capitalize %}
 {% assign summary = page.description | default: site.description %}
 {% case page.url %}
+{% when '/404.html' %}
+  <meta name="robots" content="noindex,follow">
 {% when '/blog/', '/blog/index.html' %}
   {% assign heading = 'Blog' %}
   <meta name="robots" content="noindex,follow">

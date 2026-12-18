@@ -1,0 +1,30 @@
+---
+layout: default
+title: Page not found
+description: Return to George Parisis’s homepage or find publications, projects and news.
+permalink: /404.html
+sitemap: false
+---
+<style>
+.missing{max-width:700px;margin:clamp(16px,6vw,82px) auto}
+.missing .error-code{font-size:15px;letter-spacing:.12em;color:var(--link);border-bottom:1px solid var(--rule);padding-bottom:16px;margin-bottom:26px}
+.missing form{margin:30px 0;display:flex;gap:10px;flex-wrap:wrap}
+.missing label{width:100%;font-size:15px;font-weight:600}
+.missing input,.missing button{font:inherit;padding:11px 14px;border-radius:6px}
+.missing input{flex:1 1 220px;min-width:0;color:var(--ink);background:transparent;border:1px solid currentColor}
+.missing input::placeholder{color:var(--ink);opacity:.76}
+.missing button{color:#302a1c;background:#f6d779;border:1px solid #b08d32;cursor:pointer;font-weight:600}
+.missing button:hover{background:#ffe697}
+.missing .routes{display:flex;flex-wrap:wrap;gap:12px 24px;padding-top:20px;border-top:1px solid var(--rule)}
+</style>
+<article class="missing">
+<div class="error-code">404</div>
+<h1>Page not found</h1>
+<p>The page may have moved or the link may be out of date.</p>
+<form action="{{ '/publications/' | relative_url }}" method="get" role="search" aria-label="Publications">
+<label for="paper-search">Search publications</label>
+<input type="search" name="q" id="paper-search" placeholder="Title, author or keyword" required>
+<button type="submit">Search →</button>
+</form>
+<p class="routes"><a href="{{ '/' | relative_url }}">Home</a><a href="{{ '/publications/' | relative_url }}">All publications</a><a href="{{ '/projects/' | relative_url }}">Research projects</a><a href="{{ '/news/' | relative_url }}">News archive</a></p>
+</article>
