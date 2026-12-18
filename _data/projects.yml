@@ -1,0 +1,122 @@
+# Dates use YYYY-MM. Leave end blank for an open-ended project.
+# group: lead, associate or consultancy. Papers use permanent BibTeX keys.
+- id: neuroscience
+  group: lead
+  title: Rethinking large-scale network management through the lens of neuroscience
+  start: '2023-04'
+  end: '2025-09'
+  funder: EPSRC
+  amount: £265,000
+  summary: Working with Professor Berthouze, the principal investigator, we explored how methods used to study the brain could reveal dependencies between network components from data alone.
+  papers: [C41, P4, P1, C37]
+- id: fair-rl-cc
+  group: lead
+  title: 'Fair-RL-CC: Towards Fair Congestion Control with Reinforcement Learning'
+  start: '2023-05'
+  end: '2023-06'
+  funder: GÉANT
+  amount: €30,000
+  summary: We investigated how competing flows could share bandwidth fairly without sacrificing network utilisation. The project also explored how to train and compare reinforcement learning policies in reproducible simulations.
+  papers: [C40, P3, C45]
+- id: motor-controllers
+  group: lead
+  title: Developing an Industry 4.0-ready system for real-time management and monitoring of motor controllers
+  start: '2022-06'
+  end: '2024-06'
+  funder: Innovate UK and Sprint Electric
+  amount: £289,000
+  summary: The project focused on software to help engineers configure and commission motor controllers on site or remotely, monitor devices over the internet and diagnose faults.
+- id: raptorq
+  group: lead
+  title: RaptorQ-based data transport for low Earth orbit satellite constellations
+  start: '2021'
+  end: '2021'
+  funder: GÉANT Innovation Programme
+  amount: €30,000
+  summary: The project explored how to use RaptorQ coding for data transport across rapidly changing satellite networks.
+  papers: [C38, C31, C42, P2]
+- id: large-scale-networks
+  group: lead
+  title: Effective and efficient operation, management and monitoring of large-scale networks
+  start: '2020'
+  end: '2024'
+  funder: Moogsoft and the School of Engineering and Informatics
+  amount: £264,000
+  summary: This collaboration with Professor Berthouze supported doctoral research into detecting and preventing network and service outages, and designing protocols using machine learning.
+  papers: [C35, C32, J12]
+- id: reinforcement-learning
+  group: lead
+  title: Reinforcement learning in next generation data transport mechanisms
+  start: '2019'
+  end: '2020'
+  funder: Amazon
+  amount: $27,200 in AWS credits
+  summary: We studied how deep neural networks could learn congestion and flow control policies using actor–critic methods. Amazon provided CPU and GPU resources through AWS.
+  papers: [J15]
+- id: graph-metrics
+  group: lead
+  title: Efficient and scalable computation of metrics for logical and physical IT infrastructure networks
+  start: '2019'
+  end: '2021'
+  funder: Innovate UK KTP and Moogsoft
+  url: https://info.ktponline.org.uk/action/details/partnership.aspx?id=10949
+  amount: £276,803
+  summary: Working with Professor Berthouze, we investigated distributed algorithms for calculating graph metrics and approximations tailored to large computer networks.
+  papers: [C21, J7]
+- id: data-centre-simulation
+  group: lead
+  title: Developing a simulation framework for data transport protocols in data centre networks
+  start: '2015'
+  end: '2016'
+  funder: Sussex Research Development Fund
+  url: http://www.sussex.ac.uk/staff/research/sussexresearch/rdf/rdfawarded
+  amount: £10,000
+  papers: [C27, C16]
+- id: trilogy
+  group: associate
+  title: FP7 Trilogy 2
+  start: '2012'
+  end: '2013'
+  funder: European Union
+  url: http://www.trilogy2.it.uc3m.es
+  summary: The project explored how applications could discover and use spare bandwidth, storage and computing capacity across networks, data centres and end systems.
+- id: pursuit
+  group: associate
+  title: FP7 PURSUIT — Pursuing a pub/sub Internet
+  start: '2010'
+  end: '2013'
+  funder: European Union
+  url: http://www.fp7-pursuit.eu/PursuitWeb/
+  summary: I developed an information-centric network stack deployed on an international testbed and studied how to organise, locate and forward information. Our Cambridge team led PURSUIT, which won the EU Future Internet Award.
+  papers: [J3, J4, J2, C8]
+- id: eiffel
+  group: associate
+  title: EIFFEL Support Action
+  start: '2010'
+  end: '2012'
+  funder: European Union
+  url: http://www.fp7-eiffel.eu/
+  summary: EIFFEL brought European researchers together to debate the future of the internet under the EU’s Seventh Framework Programme.
+- id: pened
+  group: associate
+  title: PENED 2003
+  start: '2006'
+  end: '2009'
+  funder: Greek Secretariat of Research and Technology (GSRT)
+  summary: This project funded my doctoral research.
+- id: aegean
+  group: consultancy
+  title: Metropolitan optical fibre networks in the Northern Aegean
+  start: '2004'
+  end: '2009'
+  funder: Greek Information Society, 3rd CSF, Measure 4.2
+  role: Technical support consultant
+  summary: I helped design and supervise the construction of fibre networks connecting public institutions in Chios, Samos and Mitilini, and coordinated project activities.
+- id: sports
+  group: consultancy
+  title: Access management and ticketing for the Greek football league
+  start: '2006'
+  end: '2008'
+  funder: Greek General Secretariat of Sports, Ministry of Culture
+  role: Consulting committee member
+  summary: I served on the committee designing a nationwide stadium access system combining electronic ticket readers, turnstiles and local networks.
