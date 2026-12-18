@@ -25,6 +25,9 @@ jobs:
       - name: Build website
         run: bundle exec jekyll build --trace
 
+      - name: Generate academic CV from website and Word template
+        run: bash _cv/generate.sh
+
       - name: Verify publications and BibTeX controls
         run: |
           python3 - <<'PY'

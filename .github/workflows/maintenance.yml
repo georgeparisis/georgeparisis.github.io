@@ -32,6 +32,9 @@ jobs:
           rm -f Gemfile.lock
           bundle install
           bundle exec jekyll build --trace
+      - name: Generate academic CV from website and Word template
+        run: bash _cv/generate.sh
+
       - name: Check publications, metadata, news and internal links
         run: |
           bundle exec ruby <<'RUBY'
