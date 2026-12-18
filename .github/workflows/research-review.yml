@@ -81,7 +81,17 @@ jobs:
           seen={}
           names=Hash.new { |h,k| h[k]=[] }
           resources=Hash.new { |h,k| h[k]=[] }
+          # Match permanent keys and titles. Display numbers may change.
+          no_project = {
+            'J13' => "Internet Traffic Volumes Are Not Gaussian -- They Are Log-Normal: An 18-Year Longitudinal Study With Implications for Modelling and Prediction",
+            'C44' => "Emulation vs Simulation: A Case Study from Congestion Control Algorithms in Low Earth Orbit Satellite Networks",
+            'C43' => "Tempest: A GPU-Accelerated Engine for Streaming Temporal Random Walks",
+            'C12' => "Implementation and Evaluation of an Information-Centric Network"
+          }
+          no_abstract = {'C5' => "Towards an implementation of an information-centric network"}
+          exceptions=[]
           missing=[]
+          pending=[]
           entries.each do |e|
             k=e.key
             f=->(field){e[field].to_s.strip}
@@ -114,6 +124,11 @@ jobs:
             note[b,"#{id} no pages or article number"] if [:article,:inproceedings].include?(e.type) && f[:pages].empty? && f[:articleno].empty? && f[:year].to_i<Date.today.year && f[:presentation].empty?
             unless [f[:abstract],abstracts[k],news[k]].any?{|s| present(s)}
               missing << id
+              if no_abstract.key?(k) && title==norm(no_abstract[k]) && f[:presentation]=='Presentation'
+                exceptions << "#{id} — workshop presentation without an available original abstract"
+              else
+                pending << id
+              end
               note[b,"#{id} has neither abstract nor summary"] unless present(summaries[k])
             end
             if e[:author].respond_to?(:map)
@@ -133,7 +148,13 @@ jobs:
               url
             end
             note[r,"#{id} has a resource label but no resource URL"] if labels.key?(k) && urls.empty?
-            note[r,"#{id} has resources but no project association. Check whether a project applies."] if urls.any? && !linked.include?(k)
+            if urls.any? && !linked.include?(k)
+              if no_project.key?(k) && title==norm(no_project[k])
+                exceptions << "#{id} — no associated project"
+              else
+                note[r,"#{id} has resources but no project association. Check whether a project applies."]
+              end
+            end
           end
           names.each_value do |pairs|
             note[b,"Check surname variants #{pairs.uniq.inspect}"] if pairs.map(&:first).uniq.size>1
@@ -180,7 +201,11 @@ jobs:
           end
           report << "## Abstract coverage"
           report << "#{keys.size-missing.size} papers with abstracts. #{missing.size} without a full abstract."
-          report << CGI.escapeHTML(missing.join(', ')) if missing.any?
+          report << "Abstracts to review: #{CGI.escapeHTML(pending.join(', '))}" if pending.any?
+          report << ""
+          report << "## Previously reviewed exceptions (#{exceptions.size})"
+          report << "None currently apply." if exceptions.empty?
+          exceptions.each { |line| report << "- #{CGI.escapeHTML(line)}" }
           puts report
           File.open(ENV.fetch('GITHUB_STEP_SUMMARY'),'a'){|file|file.puts report}
           RUBY
