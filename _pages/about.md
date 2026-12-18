@@ -19,7 +19,7 @@ I joined the University of Sussex as a Lecturer in Computer Science in 2013. I b
 
 ## Research
 
-I lead the [packets research lab](https://packets-lab.github.io/) at the University of Sussex. My research focuses on the design, modelling and management of large-scale communication networks and distributed systems. My current research interests include:
+My research focuses on the design, modelling and management of large-scale communication networks and distributed systems. My current research interests include:
 
 <style>
 .iv-research-areas{padding:0;margin:18px 0 32px;list-style:none}
