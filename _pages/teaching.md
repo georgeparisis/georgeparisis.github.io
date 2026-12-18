@@ -37,7 +37,7 @@ nav: true
 <p>How operating systems manage processes, threads, memory and file systems. Students explore how processes synchronise and communicate through shared memory and message passing.</p>
 </li>
 <li>
-<header><b>Computer Networks <a href="https://www.sussex.ac.uk/study/modules/undergraduate/2026/89285-computer-networks" target="_blank" rel="noopener noreferrer">G5115</a></b><span>2013–present</span></header>
+<header><b>Computer Networks <a href="https://www.sussex.ac.uk/study/modules/undergraduate/2026/89285-computer-networks" target="_blank" rel="noopener noreferrer">G5115</a></b><span>2015–present</span></header>
 <p>A top-down introduction to the Internet, from programming with TCP/IP to routing and packet switching. Topics include local area networks, congestion control and network security.</p>
 </li>
 </ul>

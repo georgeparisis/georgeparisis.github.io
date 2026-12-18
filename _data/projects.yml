@@ -13,7 +13,7 @@
   group: lead
   title: 'Fair-RL-CC: Towards Fair Congestion Control with Reinforcement Learning'
   start: '2023-05'
-  end: '2023-06'
+  end: '2023-11'
   funder: GÉANT
   amount: €30,000
   summary: We investigated how competing flows could share bandwidth fairly without sacrificing network utilisation. The project also explored how to train and compare reinforcement learning policies in reproducible simulations.
@@ -65,16 +65,16 @@
 - id: data-centre-simulation
   group: lead
   title: Developing a simulation framework for data transport protocols in data centre networks
-  start: '2015'
-  end: '2016'
+  start: '2014-12'
+  end: '2015-07'
   funder: Sussex Research Development Fund
-  amount: £10,000
+  amount: £10,635
   papers: [C27, C16]
 - id: trilogy
   group: associate
   title: FP7 Trilogy 2
-  start: '2012'
-  end: '2013'
+  start: '2013-02'
+  end: '2013-09'
   funder: European Union
   summary: The project explored how applications could discover and use spare bandwidth, storage and computing capacity across networks, data centres and end systems.
 - id: pursuit
