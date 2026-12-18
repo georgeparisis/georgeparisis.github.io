@@ -28,7 +28,7 @@ nav: true
 <h1>Academic service</h1>
 
 <section>
-<h2>Funding reviews</h2>
+<h2>Grant reviewing</h2>
 <ul>
 <li>Member of the EPSRC College of Peer Reviewers</li>
 <li>Member of the UKRI Talent Peer Review College</li>
