@@ -13,7 +13,7 @@ paper_detail: true
 .iv-main .paper-view{max-width:820px;margin:auto}
 .paper-view .back{font-size:14px;display:inline-block;margin-bottom:28px}
 .paper-view .where{font-size:15px;color:var(--link);font-weight:550}
-.paper-view h1{font-size:clamp(29px,3.1vw,40px);line-height:1.14;margin:13px 0 17px}
+.paper-view h1{font-size:clamp(27px,2.6vw,33px);line-height:1.14;margin:13px 0 17px}
 .paper-view .authors{font-size:17px}
 .paper-view .tools{display:flex;gap:10px 22px;flex-wrap:wrap;font-size:15px;margin:18px 0 0}
 .paper-view section{border-top:1px solid var(--rule);margin-top:25px;padding-top:20px}
@@ -25,18 +25,18 @@ paper_detail: true
 </style>
 <article class="paper-view">
 <a class="back" href="{{ '/publications/' | relative_url }}#paper-{{ key | escape }}">← All publications</a>
-<div class="where">{{ entry.venue | default: entry.journal | default: entry.booktitle | escape }}{% if entry.presentation %} ({{ entry.presentation | escape }}){% endif %} · {{ entry.year }}</div>
+<div class="where">[{{ entry.displayid | default: key | escape }}] · {{ entry.venue | default: entry.journal | default: entry.booktitle | escape }}{% if entry.presentation %} ({{ entry.presentation | escape }}){% endif %} · {{ entry.year }}</div>
 <h1>{{ entry.title | escape }}</h1>
 <div class="authors">{{ entry.byline | default: entry.author | escape }}</div>
 <p class="tools">
-{% if entry.doi %}<a href="https://doi.org/{{ entry.doi | escape }}">DOI</a>{% endif %}
-{% if entry.pdf %}<a href="{{ entry.pdf | escape }}">PDF</a>{% endif %}
-{% if entry.preprint %}<a href="{{ entry.preprint | escape }}">{% if entry.preprint contains 'arxiv.org/abs/' %}arXiv{% else %}Preprint{% endif %}</a>
-{% if entry.preprint contains 'arxiv.org/abs/' and entry.pdf == nil %}<a href="{{ entry.preprint | replace: '/abs/','/pdf/' | escape }}">Preprint PDF</a>{% endif %}
-{% elsif entry.url %}<a href="{{ entry.url | escape }}">Paper</a>{% endif %}
-{% if entry.code %}<a href="{{ entry.code | escape }}">Code</a>{% endif %}
-{% if entry.dataset %}<a href="{{ entry.dataset | escape }}">Dataset</a>{% endif %}
-{% if entry.archiveurl %}<a href="{{ entry.archiveurl | escape }}">Code &amp; data</a>{% endif %}
+{% if entry.doi %}<a class="resource-out" href="https://doi.org/{{ entry.doi | escape }}">DOI</a>{% endif %}
+{% if entry.pdf %}<a class="resource-out" href="{{ entry.pdf | escape }}">PDF</a>{% endif %}
+{% if entry.preprint %}<a class="resource-out" href="{{ entry.preprint | escape }}">{% if entry.preprint contains 'arxiv.org/abs/' %}arXiv{% else %}Preprint{% endif %}</a>
+{% if entry.preprint contains 'arxiv.org/abs/' and entry.pdf == nil %}<a class="resource-out" href="{{ entry.preprint | replace: '/abs/','/pdf/' | escape }}">Preprint PDF</a>{% endif %}
+{% elsif entry.url %}<a class="resource-out" href="{{ entry.url | escape }}">Paper</a>{% endif %}
+{% if entry.code %}<a class="resource-out" href="{{ entry.code | escape }}">Code</a>{% endif %}
+{% if entry.dataset %}<a class="resource-out" href="{{ entry.dataset | escape }}">Dataset</a>{% endif %}
+{% if entry.archiveurl %}<a class="resource-out" href="{{ entry.archiveurl | escape }}">Code &amp; data</a>{% endif %}
 <a href="#bibtex">BibTeX</a>
 </p>
 {% if paper_abstract or item or synopsis %}
@@ -46,6 +46,8 @@ paper_detail: true
 {% else %}<h2>Summary</h2><div class="abstract">{{ synopsis | escape }}</div>{% endif %}
 </section>
 {% endif %}
+{% if item %}<p class="paper-announcement"><a href="{{ item.url | relative_url }}">{{ item.title | escape }} · {{ item.date | date: '%-d %B %Y' }} →</a></p>{% endif %}
+{% include research-links.html id=key %}
 <section id="bibtex">
 <div class="cite"><h2>BibTeX</h2><button id="copy-paper" type="button" aria-live="polite">Copy BibTeX</button></div>
 {% include paper-bib.html %}

@@ -1,0 +1,19 @@
+{% assign catalog = site.pages | where: 'url', '/publications/' | first %}
+{% assign themes = site.pages | where: 'layout','research' | sort: 'research_order' %}
+{% assign matched = false %}
+{% capture theme_links %}
+{% for theme in themes %}
+  {% for topic in theme.topics %}
+    {% if catalog.areas[topic] contains include.id %}
+      {% assign matched = true %}<a href="{{ theme.url | relative_url }}">{{ theme.title | escape }}</a>{% break %}
+    {% endif %}
+  {% endfor %}
+{% endfor %}
+{% unless matched %}
+  {% for pair in catalog.areas %}
+    {% if pair[1] contains include.id %}<a href="{{ '/publications/' | relative_url }}?area={{ pair[0] | url_encode }}">{{ pair[0] | escape }}</a>{% endif %}
+  {% endfor %}
+{% endunless %}
+{% endcapture %}
+{% assign links_text = theme_links | strip %}
+{% if links_text != empty %}<nav class="topic-links" aria-label="Related research"><strong>Related research</strong>{{ links_text }}</nav>{% endif %}

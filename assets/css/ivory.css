@@ -79,3 +79,16 @@ body.ivory {
   text-decoration-thickness: 1px;
   text-underline-offset: .18em;
 }
+
+.iv-main :is(.gp-projects,.news-archive,.service-page,.teaching,.post-header) h1 {font-size:clamp(29px,3vw,36px)}
+.iv-main .topic-links {display:grid;gap:7px;justify-items:start;margin:24px 0 0;border-top:1px solid var(--rule);padding-top:16px;font-size:15px}
+.topic-links strong {font-size:14px}
+.paper-announcement {margin:20px 0;font-size:15px}
+.iv-main .resource-out::after {content:" ↗";font-size:.82em}
+.iv-main .post p.supervised {display:grid;grid-template-columns:8.2rem minmax(0,1fr);position:relative;border-left:1px solid var(--rule);margin:0 0 0 5px;padding:0 0 18px 19px;line-height:1.55;text-align:left}
+.supervised::before {content:"";position:absolute;left:-5px;top:.48em;width:9px;height:9px;box-sizing:border-box;border:1.5px solid var(--link);background:var(--tint,#fffcf4);border-radius:50%}
+h2 + .supervised::before {background:var(--link)}
+.supervised .term {color:var(--link);font-size:.85em;font-weight:600;line-height:1.85}
+.supervised strong {font-weight:600}
+.iv-main .post :is(#research-associates,#phd-students) {font-size:clamp(23px,2.4vw,28px);margin:28px 0 18px}
+@media(max-width:600px){.iv-main .post p.supervised{grid-template-columns:1fr;gap:3px}}

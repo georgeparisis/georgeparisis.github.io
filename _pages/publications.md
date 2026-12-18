@@ -8,7 +8,7 @@ areas:
   Transport and congestion control: [P2, P3, J14, J11, C45, C44, C42, C40, C38, C27, C24, C19, C17, C16, C15]
   Satellite networks: [P2, C44, C42, C38, C31]
   Simulation and emulation: [J15, C44, C31, C27, C16]
-  Observability and diagnosis: [P4, P1, J16, J12, J7, C41, C39, C37, C36, C35, C34, C33, C32, C30, C25, C23, C21, C2]
+  Observability and diagnosis: [C43, P4, P1, J16, J12, J7, C41, C39, C37, C36, C35, C34, C33, C32, C30, C25, C23, C21, C2]
   Graphs and complex systems: [P4, P1, J12, J10, J8, J7, C43, C41, C37, C35, C32, C25, C21]
   In-vehicle networks: [J16, C39, C36, C34, C33, C30, C22]
   Traffic analysis: [J13, C26, C23, C17]
@@ -147,7 +147,9 @@ nav: true
   const transportAreas = ['AI-driven networking', 'Transport and congestion control', 'Satellite networks'];
   const options = new Set(papers.flatMap(p=>p.areas));
   options.add(transportTheme);
-  for (const a of [...options].sort()) fields.area.add(new Option(a,a));
+  const areaNames = {'Observability and diagnosis':'Network observability and root cause analysis','Simulation and emulation':'Network simulation and digital twins'};
+  const nameOf = a => areaNames[a] || a;
+  for (const a of [...options].sort((a,b)=>nameOf(a).localeCompare(nameOf(b)))) fields.area.add(new Option(nameOf(a),a));
   function update() {
     const terms = clean(fields.q.value).split(' ');
     const params = new URLSearchParams(location.search);

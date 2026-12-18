@@ -51,9 +51,9 @@ My research focuses on the design, modelling and management of large-scale commu
 </style>
 
 <ul class="iv-research-areas">
-  <li><b><a href="{{ '/research/transport/' | relative_url }}">AI-driven networking and data transport&nbsp;<span aria-hidden="true">→</span></a></b>Machine learning and reinforcement learning for network optimisation and protocol design, with a particular focus on congestion control and multipath communication in data centres, and LEO satellite constellations.</li>
-  <li><b><a href="{{ '/research/observability/' | relative_url }}">Network observability and root cause analysis&nbsp;<span aria-hidden="true">→</span></a></b>Functional connectivity, temporal graph analysis and machine learning to uncover dependencies, detect anomalies and identify root causes in large-scale distributed systems and microservice architectures.</li>
-  <li><b><a href="{{ '/research/simulation/' | relative_url }}">Network simulation and digital twins&nbsp;<span aria-hidden="true">→</span></a></b>Simulation and emulation platforms for the design, evaluation and validation of next-generation network protocols and learning-based systems.</li>
+  <li><b><a href="{{ '/research/transport/' | relative_url }}">AI-driven networking and data transport&nbsp;<span aria-hidden="true">→</span></a></b>Training congestion control algorithms to share bandwidth fairly and adapt to changing conditions, including satellite handovers and sudden changes in delay.</li>
+  <li><b><a href="{{ '/research/observability/' | relative_url }}">Network observability and root cause analysis&nbsp;<span aria-hidden="true">→</span></a></b>Using functional connectivity to detect anomalies in microservices and exploring how AI agents could test possible causes against operational data.</li>
+  <li><b><a href="{{ '/research/simulation/' | relative_url }}">Network simulation and digital twins&nbsp;<span aria-hidden="true">→</span></a></b>Combining simulation, emulation and operational measurements to assess how reliably network models predict the effects of protocol changes.</li>
 </ul>
 
 <style>

@@ -6,10 +6,10 @@ layout: default
 .iv-paper-news .back-link {display:inline-block;margin-bottom:2rem;font-size:.93rem}
 .iv-paper-news .notice {display:flex;flex-wrap:wrap;gap:.4rem 1.1rem;align-items:baseline;color:#62583f;font-size:.9rem}
 .iv-paper-news .notice span {background:#fff4ce;color:#674900;border-radius:1rem;padding:.2rem .85rem}
-.iv-paper-news h1 {font-size:clamp(1.65rem,3vw,2.35rem);margin:1rem 0}
+.iv-paper-news h1 {font-size:clamp(27px,2.6vw,33px);margin:1rem 0}
 .iv-paper-news .venue {color:#62583f;margin-top:.25rem}
 .iv-paper-news h2 {font-size:1.75rem;margin-top:1.65rem;padding-top:1.4rem;border-top:1px solid var(--rule)}
-.iv-paper-news .abstract {line-height:1.75}
+.iv-paper-news .contribution {line-height:1.75;border-top:1px solid var(--rule);margin-top:1.4rem;padding-top:1.2rem;text-align:left}
 .iv-paper-news .paper-link {display:inline-block;font-weight:550;border-bottom:1px solid currentColor;margin-top:.75rem}
 </style>
 <article class="iv-paper-news">
@@ -18,7 +18,9 @@ layout: default
   <h1>{{ page.paper_title | default: page.title | escape }}</h1>
   <div>{{ page.authors | escape }}</div>
   <div class="venue">{{ page.venue | escape }}</div>
-  <h2>Abstract</h2>
-  <div class="abstract">{{ content }}</div>
-  {% if page.paper_key %}<a class="paper-link" href="{{ '/publications/' | relative_url }}#paper-{{ page.paper_key | escape }}">View publication and BibTeX →</a>{% endif %}
+  {% assign key = page.paper_key %}
+  {% assign brief = page.summary | default: site.data.news_summaries[key] | default: site.data.paper_summaries[key] %}
+  <div class="contribution"><p>{{ brief | default: content | strip_html | strip | truncatewords: 65 | escape }}</p></div>
+  {% if key %}<a class="paper-link" href="{{ '/publications/' | relative_url }}{{ key | escape }}/">View publication and BibTeX →</a>
+  {% include research-links.html id=key %}{% endif %}
 </article>
