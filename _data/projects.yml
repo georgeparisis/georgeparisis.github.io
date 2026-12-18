@@ -7,7 +7,7 @@
   end: '2025-09'
   funder: EPSRC
   amount: £265,000
-  summary: Working with Professor Berthouze, the principal investigator, we explored how methods used to study the brain could reveal dependencies between network components from data alone.
+  summary: Working with Professor Berthouze, we explored how methods used to study the brain could reveal dependencies between network components from data alone.
   papers: [C41, P4, P1, C37]
 - id: fair-rl-cc
   group: lead
