@@ -138,8 +138,11 @@ for ident,name in [('research-associates','Research Associates'),('phd-students'
     block=sup.get_element_by_id(ident).getnext()
     lines=[]
     while block is not None and block.tag=='p':
+        # Omit web-only PDF labels while retaining punctuation and co-supervisors.
+        for link in block.find_class('thesis-pdf'):
+            link.drop_tree()
         for br in block.xpath('.//br'):br.tail='|'+(br.tail or '')
-        lines.extend(s.strip() for s in txt(block).split('|') if s.strip())
+        lines.extend(s.strip() for s in txt(block).replace(' .', '.').split('|') if s.strip())
         block=block.getnext()
     assert lines
     for s in lines:
