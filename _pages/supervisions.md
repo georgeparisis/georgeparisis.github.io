@@ -43,7 +43,7 @@ I welcome enquiries from prospective PhD students interested in computer network
 <span class="term">2022–present:</span> <span>**[Aiden Valentine](https://uk.linkedin.com/in/aiden-valentine26){:target="_blank" rel="noopener"}**, Data transport protocols for LEO satellite constellations.</span>
 {: .supervised }
 
-<span class="term">2021–2025:</span> <span>**[Giles Winchester](https://uk.linkedin.com/in/giles-winchester-912625189){:target="_blank"}**, Towards the management of complex computer networks through the lens of neuroscience (with Prof Berthouze)&nbsp;[PDF](https://ndownloader.figshare.com/files/59725988){: .thesis-pdf target="_blank" rel="noopener noreferrer" aria-label="PDF of Giles Winchester’s doctoral thesis (opens in a new tab)"}.</span>
+<span class="term">2021–2025:</span> <span>**[Giles Winchester](https://uk.linkedin.com/in/giles-winchester-912625189){:target="_blank"}**, Managing complex computer networks through the lens of neuroscience (with Prof Berthouze)&nbsp;[PDF](https://ndownloader.figshare.com/files/59725988){: .thesis-pdf target="_blank" rel="noopener noreferrer" aria-label="PDF of Giles Winchester’s doctoral thesis (opens in a new tab)"}.</span>
 {: .supervised }
 
 <span class="term">2019–2024:</span> <span>**[Amani Ibraheem](https://sa.linkedin.com/in/amani-ibraheem-071ab842){:target="_blank" rel="noopener"}**, In-vehicle network monitoring with network tomography (with Prof Sheng)&nbsp;[PDF](https://ndownloader.figshare.com/files/43921692?download=true){: .thesis-pdf target="_blank" rel="noopener noreferrer" aria-label="PDF of Amani Ibraheem’s doctoral thesis (opens in a new tab)"}.</span>
@@ -55,7 +55,8 @@ I welcome enquiries from prospective PhD students interested in computer network
 <span class="term">2016–2020:</span> <span>**[Vassilis Klimis](https://uk.linkedin.com/in/vasiliosklimis){:target="_blank"}**, Abstractions and optimisations for model-checking software-defined networks (with Prof Reus)&nbsp;[PDF](https://ndownloader.figshare.com/files/41189264?download=1){: .thesis-pdf target="_blank" rel="noopener noreferrer" aria-label="PDF of Vassilis Klimis’s doctoral thesis (opens in a new tab)"}.</span>
 {: .supervised }
 
-<span class="term">2015–2019:</span> <span>**[Mohammed Alasmar](https://uk.linkedin.com/in/mohammed-alasmar-854497170){:target="_blank"}**, Understanding the characteristics of Internet traffic and designing an efficient RaptorQ-based data transport protocol for modern data centres&nbsp;[PDF](https://ndownloader.figshare.com/files/41183813){: .thesis-pdf target="_blank" rel="noopener noreferrer" aria-label="PDF of Mohammed Alasmar’s doctoral thesis (opens in a new tab)"}.</span>
+<span class="term">2015–2019:</span> <span>**[Mohammed Alasmar](https://uk.linkedin.com/in/mohammed-alasmar-854497170){:target="_blank"}**, 
+Designing an efficient RaptorQ-based data transport protocol for modern data centres&nbsp;[PDF](https://ndownloader.figshare.com/files/41183813){: .thesis-pdf target="_blank" rel="noopener noreferrer" aria-label="PDF of Mohammed Alasmar’s doctoral thesis (opens in a new tab)"}.</span>
 {: .supervised }
 
 <span class="term">2014–2019:</span> <span>**Walla Al-Eidarous**, Efficient opportunistic routing in dense mobile networks&nbsp;[PDF](https://ndownloader.figshare.com/files/41180546){: .thesis-pdf target="_blank" rel="noopener noreferrer" aria-label="PDF of Walla Al-Eidarous’s doctoral thesis (opens in a new tab)"}.</span>
