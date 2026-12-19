@@ -40,7 +40,7 @@
   title: Effective and efficient operation, management and monitoring of large-scale networks
   start: '2020'
   end: '2024'
-  funder: Moogsoft and the School of Engineering and Informatics
+  funder: Moogsoft
   amount: £264,000
   summary: This collaboration with Professor Berthouze supported doctoral research into detecting and preventing network and service outages, and designing protocols using machine learning.
   papers: [C35, C32, J12]
