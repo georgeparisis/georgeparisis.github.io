@@ -3,7 +3,10 @@ layout: default
 ---
 <div class="iv-home">
   <aside class="iv-profile" aria-label="Profile">
-    <img src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="{{ site.title | escape }}" width="500" height="500">
+    <picture>
+      {% if page.profile.image == "gp.jpg" %}<source type="image/webp" srcset="{{ "/assets/img/gp.webp" | relative_url }}">{% endif %}
+      <img src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="{{ site.title | escape }}" width="800" height="800">
+    </picture>
     <h1>{{ site.title | escape }}</h1>
     <div class="iv-role">{{ page.profile.role | escape }}</div>
     <div class="iv-job">{{ page.profile.position | escape }}<br>{{ page.profile.institution | escape }}</div>
