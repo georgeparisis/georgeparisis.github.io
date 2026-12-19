@@ -32,18 +32,8 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
   <link rel="stylesheet" href="{{ '/assets/css/ivory.css' | relative_url }}">
   <style>
-    .iv-header .iv-brand {
-      --network-ink:#392e19; --network-gold:#da9900;
-      display:flex; align-items:center; width:114px; height:44px; flex:none;
-    }
-    [data-theme="dark"] .iv-brand {--network-ink:#f6edda; --network-gold:#f3ba30}
-    .iv-brand svg {width:100%; height:auto}
-    .iv-brand .network-compact {display:none}
-    @media(max-width:850px) {
-      .iv-header .iv-brand {width:44px; margin-top:-11px; justify-content:center}
-      .iv-brand .network-wide {display:none}
-      .iv-brand .network-compact {display:block; width:36px}
-    }
+    @media(max-width:850px) { .iv-header nav:first-child {padding-top:25.6px} }
+    .iv-header .iv-brand {white-space:nowrap}
     .iv-header .appearance select {box-sizing:border-box;width:7em}
     @media(max-width: 510px) {
       .iv-header nav {display:grid;grid-template-columns:repeat(3,1fr);max-width:none;gap:0 6px;font-size:13px}
@@ -56,24 +46,9 @@
 <body class="ivory">
   <a class="iv-skip" href="#main">Skip to content</a>
   <header class="iv-header">
-    <a class="iv-brand" href="{{ '/' | relative_url }}" aria-label="George Parisis – home">
-      <svg class="network-wide" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 48" fill="none"><path d="M7 26L26 8 47 21 29 39Z M7 26L47 21 80 27 121 22 M80 27L99 9 121 22 104 39Z" stroke="var(--network-ink)" stroke-width="3.4" stroke-linejoin="round"/>
-        <circle cx="7" cy="26" r="5.6" fill="var(--network-ink)"/>
-        <circle cx="26" cy="8" r="5.6" fill="var(--network-gold)"/>
-        <circle cx="47" cy="21" r="5.6" fill="var(--network-ink)"/>
-        <circle cx="29" cy="39" r="5.6" fill="var(--network-ink)"/>
-        <circle cx="80" cy="27" r="5.6" fill="var(--network-ink)"/>
-        <circle cx="99" cy="9" r="5.6" fill="var(--network-ink)"/>
-        <circle cx="121" cy="22" r="5.6" fill="var(--network-ink)"/>
-        <circle cx="104" cy="39" r="5.6" fill="var(--network-gold)"/>
-      </svg>
-      <svg class="network-compact" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" stroke="var(--network-ink)" stroke-width="3.8" stroke-linecap="round" fill="none"><path d="M8 26 22 9 40 20 26 39Z M8 26 40 20"/>
-        <circle stroke="none" fill="var(--network-ink)" cx="8" cy="26" r="6"/>
-        <circle stroke="none" fill="var(--network-gold)" cx="22" cy="9" r="6"/>
-        <circle stroke="none" fill="var(--network-ink)" cx="40" cy="20" r="6"/>
-        <circle stroke="none" fill="var(--network-ink)" cx="26" cy="39" r="6"/>
-      </svg>
-    </a>
+    {% unless page.url == "/" %}
+    <a class="iv-brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title | escape }} – home">{{ site.title | escape }}</a>
+    {% endunless %}
     <nav aria-label="Main">
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>About</a>
       {% assign pages_by_title = site.pages | sort: 'title' %}

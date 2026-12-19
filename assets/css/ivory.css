@@ -1,7 +1,7 @@
 body.ivory {
-  --ink:#302a1c; --link:#805600; --rule:#96762538; --serif:"Bitstream Charter",Georgia,serif;
+  --ink:#302a1c; --link:#805600; --rule:#96762538; --site-font:Inter,Arial,sans-serif;
   margin:0; padding:0; background:#fffdf6; color:var(--ink);
-  font:400 16px/1.6 Inter,Arial,sans-serif;
+  font:400 16px/1.6 var(--site-font);
 }
 .ivory *, .ivory *::before, .ivory *::after {box-sizing:border-box}
 .ivory a, .ivory summary {color:var(--link);cursor:pointer;text-decoration:none}
@@ -18,7 +18,7 @@ body.ivory {
 .iv-header nav [aria-current] {color:var(--link);font-weight:600;border-bottom:2px solid #d8a618}
 .iv-main {padding:44px 0 60px;overflow-wrap:anywhere}
 .iv-main h1,.iv-main h2,.iv-main h3,.iv-main h4,.iv-main h5 {
-  font:400 34px/1.13 var(--serif);letter-spacing:-.035em;color:var(--ink);margin:0 0 18px;
+  font:500 30px/1.2 var(--site-font);letter-spacing:-.035em;color:var(--ink);margin:0 0 18px;
 }
 .iv-main h1 {font-size:44px}
 .iv-main h4,.iv-main h5 {font-size:28px;margin-top:32px}
@@ -30,7 +30,7 @@ body.ivory {
 .iv-home {display:grid;grid-template-columns:290px minmax(0,1fr);gap:65px}
 .iv-profile {border-right:1px solid #90702530;padding-right:38px}
 .iv-profile img {width:100%;height:auto;aspect-ratio:1;object-fit:cover;display:block;border-radius:8px}
-.iv-profile h1 {font-size:39px;margin:23px 0 10px}
+.iv-profile h1 {font-size:34px;margin:23px 0 10px}
 .iv-role {color:var(--link);font-weight:550;margin-bottom:8px}
 .iv-job,.iv-links,.iv-profile address,.iv-apply,.iv-news summary {font-size:14px}
 .iv-profile address {font-style:normal;line-height:1.55;color:#62583f;margin-top:17px}
@@ -54,7 +54,7 @@ body.ivory {
   .iv-home {display:block}
   .iv-profile {border:0;padding:0;margin-bottom:30px}
   .iv-profile img {float:left;width:104px;margin:0 16px 12px 0}
-  .iv-profile h1 {font-size:clamp(25px,8.1vw,36px);margin-top:0}
+  .iv-profile h1 {font-size:clamp(23px,6.6vw,34px);margin-top:0}
   .iv-job {clear:both}
   .iv-links {display:flex;gap:15px;flex-wrap:wrap;padding:12px 0}
   .iv-profile address {font-size:13px}
@@ -94,3 +94,6 @@ body.ivory {
 .supervised strong {font-weight:600}
 .iv-main .post :is(#research-associates,#phd-students) {font-size:clamp(23px,2.4vw,28px);margin:28px 0 18px}
 @media(max-width:600px){.iv-main .post p.supervised{grid-template-columns:1fr;gap:3px}}
+
+/* Keep course headings in the same typeface as the navigation. */
+.iv-main .teaching section h3 {font-family:var(--site-font);font-weight:500}
