@@ -1,7 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" stroke="#392e19" stroke-width="3.8" stroke-linecap="round" fill="none">
-  <style>@media (prefers-color-scheme:dark){svg{stroke:#f6edda}circle{fill:#f6edda}circle:nth-of-type(2){fill:#f3ba30}}</style>
-  <path d="M8 26 22 9 40 20 26 39Z M8 26 40 20"/>
-  <circle stroke="none" fill="#392e19" cx="8" cy="26" r="6"/>
-  <circle stroke="none" fill="#da9900" cx="22" cy="9" r="6"/>
-  <circle stroke="none" fill="#392e19" cx="40" cy="20" r="6"/>
-  <circle stroke="none" fill="#392e19" cx="26" cy="39" r="6"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><style>@media(prefers-color-scheme:dark){[fill="#392e19"]{fill:#f6edda}[stroke="#392e19"]{stroke:#f6edda}[fill="#da9900"]{fill:#f3ba30}[stroke="#da9900"]{stroke:#f3ba30}}</style><path d="M7 24Q24 -6 41 24Q24 54 7 24Z" fill="none" stroke="#392e19" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="7" cy="24" r="6" fill="#392e19"/><circle cx="41" cy="24" r="6" fill="#392e19"/><circle cx="24" cy="9" r="6" fill="#da9900"/></svg>
