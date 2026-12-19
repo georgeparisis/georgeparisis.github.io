@@ -126,11 +126,11 @@ for kind,name in [('article','Journal Papers'),('inproceedings','Conference Pape
             if tag==entry:break
             if tag.tag=='em' and kind=='misc' and fields.get('url'):href(p,txt(tag),fields['url'])
             elif tag.tag=='em':run(p,txt(tag),i=True)
+            elif tag.tag=='a' and re.fullmatch(r'\d+(?:\.\d+)?%',txt(tag)):run(p,txt(tag))
             elif tag.tag=='a':href(p,txt(tag),tag.get('href'))
             else:raise ValueError(tag.tag)
             run(p,(tag.tail or '').replace('\n','').rstrip('\r'))
         if 'doi' in fields:href(p,' doi:'+fields['doi'],'https://doi.org/'+fields['doi'])
-        elif 'url' in fields and kind!='misc':href(p,' Preprint',fields['url'])
 assert len(set(written))==len(papers)>0
 sup=page('supervisions')
 for ident,name in [('research-associates','Research Associates'),('phd-students','PhD Student Supervisions')]:
