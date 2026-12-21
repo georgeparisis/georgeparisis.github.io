@@ -1,10 +1,5 @@
 source 'https://rubygems.org'
-group :jekyll_plugins do
-    gem 'github-pages'
-    gem 'jekyll'
-    gem 'jekyll-email-protect'
-    gem 'jekyll-paginate-v2'
-    gem 'jekyll-scholar'
-    gem 'jemoji'
-    gem 'unicode_utils'
-end
+gem 'jekyll', '~> 4.4'
+gem 'jekyll-scholar', '~> 7.3'
+gem 'jekyll-email-protect'
+gem 'nokogiri'

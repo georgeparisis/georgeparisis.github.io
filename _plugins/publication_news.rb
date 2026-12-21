@@ -16,12 +16,14 @@ module Jekyll
       site.config['description']="#{profile['name']}, #{[profile['role'],profile['position']].reject(&:empty?).join(' and ')} at #{profile['institution']}. Research, publications and teaching."
       site.pages.find { |p| p.url=='/' }.data['profile']=profile
       research=data.fetch('research')
+      pages=site.collections.fetch('research').docs.to_h { |doc| [File.basename(doc.path,'.md'),doc] }
+      research['areas']=pages.transform_values { |doc| doc.data.slice('title','order','summary','description','topics') }
       events = []
       entries = BibTeX.open(site.in_source_dir('_bibliography', 'papers.bib')).data.grep(BibTeX::Entry)
       data['cards']=SiteRecords.classify(entries,data.fetch('projects'),research)
       data['research_list']=research['areas'].values.sort_by { |area| area['order'] }
       data['research_list'].each do |area|
-        page=site.pages.find { |p| p.url==area['url'] }
+        page=pages.fetch(area['id'])
         raise "Missing research page #{area['url']}" unless page
         if area['topics'].size==1
           label=research['topics'].fetch(area['topics'].first)

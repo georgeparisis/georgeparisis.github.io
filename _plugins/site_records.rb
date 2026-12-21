@@ -31,12 +31,24 @@ module SiteRecords
     f
   end
 
+  # Standalone readers use the same collection front matter as Jekyll.
+  def research
+    config=YAML.safe_load_file('_data/research.yml')
+    config['areas']=Dir['_research/*.md'].sort.to_h do |file|
+      [File.basename(file,'.md'), YAML.safe_load(File.read(file).split(/^---\s*$/,3).fetch(1))]
+    end
+    config
+  end
+
   def classify(entries,projects,research)
     topics=research.fetch('topics')
     areas=research.fetch('areas')
     ids=projects.map { |p| p.fetch('id') }
     raise 'Duplicate project identifier' unless ids.uniq==ids
     areas.each do |key,a|
+      raise "Use a simple filename for #{key}" unless key.match?(/\A[a-z0-9-]+\z/)
+      %w[title order summary topics].each { |field| a.fetch(field) }
+      a['description'] ||= a['summary']
       bad=a.fetch('topics')-topics.keys
       raise "#{key}: unknown topics #{bad}" unless bad.empty?
       a['id']=key

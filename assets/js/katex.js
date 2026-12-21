@@ -1,15 +1,6 @@
-$("script[type='math/tex']").replaceWith(
-  function(){
-    var tex = $(this).text();
-    return "<span class=\"inline-equation\">" +
-           katex.renderToString(tex) +
-           "</span>";
-});
-
-$("script[type='math/tex; mode=display']").replaceWith(
-  function(){
-    var tex = $(this).text();
-    return "<div class=\"equation\">" +
-           katex.renderToString("\\displaystyle "+tex) +
-           "</div>";
-});
+for (const input of document.querySelectorAll('script[type^="math/tex"]')) {
+  const displayMode = input.type.includes('display');
+  const output = document.createElement(displayMode ? 'div' : 'span');
+  katex.render(input.textContent, output, {displayMode, throwOnError:false});
+  input.replaceWith(output);
+}

@@ -3,7 +3,7 @@ layout: default
 ---
 {% assign keys = page.paper_keys %}
 {% assign entries = site.pages | where: 'paper_detail', true | where_exp: 'p', 'keys contains p.key' | sort: 'entry.year' | reverse %}
-{% assign siblings = site.pages | where: 'layout','research' | sort: 'research_order' %}
+{% assign siblings = site.data.research_list %}
 {% assign projects = site.data.projects | sort: 'end' | reverse %}
 {% assign related = '' | split: ',' %}
 {% for project in projects %}

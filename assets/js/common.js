@@ -8,14 +8,3 @@ for (const link of document.querySelectorAll('a[href]')) {
     link.target = '_blank';
     link.relList.add('noopener');
 }
-
-$(document).ready(function() {
-    $('a.abstract').click(function() {
-        $(this).parent().parent()
-            .find(".abstract.hidden").toggleClass('open');
-    });
-    $('a.bibtex').click(function() {
-        $(this).parent().parent()
-            .find(".bibtex.hidden").toggleClass('open');
-    });
-});
