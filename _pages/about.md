@@ -67,6 +67,6 @@ My research focuses on the design, modelling and management of large-scale commu
 
 <section id="selected-publications" aria-labelledby="selected-heading">
 <h2 id="selected-heading">Selected publications</h2>
-{% bibliography --template selected-paper --query @article[journal=IEEE/ACM Transactions on Networking || journal=IEEE Transactions on Networking] || @inproceedings[venue=IEEE INFOCOM && category=conference] %}
+{% bibliography --template selected-paper --query @*[selected=true] %}
 <a class="all" href="{{ '/publications/' | relative_url }}">View all publications →</a>
 </section>
