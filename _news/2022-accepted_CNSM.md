@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at CNSM 2022"
 date: 2022-08-26
 paper_news: true
-paper_key: "C35"
+paper_key: "C18"
 paper_title: "Accelerating Causal Inference Based RCA Using Prior Knowledge from Functional Connectivity Inference"
 authors: "G. Winchester, G. Parisis, R. Harper and L. Berthouze"
 venue: "CNSM, 2022"

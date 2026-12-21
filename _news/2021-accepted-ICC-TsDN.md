@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at IEEE ICC 2021 Workshop on Time-sensitive and Deterministic Networking"
 date: 2021-03-24
 paper_news: true
-paper_key: "C30"
+paper_key: "W16"
 paper_title: "Neural Network based Partial Tomography for In-Vehicle Network Monitoring"
 authors: "A. Ibraheem, Z. Sheng, G. Parisis, D. Tian"
 venue: "IEEE ICC 2021 Workshop on Time-sensitive and Deterministic Networking"

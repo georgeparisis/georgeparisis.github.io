@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at IEEE/IFIP NOMS AnNet workshop 2016"
 date: 2015-11-27
 paper_news: true
-paper_key: "C21"
+paper_key: "W11"
 paper_title: "Towards an Approximate Graph Entropy Measure for Identifying Incidents in Network Event Data"
 authors: "P. Tee, G. Parisis, and I. Wakeman"
 venue: "IEEE/IFIP International Workshop on Analytics for Network and Service Management (AnNet), 2016"

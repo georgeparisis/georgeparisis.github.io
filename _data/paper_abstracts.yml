@@ -41,71 +41,71 @@ J1: >-
   The scope of this paper is to explore, analyze and develop a universal architecture that supports mobile payments and mobile banking, taking into consideration the third and the emerging fourth generation communication technologies. Interaction and cooperation between payment and banking systems, integration of existing technologies and exploitation of intelligent procedures provide the prospect to develop an open financial services architecture (OFSA), which satisfies requirements of all involved entities. A unified scenario is designed and a prototype is implemented to demonstrate the feasibility of the proposed architecture.
 
 # https://openalex.org/W4385301249
-C36: >-
+C19: >-
   The new automotive Electrical/Electronic (E/E) architecture is shifting towards a new design of in-vehicle network that is based on a centralised, cross-domain architecture. Such architecture implies communication between different domains of the vehicle network. From security standpoint, such cross-traffic can easily be exploited by adversaries to gain access to different system domains, including the safety-critical ones, and perform attacks that may result in serious consequences. Accurate detection and localisation of these anomalies is important in such critical systems where false alarms cannot be tolerated. To this end, in this work, we propose an anomaly detection and localisation approach using network tomography-based monitoring solution. Compared to existing solutions, network tomography approaches require only limited number of probes and do not necessitate direct access to the vehicle's networking devices. In this work, we evaluate three types of network tomography (binary tomography, delay tomography, and deep learning-based tomography) to detect and locate anomalies in in-vehicle networks. The results show that binary tomography can accurately detect and locate Denial-of-Service (DoS) attacks in centralised in-vehicle networks.
 
 # https://openalex.org/W4313288824
-C34: >-
+C17: >-
   With the advancements in Internet-of-Things (IoTs), particularly in Internet-of-Vehicles (IoVs), the vehicle becomes more vulnerable to more attack types caused by connecting the vehicle to the outside world. Moreover, the shift towards automotive Ethernet exposes the vehicle to IP-based attacks similar to attacks on computer networks. Most of such attacks tamper with the internal network components in order to gain control or disable some (or all) of the vehicle's functions. To this end, in this work, we study two in-vehicle network monitoring approaches based on network tomography. The first approach relies purely on deep neural network (DNN) and we call it DNN-based tomography approach, while the second was proposed in a previous work and it uses algebraic network tomography with deep neural network, we call this one DNN-based algebraic approach. We evaluated the inference performance of both approaches using simulations and found that the DNN-based algebraic tomography approach outperforms DNN-based tomography approach with less inference error of about 4.5 μs.
 
 # https://openalex.org/W2975619851
-C27: >-
+W15: >-
   In this paper we present our work towards an evaluation platform for data centre transport protocols. We developed a simulation model for NDP1, a modern data transport protocol in data centres, a FatTree network topology and per-packet ECMP load balancing. We also developed a data centre environment that can be used to evaluate and compare data transport protocols, usch as NDP and TCP. We describe how we integrated our model with the INET Framework and present example simulations to showcase the workings of the developed framework. For that, we ran a comprehensive set of experiments and studied different components and parameters of the developed models.
 
 # https://openalex.org/W2761936391
-C22: >-
+W12: >-
   Vehicular network architectures are being reviewed and re-designed to meet requirements for increasing data rates and flexibility driven in part by the adoption of Connected and Automated Vehicles (CAV) strategies. A progressive move from traditional bus based networks, such as CAN, to Ethernet-based network architectures is being considered across the automotive industry. In this paper we advocate for an in-vehicle Software-Defined Network architecture and discuss benefits that such a shift in the architectural paradigm will bring by strengthening cyber-security defences and enabling a fail-operational capability through network programmability and provably correct networks.
 
 # https://openalex.org/W2184951231
-C18: >-
+W10: >-
   Fountain coding has been considered as especially suitable for lossy environments, such as wireless networks, as it provides redundancy while reducing coordination overheads between sender(s) and receiver(s). As such it presents beneficial properties for multi-source and/or multicast communication. In this paper we investigate enhancing the efficiency of multi-source content delivery in the context of Content-Centric Networking (CCN) with the usage of fountain codes. In particular, we examine whether the combination of fountain coding with the in-network caching capabilities of CCN can further improve performance. We also present an enhancement of CCN's Interest forwarding mechanism that aims at minimizing duplicate transmissions that may occur in a multi-source transmission scenario, where all available content providers and caches with matching (cached) content transmit data packets simultaneously. Our simulations indicate that the use of fountain coding in CCN is a valid approach that further increases network performance compared to traditional schemes.
 
 # https://openalex.org/W1995483278
-C17: >-
+W9: >-
   In this paper, we introduce MMPTCP, a novel transport protocol which aims at unifying the way data is transported in data centres. MMPTCP runs in two phases; initially, it randomly scatters packets in the network under a single congestion window exploiting all available paths. This is beneficial to latency-sensitive flows. During the second phase, MMPTCP runs in Multi-Path TCP (MPTCP) mode, which has been shown to be very efficient for long flows. Initial evaluation shows that our approach significantly improves short flow completion times while providing high throughput for long flows and high overall network utilisation.
 
 # https://openalex.org/W1824149665
-C16: >-
+W8: >-
   In this paper we present our work on designing and implementing an ns-3 model for MultiPath TCP (MPTCP). Our MPTCP model closely follows MPTCP specifications, as described in RFC 6824, and supports TCP NewReno loss recovery on a per subflow basis. Subflow management is based on MPTCP's kernel implementation. We briefly describe how we integrate our MPTCP model with ns-3 and present example simulation results to showcase its working state.
 
 # https://openalex.org/W2120790137
-C15: >-
+W7: >-
   Datacenter networking has brought high-performance storage systems' research to the foreground once again. Many modern storage systems are built with commodity hardware and TCP/IP networking to save costs. In this paper, we highlight a group of problems that are present in such storage systems and which are all related to the use of TCP. As an alternative, we explore Trevi: a fountain coding-based approach for distributing I/O requests that overcomes these problems while still efficiently scheduling resources across both networking and storage layers. We also discuss how receiver-driven flow and congestion control, in combination with fountain coding, can guide the design of Trevi and provide a viable alternative to TCP for datacenter storage.
 
 # https://openalex.org/W2003031572
-C14: >-
+W6: >-
   Lowest Cost Denominator Networking (LCDnet) envisions "breaking the mould of thinking that law of economics should govern connectivity to all". It brings together a multi-layer resource pooling of Internet technologies at several levels to support benevolence in the Internet. One of the proposed levels of resource pooling involves better network and storage utilisation, as promised by Information-centric networking architectures. In this paper we present a transport and resource management approach on top of an information-centric network that enables efficient, multi-source and multi-path information dissemination as well as in-network caching and mobility support, characteristics that are well desired in the LCDnet context.
 
 # https://openalex.org/W2167032056
-C13: >-
+W5: >-
   In this paper, we revisit digital fountains as an information theoretic approach for disseminating information. We embed this approach, however, into the architectural context of information centric networking (ICN). We discuss how our information-centric network architecture enables efficient information dissemination through fountain coding and we present the basic network operations for disseminating information from publishers to subscribers.
 
 # https://openalex.org/W1603936207
-C12: >-
+C8: >-
   Information-centric networking (ICN) has been touted as an alternative to the current Internet architecture by several research groups. So far little has been done towards the implementation of ICN network stacks and their evaluation in realistic ICN deployments. In this paper we describe Blackadder, a sophisticated prototype of our ICN architecture, and we present an extended experimental evaluation in high-performance and wide-area testbeds. Our evaluation shows the feasibility of the design and the performance of our prototype in test bed setups. In addition, we contrast our implementation against CCNx.
 
 # https://openalex.org/W1971060520
-C11: >-
+W4: >-
   Information-Centric Networking (ICN) is becoming increasingly popular: various architectures have been proposed to transform today’s host-centric networks to information-centric ones. An important question that begs to be answered is whether the ICN paradigm can adequately support various types of existing network usage, as well as set the foundations for new application types. In this demonstration, we exhibit four different communication models via corresponding applications supported by our architecture. All applications are realized through the publish/subscribe service model exported by our ICN nodes.
 
 # https://openalex.org/W1963637766
-C10: >-
+C7: >-
   Shifting the communication paradigm of the internetworking layer from endpoints to information has been the focus for a variety of research efforts. Optimized dissemination of information within transient communication relationships of endpoints is the main promise of such efforts. Efficient replication of information is key to delivering on this promise. In this paper, we address this promise by proposing a storage placement and replica assignment algorithm for an information-centric networking architecture. For this, we present a node architecture that is based on a coherent set of architectural invariants that are utilized in the storage solution. By directly utilizing the information structures provided at the new internetworking layer, we enable the differentiation of classes of information based on their popularity with the attempt to minimize the overall network traffic. We show that such an algorithm can be easily implemented in an information-centric network environment and we evaluate our implementation through experimentation in a testbed and simulations, showing the feasibility but also the potential of such solutions.
 
 # https://openalex.org/W2084619708
-C9: >-
+W3: >-
   The areas of Software-Defined Networking (SDN) and Information-Centric Networking (ICN) have gained increasing attention in the wider research community, while gaining credibility through corporate interest and investment. With the promise of SDN to simplify the deployment of alternative network architectures, the question arises how SDN and ICN could concretely be combined, deployed and tested. In this paper, we address this very question within a particular architectural context for ICN. We outline a possible realization in a novel design for ICN solutions and point to possible test bed deployments for future testing.
 
 # https://mm.aueb.gr/publications/2012-PSIDEMO-TRIDENTCOM.pdf
-C8: >-
+W2: >-
   Information-Centric Networking (ICN) has increasingly been attracting attention by the research community. In ICN the center of attention becomes the information itself and not the endpoints as in today’s IP networks. In this demonstration we present applications that we developed as proof of concepts for our ICN approach. A video streaming as well as a voice and a HTTP over publish/subscribe application that run on top of our ICN prototype will be demonstrated running in an international testbed.
 
 # https://openalex.org/W1554899681
-C7: >-
+C6: >-
   The Internet is a universal source of information for its users. However, obtaining desired content has become the main focus of interest rather than the communication with machine endpoints. The increased availability of mobile devices makes such desired access continuous in time and space, adding an extra dimension and level of complexity for satisfying users’ needs. Together with the almost ubiquitous availability of computing and storage resources, this has led to efforts that focus on disseminating information to a possibly changing set of consumers. In this paper, we revisit several strands of IP mobility work with respect to the benefit when being seen from an information-centric networking (ICN) angle. We present a set of architecture invariants together with a functional model, both of which allow for formulating the various concepts of mobility from an ICN angle. We furthermore present and evaluate two approaches to support mobility in ICN, a proactive one based on prefetching subscriptions to possible reconnection points of a mobile node and a reactive one based on buffer relocation. Finally, we also outline various challenges in evaluating such approaches, these challenges caused by the paradigm change that ICN constitutes.
 
 # https://openalex.org/W2119002404
-C6: >-
+C5: >-
   Large, reliable and efficient storage systems are becoming increasingly important in enterprise environments. Our research in storage system design is oriented towards the exploitation of commodity hardware for building a high performance, resilient and scalable storage system. We present the design and implementation of DHTbd, a general purpose decentralized storage system where storage nodes support a distributed hash table based interface and clients are implemented as in-kernel device drivers. DHTbd, unlike most storage systems proposed to date, is implemented at the block device level of the I/O stack, a simple yet efficient design. The experimental evaluation of the proposed system demonstrates its very good I/O performance, its ability to scale to large clusters, as well as its robustness, even when massive failures occur.
 
 # https://openalex.org/W2164619378

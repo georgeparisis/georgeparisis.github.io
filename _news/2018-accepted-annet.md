@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at IEEE/IFIP NOMS AnNet workshop 2018"
 date: 2018-03-06
 paper_news: true
-paper_key: "C23"
+paper_key: "W13"
 paper_title: "Network Events in a Large Commercial Network: What can we learn?"
 authors: "A. Messager, G. Parisis, R. Harper, P. Tee, I. Z. Kiss and L. Berthouze"
 venue: "IFIP NOMS AnNet Workshop, 2018"

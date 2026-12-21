@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at ICPP 2026"
 date: 2026-07-13
 paper_news: true
-paper_key: "C43"
+paper_key: "C23"
 paper_title: "Tempest: A GPU-Accelerated Engine for Streaming Temporal Random Walks"
 authors: "Md Ashfaq Salehin, G. Parisis, and L. Berthouze"
 venue: "ICPP, 2026"

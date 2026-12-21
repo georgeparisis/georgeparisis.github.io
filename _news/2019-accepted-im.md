@@ -3,7 +3,7 @@ layout: announcement
 title: "Short paper accepted at IEEE/IFIP IM 2019"
 date: 2018-11-16
 paper_news: true
-paper_key: "C25"
+paper_key: "C11"
 paper_title: "Functional Topology Inference from Network Events"
 authors: "A. Messager, G. Parisis, I. Z. Kiss, R. Harper, P. Tee and L. Berthouze"
 venue: "IFIP/IEEE IM, 2019"

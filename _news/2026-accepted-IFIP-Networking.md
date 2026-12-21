@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at IFIP Networking 2026"
 date: 2026-04-20
 paper_news: true
-paper_key: "C42"
+paper_key: "C22"
 paper_title: "An Experimental Study of Congestion Control in LEO Satellite Networks"
 authors: "M. Mazilu, A. Valentine, I. Wakeman, G. Parisis"
 venue: "IFIP Networking, 2026"

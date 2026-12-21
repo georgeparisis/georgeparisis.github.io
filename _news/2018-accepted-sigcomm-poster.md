@@ -3,7 +3,7 @@ layout: announcement
 title: "Poster paper accepted at ACM SIGCOMM 2018"
 date: 2018-06-19
 paper_news: true
-paper_key: "C24"
+paper_key: "W14"
 paper_title: "Polyraptor: Embracing Path and Data Redundancy in Data Centres for Efficient Data Transport"
 authors: "M. Alasmar, G. Parisis and J. Crowcroft"
 venue: "ACM SIGCOMM (poster session), 2018"

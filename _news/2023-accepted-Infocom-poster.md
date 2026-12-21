@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at IEEE INFOCOM (poster session) 2023"
 date: 2023-04-27
 paper_news: true
-paper_key: "C38"
+paper_key: "W19"
 paper_title: "Data transport for the orbiting internet"
 authors: "A. Valentine and G. Parisis"
 venue: "IEEE INFOCOM (poster session), 2023"

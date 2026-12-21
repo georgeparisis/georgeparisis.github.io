@@ -4,19 +4,19 @@ permalink: /publications/
 title: publications
 description:
 areas:
-  AI-driven networking: [P2, P3, J15, C45, C40, C39, C34, C30]
-  Transport and congestion control: [P2, P3, J14, J11, C45, C44, C42, C40, C38, C27, C24, C19, C17, C16, C15]
-  Satellite networks: [P2, C44, C42, C38, C31]
-  Simulation and emulation: [J15, C44, C31, C27, C16]
-  Observability and diagnosis: [C43, P4, P1, J16, J12, J7, C41, C39, C37, C36, C35, C34, C33, C32, C30, C25, C23, C21, C2]
-  Graphs and complex systems: [P4, P1, J12, J10, J8, J7, C43, C41, C37, C35, C32, C25, C21]
-  In-vehicle networks: [J16, C39, C36, C34, C33, C30, C22]
-  Traffic analysis: [J13, C26, C23, C17]
-  SDN: [C39, C29, C28, C22, C9]
-  Network verification: [C29, C28]
-  Information-centric networking: [J4, J3, J2, C18, C13, C12, C11, C10, C9, C8, C5]
-  Mobile and opportunistic networks: [J9, J6, J1, C20, C7, C1]
-  Storage and content delivery: [J6, J5, C18, C15, C14, C13, C10, C6, C4, C3]
+  AI-driven networking: [P2, P3, J15, C25, C21, C20, C17, W16]
+  Transport and congestion control: [P2, P3, J14, J11, C25, C24, C22, C21, W19, W15, W14, C9, W9, W8, W7]
+  Satellite networks: [P2, C24, C22, W19, W17]
+  Simulation and emulation: [J15, C24, W17, W15, W8]
+  Observability and diagnosis: [C23, P4, P1, J16, J12, J7, W20, C20, W18, C19, C18, C17, C16, C15, W16, C11, W13, W11, C2]
+  Graphs and complex systems: [P4, P1, J12, J10, J8, J7, C23, W20, W18, C18, C15, C11, W11]
+  In-vehicle networks: [J16, C20, C19, C17, C16, W16, W12]
+  Traffic analysis: [J13, C12, W13, W9]
+  SDN: [C20, C14, C13, W12, W3]
+  Network verification: [C14, C13]
+  Information-centric networking: [J4, J3, J2, W10, W5, C8, W4, C7, W3, W2, W1]
+  Mobile and opportunistic networks: [J9, J6, J1, C10, C6, C1]
+  Storage and content delivery: [J6, J5, W10, W7, W6, W5, C7, C5, C4, C3]
 nav: true
 ---
 

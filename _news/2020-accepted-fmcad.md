@@ -3,7 +3,7 @@ layout: announcement
 title: "Short paper accepted at FMCAD 2020"
 date: 2020-07-04
 paper_news: true
-paper_key: "C29"
+paper_key: "C14"
 paper_title: "Model Checking Software-Defined Networks with Flow Entries that Time Out"
 authors: "V. Klimis, G. Parisis and B. Reus"
 venue: "Formal Methods in Computer-Aided Design (FMCAD), 2020"

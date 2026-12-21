@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at CAV 2020"
 date: 2020-04-06
 paper_news: true
-paper_key: "C28"
+paper_key: "C13"
 paper_title: "Towards Model Checking Real-World Software-Defined Networks"
 authors: "V. Klimis, G. Parisis and B. Reus"
 venue: "32nd International Conference on Computer-Aided Verification (CAV), 2020"

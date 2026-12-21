@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at the 8th OMNeT++ Community Summit 2021"
 date: 2021-08-13
 paper_news: true
-paper_key: "C31"
+paper_key: "W17"
 paper_title: "Developing and experimenting with LEO satellite constellations in OMNeT++"
 authors: "A. Valentine and G. Parisis"
 venue: "8th OMNeT++ Community Summit, 2021"

@@ -8,7 +8,7 @@
   funder: EPSRC
   amount: £265,000
   summary: Working with Professor Berthouze, we explored how methods used to study the brain could reveal dependencies between network components from data alone.
-  papers: [C41, P4, P1, C37]
+  papers: [W20, P4, P1, W18]
 - id: fair-rl-cc
   group: lead
   title: 'Fair-RL-CC: Towards Fair Congestion Control with Reinforcement Learning'
@@ -17,7 +17,7 @@
   funder: GÉANT
   amount: €30,000
   summary: We investigated how competing flows could share bandwidth fairly without sacrificing network utilisation. The project also explored how to train and compare reinforcement learning policies in reproducible simulations.
-  papers: [C40, P3, C45]
+  papers: [C21, P3, C25]
 - id: motor-controllers
   group: lead
   title: Developing an Industry 4.0-ready system for real-time management and monitoring of motor controllers
@@ -34,7 +34,7 @@
   funder: GÉANT Innovation Programme
   amount: €30,000
   summary: The project explored how to use RaptorQ coding for data transport across rapidly changing satellite networks.
-  papers: [C38, C31, C42, P2]
+  papers: [W19, W17, C22, P2]
 - id: large-scale-networks
   group: lead
   title: Effective and efficient operation, management and monitoring of large-scale networks
@@ -43,7 +43,7 @@
   funder: Moogsoft
   amount: £264,000
   summary: This collaboration with Professor Berthouze supported doctoral research into detecting and preventing network and service outages, and designing protocols using machine learning.
-  papers: [C35, C32, J12]
+  papers: [C18, C15, J12]
 - id: reinforcement-learning
   group: lead
   title: Reinforcement learning in next generation data transport mechanisms
@@ -61,7 +61,7 @@
   funder: Innovate UK KTP and Moogsoft
   amount: £276,803
   summary: Working with Professor Berthouze, we investigated distributed algorithms for calculating graph metrics and approximations tailored to large computer networks.
-  papers: [C21, J7]
+  papers: [W11, J7]
 - id: data-centre-simulation
   group: lead
   title: Developing a simulation framework for data transport protocols in data centre networks
@@ -69,7 +69,7 @@
   end: '2015-07'
   funder: Sussex Research Development Fund
   amount: £10,635
-  papers: [C27, C16]
+  papers: [W15, W8]
 - id: trilogy
   group: associate
   title: FP7 Trilogy 2
@@ -84,7 +84,7 @@
   end: '2013'
   funder: European Union
   summary: I developed an information-centric network stack deployed on an international testbed and studied how to organise, locate and forward information. Our Cambridge team led PURSUIT, which won the EU Future Internet Award.
-  papers: [J3, J4, J2, C8]
+  papers: [J3, J4, J2, W2]
 - id: eiffel
   group: associate
   title: EIFFEL Support Action

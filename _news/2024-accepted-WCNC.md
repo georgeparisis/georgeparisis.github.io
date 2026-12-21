@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at IEEE WCNC 2024"
 date: 2023-11-01
 paper_news: true
-paper_key: "C39"
+paper_key: "C20"
 paper_title: "Anomaly Detection and Classification for SDN-enabled In-Vehicle Network using Network Tomography-based Deep Learning"
 authors: "A. Ibraheem, Z. Sheng, and G. Parisis"
 venue: "IEEE WCNC, 2024"

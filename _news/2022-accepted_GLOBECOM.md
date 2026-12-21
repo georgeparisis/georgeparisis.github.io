@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at GLOBECOM 2022"
 date: 2022-08-02
 paper_news: true
-paper_key: "C33"
+paper_key: "C16"
 paper_title: "In-Vehicle Network Delay Tomography"
 authors: "A. Ibraheem, Z. Sheng, G. Parisis, D. Tian"
 venue: "IEEE GLOBECOM, 2022"

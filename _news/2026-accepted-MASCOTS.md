@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at MASCOTS 2026"
 date: 2026-08-03
 paper_news: true
-paper_key: "C44"
+paper_key: "C24"
 paper_title: "Emulation vs Simulation: A Case Study from Congestion Control Algorithms in Low Earth Orbit Satellite Networks"
 authors: "A. Valentine, M. Mazilu, J. Knowles, I. Wakeman and George Parisis"
 venue: "MASCOTS, 2026"

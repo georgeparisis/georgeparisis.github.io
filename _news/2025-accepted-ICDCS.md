@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at IEEE ICDCS 2025 (short paper)"
 date: 2025-05-16
 paper_news: true
-paper_key: "C41"
+paper_key: "W20"
 paper_title: "Time-Varying Functional Connectivity for Scalable Observability in Microservice Architectures"
 authors: "G. Winchester, G. Parisis, and L. Berthouze"
 venue: "IEEE ICDCS Workshops (ICDCSW), 2025"

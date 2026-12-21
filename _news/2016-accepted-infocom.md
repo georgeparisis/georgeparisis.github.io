@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at IEEE INFOCOM 2016"
 date: 2015-11-27
 paper_news: true
-paper_key: "C19"
+paper_key: "C9"
 paper_title: "MMPTCP: A Multipath Transport Protocol for Data Centers"
 authors: "M. Kheirkhah, I. Wakeman and G. Parisis"
 venue: "IEEE INFOCOM, 2016"

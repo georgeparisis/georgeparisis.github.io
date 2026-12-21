@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at IEEE INFOCOM 2027"
 date: 2026-12-08
 paper_news: true
-paper_key: "C45"
+paper_key: "C25"
 paper_title: "Olympus: A Modular Framework for Training Deployment-Ready Reinforcement Learning-Based Congestion Control"
 authors: "M. Mazilu, J. Knowles, and G. Parisis"
 venue: "IEEE INFOCOM, 2027"

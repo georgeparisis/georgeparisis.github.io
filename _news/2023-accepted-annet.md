@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at IEEE/IFIP AnNet 2023"
 date: 2023-04-27
 paper_news: true
-paper_key: "C37"
+paper_key: "W18"
 paper_title: "On the temporal behaviour of a large-scale microservice architecture"
 authors: "G. Winchester, G. Parisis, and L. Berthouze"
 venue: "IEEE/IFIP AnNet, 2023"

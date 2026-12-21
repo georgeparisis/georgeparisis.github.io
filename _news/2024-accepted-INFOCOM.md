@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at IEEE INFOCOM 2024"
 date: 2023-12-01
 paper_news: true
-paper_key: "C40"
+paper_key: "C21"
 paper_title: "Reinforcement Learning-based Congestion Control: A Systematic Evaluation of Fairness, Efficiency and Responsiveness"
 authors: "L. Giacomoni and G. Parisis"
 venue: "IEEE INFOCOM, 2024"

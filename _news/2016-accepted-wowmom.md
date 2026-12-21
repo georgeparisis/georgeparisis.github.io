@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at IEEE WoWMoM 2016"
 date: 2016-03-15
 paper_news: true
-paper_key: "C20"
+paper_key: "C10"
 paper_title: "GSAF: Efficient and Flexible Geocasting for Opportunistic Networks"
 authors: "A. Rajaei, D. Chalmers, I. Wakeman, and G. Parisis"
 venue: "17th IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks (WoWMoM), 2016"

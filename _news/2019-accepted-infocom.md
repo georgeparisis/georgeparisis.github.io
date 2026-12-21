@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at IEEE INFOCOM 2019"
 date: 2018-11-30
 paper_news: true
-paper_key: "C26"
+paper_key: "C12"
 paper_title: "On the Distribution of Traffic Volumes in the Internet and its Implications"
 authors: "M. Alasmar, G. Parisis, R. G. Clegg, N. Zakhleniuk"
 venue: "IEEE INFOCOM, 2019"

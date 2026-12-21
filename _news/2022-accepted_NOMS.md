@@ -3,7 +3,7 @@ layout: announcement
 title: "Paper accepted at IEEE/IFIP NOMS 2022"
 date: 2022-04-25
 paper_news: true
-paper_key: "C32"
+paper_key: "C15"
 paper_title: "Exploiting Functional Connectivity Inference for Efficient Root Cause Analysis"
 authors: "G. Winchester, G. Parisis, and L. Berthouze"
 venue: "IEEE/IFIP NOMS, 2022"
