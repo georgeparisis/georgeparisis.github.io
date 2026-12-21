@@ -281,13 +281,6 @@ jobs:
               }
               for(const file of pages) {
                 const url='/'+file.replace(/index\.html$/,'');
-                const redirect = fs.readFileSync(path.join(root,file),'utf8')
-                  .match(/<meta http-equiv="refresh" content="0; url=(\/publications\/[CW]\d+\/)">/);
-                if(redirect){
-                  await page.goto(origin+url,{waitUntil:'commit'});
-                  await page.waitForURL(origin+redirect[1]);
-                  continue; // The destination is audited separately.
-                }
                 await page.goto(origin+url);
                 const problems=await page.evaluate(()=>{
                   const bad=[];
