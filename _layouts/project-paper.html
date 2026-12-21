@@ -1,6 +1,6 @@
 ---
 ---
-<a href="{{ '/publications/' | relative_url }}{{ key }}/">{{ entry.title | escape }}</a> <small>({{ entry.year }})</small>
+<a href="{{ '/publications/' | relative_url }}{{ key }}/">{{ entry.title | escape }}</a> <small>({{ entry.year }}{% if entry.status == 'accepted' %} (Accepted){% endif %})</small>
 {% if entry.code %} · <a target="_blank" rel="noopener noreferrer" href="{{ entry.code | escape }}">Code ↗</a>{% endif %}
 {% if entry.dataset %} · <a target="_blank" rel="noopener noreferrer" href="{{ entry.dataset | escape }}">Dataset ↗</a>{% endif %}
 {% if entry.archiveurl %} · <a target="_blank" rel="noopener noreferrer" href="{{ entry.archiveurl | escape }}">Code &amp; data ↗</a>{% endif %}

@@ -103,9 +103,9 @@ for group,name in [('lead','Research Projects (as Principal Investigator or Co-P
         if x.get('summary') and k!='pened':run(p,' '+x['summary'])
         if k in history['project_details']:run(p,' '+history['project_details'][k])
 title('Publications',True)
-papers=page('publications').find_class('paper-entry')
+papers=[n for n in page('publications').find_class('paper-entry') if n.get('data-kind') != 'misc']
 written=[]
-for kind,name in [('article','Journal Papers'),('inproceedings','Conference Papers'),('workshop','Workshop Papers, Posters and Demonstrations'),('misc','Preprints')]:
+for kind,name in [('article','Journal Papers'),('inproceedings','Conference Papers'),('workshop','Workshop Papers, Posters and Demonstrations')]:
     group=[n for n in papers if n.get('data-kind')==kind]
     if not group:continue
     para(name,sub=True)
@@ -124,8 +124,7 @@ for kind,name in [('article','Journal Papers'),('inproceedings','Conference Pape
         run(p,raw[len(label)+2:])
         for tag in n:
             if tag==entry:break
-            if tag.tag=='em' and kind=='misc' and fields.get('url'):href(p,txt(tag),fields['url'])
-            elif tag.tag=='em':run(p,txt(tag),i=True)
+            if tag.tag=='em':run(p,txt(tag),i=True)
             elif tag.tag=='a' and re.fullmatch(r'\d+(?:\.\d+)?%',txt(tag)):run(p,txt(tag))
             elif tag.tag=='a':href(p,txt(tag),tag.get('href'))
             else:raise ValueError(tag.tag)

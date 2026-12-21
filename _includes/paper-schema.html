@@ -6,7 +6,7 @@
  "@id":"{{ '/publications/' | absolute_url }}{{ key }}/#article",
  "url":"{{ '/publications/' | absolute_url }}{{ key }}/",
  "headline":{{ entry.title | jsonify | replace: '<', '\u003c' }},
- "datePublished":"{{ entry.year }}",
+ {% unless entry.status == 'accepted' %}"datePublished":"{{ entry.year }}",{% endunless %}
  {% if entry.doi %}"sameAs":{{ entry.doi | prepend: 'https://doi.org/' | jsonify }},{% elsif entry.preprint %}"sameAs":{{ entry.preprint | jsonify }},{% endif %}
  {% if entry.journal %}"isPartOf":{"@type":"Periodical","name":{{ entry.journal | jsonify }}},{% elsif entry.booktitle %}"isPartOf":{"@type":"CreativeWork","name":{{ entry.booktitle | jsonify }}},{% endif %}
  "author":[{% for author in authors %}{% assign parts = author | split: ', ' %}{% assign person = parts | reverse | join: ' ' | strip %}{"@type":"Person",{% if person == 'G. Parisis' %}"@id":"{{ '/' | absolute_url }}#george-parisis","name":"George Parisis"{% else %}"name":{{ person | jsonify }}{% endif %}}{% unless forloop.last %},{% endunless %}{% endfor %}]

@@ -60,7 +60,7 @@ layout: default
 <ul class="research-papers">
 {% for paper in entries limit:5 %}
 <li><a href="{{ paper.url | relative_url }}">{{ paper.entry.title | escape }}</a>
-<small>{{ paper.entry.journal | default: paper.entry.venue | default: paper.entry.booktitle | escape }} · {{ paper.entry.year }}</small></li>
+<small>{{ paper.entry.journal | default: paper.entry.venue | default: paper.entry.booktitle | escape }} · {{ paper.entry.year }}{% if paper.entry.status == 'accepted' %} (Accepted){% endif %}</small></li>
 {% endfor %}
 </ul>
 <a class="all" href="{{ '/publications/' | relative_url }}?area={{ page.filter_name | url_encode }}">View all {{ entries.size }} publications →</a>

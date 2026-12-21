@@ -24,7 +24,7 @@ paper_detail: true
 </style>
 <article class="paper-view">
 <a class="back" href="{{ '/publications/' | relative_url }}#paper-{{ key | escape }}">← All publications</a>
-<div class="where">[{{ entry.displayid | default: key | escape }}] · {{ entry.venue | default: entry.journal | default: entry.booktitle | escape }}{% if entry.presentation %} ({{ entry.presentation | escape }}){% endif %} · {{ entry.year }}</div>
+<div class="where">{% unless type == 'misc' %}[{{ key | escape }}] · {% endunless %}{{ entry.venue | default: entry.journal | default: entry.booktitle | escape }}{% if entry.presentation %} ({{ entry.presentation | escape }}){% endif %} · {{ entry.year }}{% if entry.status == 'accepted' %} (Accepted){% endif %}</div>
 <h1>{{ entry.title | escape }}</h1>
 <div class="authors">{{ entry.byline | default: entry.author | escape }}</div>
 <p class="tools">
@@ -44,6 +44,10 @@ paper_detail: true
 {% else %}<h2>Summary</h2><div class="abstract">{{ synopsis | escape }}</div>{% endif %}
 </section>
 {% endif %}
+{% for version in site.data.paper_versions[key] %}
+<p class="paper-version"><strong>{{ version.label | escape }}</strong><br>
+<a href="{{ '/publications/' | relative_url }}{{ version.key | escape }}/">[{{ version.key | escape }}] {{ version.title | escape }}</a></p>
+{% endfor %}
 {% include research-links.html id=key %}
 <section id="bibtex">
 <div class="cite"><h2>BibTeX</h2><button id="copy-paper" type="button" aria-live="polite">Copy BibTeX</button></div>

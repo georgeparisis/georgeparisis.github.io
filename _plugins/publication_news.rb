@@ -1,5 +1,6 @@
 require 'bibtex'
 require 'date'
+require_relative 'paper_versions'
 
 module Jekyll
   class PublicationNews < Generator
@@ -8,7 +9,26 @@ module Jekyll
     def generate(site)
       areas = {}
       events = []
-      BibTeX.open(site.in_source_dir('_bibliography', 'papers.bib')).data.grep(BibTeX::Entry).each do |paper|
+      entries = BibTeX.open(site.in_source_dir('_bibliography', 'papers.bib')).data.grep(BibTeX::Entry)
+      aliases, versions, duplicates = PaperVersions.resolve(entries, site.data.fetch('projects'), site.data.fetch('research_resources').fetch('labels',{}))
+      site.data['paper_versions'] = versions
+      duplicates.each_value { |ids| Jekyll.logger.warn "Check duplicate preprints: #{ids.join(', ')}" }
+      aliases.each do |former, key|
+        path = "/publications/#{former}/"
+        target = "/publications/#{key}/"
+        redirect = PageWithoutAFile.new(site, site.source, "publications/#{former}", 'index.html')
+        redirect.data.merge!('layout'=>nil, 'permalink'=>path, 'sitemap'=>false)
+        redirect.content = <<~HTML
+          <!doctype html><html lang="en-GB"><head><meta charset="utf-8">
+          <title>Publication #{key} | George Parisis</title>
+          <link rel="canonical" href="#{site.config['url']}#{target}">
+          <meta http-equiv="refresh" content="0; url=#{target}">
+          </head><body><main><h1>Publication moved</h1>
+          <a href="#{target}">Continue to publication #{key}</a></main></body></html>
+        HTML
+        site.pages << redirect
+      end
+      entries.each do |paper|
         value = ->(field) { paper[field].to_s.strip }
         value[:topics].split(';').map(&:strip).reject(&:empty?).uniq.each do |topic|
           (areas[topic] ||= []) << paper.key
