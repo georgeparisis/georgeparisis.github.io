@@ -1,17 +1,14 @@
-{% assign themes = site.pages | where: 'layout','research' | sort: 'research_order' %}
-{% assign matched = false %}
 {% capture theme_links %}
-{% for theme in themes %}
-  {% for topic in theme.topics %}
-    {% if site.data.publication_areas[topic] contains include.id %}
-      {% assign matched = true %}<a href="{{ theme.url | relative_url }}">{{ theme.title | escape }}</a>{% break %}
-    {% endif %}
-  {% endfor %}
+{% assign matched = false %}
+{% for theme in site.data.research_list %}
+{% if theme.papers contains include.id %}
+{% assign matched = true %}<a href="{{ theme.url | relative_url }}">{{ theme.title | escape }}</a>
+{% endif %}
 {% endfor %}
 {% unless matched %}
-  {% for pair in site.data.publication_areas %}
-    {% if pair[1] contains include.id %}<a href="{{ '/publications/' | relative_url }}?area={{ pair[0] | url_encode }}">{{ pair[0] | escape }}</a>{% endif %}
-  {% endfor %}
+{% for label in site.data.cards[include.id].topic_labels %}
+<a href="{{ '/publications/' | relative_url }}?area={{ label | url_encode }}">{{ label | escape }}</a>
+{% endfor %}
 {% endunless %}
 {% endcapture %}
 {% assign links_text = theme_links | strip %}

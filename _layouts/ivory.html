@@ -9,7 +9,7 @@ layout: default
     </picture>
     <h1>{{ site.title | escape }}</h1>
     <div class="iv-role">{{ page.profile.role | escape }}</div>
-    <div class="iv-job">{{ page.profile.position | escape }}<br>{{ page.profile.institution | escape }}</div>
+    <div class="iv-job">{% if page.profile.position != empty %}{{ page.profile.position | escape }}<br>{% endif %}{{ page.profile.institution | escape }}</div>
     <div class="iv-social">
       {% if site.email %}<a href="mailto:{{ site.email | encode_email }}" aria-label="Email" title="Email"><i aria-hidden="true" class="fas fa-envelope"></i></a>{% endif %}
       {% if site.scholar_userid %}<a href="https://scholar.google.com/citations?user={{ site.scholar_userid | escape }}" aria-label="Google Scholar" title="Google Scholar"><i aria-hidden="true" class="ai ai-google-scholar"></i></a>{% endif %}

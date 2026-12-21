@@ -1,0 +1,45 @@
+# Stable topic IDs map to display labels. Areas match any listed topic. The optional areas field in BibTeX adds explicit memberships.
+topics:
+  ai: AI-driven networking
+  transport: Transport and congestion control
+  satellite: Satellite networks
+  simulation: Simulation and emulation
+  observability: Observability and diagnosis
+  graphs: Graphs and complex systems
+  vehicle: In-vehicle networks
+  traffic: Traffic analysis
+  sdn: SDN
+  verification: Network verification
+  icn: Information-centric networking
+  mobile: Mobile and opportunistic networks
+  storage: Storage and content delivery
+areas:
+  transport:
+    title: AI-driven networking and data transport
+    order: 1
+    topics:
+    - ai
+    - transport
+    - satellite
+    summary: Training congestion control algorithms to share bandwidth fairly and adapt to changing conditions,
+      including satellite handovers and sudden changes in delay.
+    description: Research on fairness and generalisation in reinforcement learning for congestion control and on
+      adapting transport protocols to low Earth orbit satellite networks.
+  observability:
+    title: Network observability and root cause analysis
+    order: 2
+    topics:
+    - observability
+    summary: Using functional connectivity to detect anomalies in microservices and exploring how AI agents could
+      test possible causes against operational data.
+    description: Detecting anomalies and identifying likely causes of failures in networks and microservices using
+      functional connectivity, production data and causal inference.
+  simulation:
+    title: Network simulation and digital twins
+    order: 3
+    topics:
+    - simulation
+    summary: Combining simulation, emulation and operational measurements to assess how reliably network models
+      predict the effects of protocol changes.
+    description: Combining network simulation, emulation and operational measurements to evaluate transport protocols
+      and assess the reliability of network digital twins.

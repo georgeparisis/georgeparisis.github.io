@@ -1,0 +1,72 @@
+# Use end: null for current modules. Optional cv_notes are keyed by module code.
+- title: Operating Systems
+  institution: University of Sussex
+  unit: School of Engineering and Informatics
+  start: 2021
+  end: null
+  codes:
+  - G6059
+  cv_notes:
+    G6059:
+    - 'Teaching Volume: 11 weeks, lectures: 2 hours per week, lab sessions: 2 hours per week'
+    - 'Average Number of Students: 100'
+    - 'Average Number of Contact Hours: 8 hours per week'
+  url: https://www.sussex.ac.uk/study/modules/undergraduate/2026/108335-operating-systems
+  description: How operating systems manage processes, threads, memory and file systems. Students explore how processes
+    synchronise and communicate through shared memory and message passing.
+- title: Computer Networks
+  institution: University of Sussex
+  unit: School of Engineering and Informatics
+  start: 2015
+  end: null
+  codes:
+  - G5115
+  cv_notes:
+    G5115:
+    - 'Teaching Volume: 11 weeks, lectures: 2 hours per week, lab sessions: 4 hours per week'
+    - 'Average Number of Students: 100'
+    - 'Average Number of Contact Hours: 8 hours per week'
+  url: https://www.sussex.ac.uk/study/modules/undergraduate/2026/89285-computer-networks
+  description: A top-down introduction to the Internet, from programming with TCP/IP to routing and packet switching.
+    Topics include software-defined networks, IP routing, congestion control and HTTP.
+- title: Web Applications and Services
+  institution: University of Sussex
+  unit: School of Engineering and Informatics
+  start: 2013
+  end: 2020
+  codes:
+  - G6060
+  - 944G5
+  cv_notes:
+    G6060:
+    - 'Teaching Volume: 11 weeks, lectures: 2 hours per week, lab sessions: 2 hours per week'
+    - 'Average Number of Students: 60'
+    - 'Average Number of Contact Hours: 6 hours per week'
+    944G5:
+    - 'Teaching Volume: 11 weeks, lectures: 2 hours per week, lab sessions: 2 hours per week'
+    - 'Average Number of Students: 20'
+    - 'Average Number of Contact Hours: 6 hours per week'
+- title: Topics in Computer Science
+  institution: University of Sussex
+  unit: School of Engineering and Informatics
+  start: 2013
+  end: 2018
+  codes:
+  - 948G5
+  cv_notes:
+    948G5:
+    - 'Teaching Volume: 2 weeks, lectures: 2 hours per week'
+    - 'Average Number of Students: 10'
+    - 'Average Number of Contact Hours: 3 hours per week'
+- title: Mobile and Ubiquitous Systems
+  institution: Athens University of Economics and Business
+  unit: Department of Informatics
+  start: 2010
+  end: 2010
+  description: Adjunct Lecturer
+- title: Computer Networks, Programming in C++
+  institution: Athens University of Economics and Business
+  unit: Department of Informatics
+  start: 2005
+  end: 2009
+  description: Teaching Assistant

@@ -1,34 +1,11 @@
 ---
+stylesheet: projects
 layout: default
 title: projects
 permalink: /projects/
 nav: true
 ---
-<style>
-.gp-projects nav{display:flex;gap:8px 24px;flex-wrap:wrap;font-weight:550;font-size:14px}
-.gp-projects nav span{font-weight:400;margin-left:4px}
-.gp-projects section{margin-top:38px;scroll-margin-top:16px}
-.gp-projects h2{font-size:29px;margin-bottom:12px}
-.gp-projects article{display:grid;grid-template-columns:180px 1fr;gap:30px;padding:24px 0;border-top:1px solid var(--rule);scroll-margin-top:12px}
-.gp-projects article:first-of-type{border-color:#ba923e}
-.gp-projects .facts{font-size:14px;line-height:1.55;color:var(--muted,#655938)}
-.gp-projects .dates{display:block;color:var(--link);font-weight:600;margin-bottom:7px}
-.gp-projects .award{display:block;color:var(--ink);font-weight:600;margin-top:3px}
-.gp-projects h3{font:600 18px/1.4 Inter,Arial,sans-serif;letter-spacing:-.018em;margin:0}
-.gp-projects p{font-size:15px;line-height:1.65;margin:8px 0 0;text-align:left}
-.gp-projects details{font-size:14px;margin-top:10px;line-height:1.55}
-.gp-projects summary{font-weight:550}
-.gp-projects .bibliography{list-style:none;margin:4px 0 0;padding:0 0 0 15px;border-left:2px solid var(--rule)}
-.gp-projects li{padding:5px 0}
-@media(max-width:720px){
-.gp-projects article{grid-template-columns:1fr;gap:9px;padding:19px 0}
-.gp-projects .facts{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:13px}
-.gp-projects .facts span{margin:0}
-.gp-projects h3{font-size:17px}
-.gp-projects h2{font-size:25px}
-.gp-projects nav{gap:8px 16px}
-}
-</style>
+
 {% assign now = site.time | date: '%Y-%m' %}
 {% assign current = '' | split: ',' %}
 {% assign past = '' | split: ',' %}

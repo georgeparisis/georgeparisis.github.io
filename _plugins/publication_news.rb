@@ -1,15 +1,37 @@
 require 'bibtex'
 require 'date'
 require_relative 'paper_versions'
+require_relative 'site_records'
 
 module Jekyll
   class PublicationNews < Generator
     priority :highest
 
     def generate(site)
-      areas = {}
+      data=site.data
+      SiteRecords.enrich(data)
+      profile=data.fetch('profile')
+      %w[email linkedin_username scholar_userid orcid_id].each { |k| site.config[k]=profile[k] }
+      site.config['title']=profile['name']
+      site.config['description']="#{profile['name']}, #{[profile['role'],profile['position']].reject(&:empty?).join(' and ')} at #{profile['institution']}. Research, publications and teaching."
+      site.pages.find { |p| p.url=='/' }.data['profile']=profile
+      research=data.fetch('research')
       events = []
       entries = BibTeX.open(site.in_source_dir('_bibliography', 'papers.bib')).data.grep(BibTeX::Entry)
+      data['cards']=SiteRecords.classify(entries,data.fetch('projects'),research)
+      data['research_list']=research['areas'].values.sort_by { |area| area['order'] }
+      data['research_list'].each do |area|
+        page=site.pages.find { |p| p.url==area['url'] }
+        raise "Missing research page #{area['url']}" unless page
+        if area['topics'].size==1
+          label=research['topics'].fetch(area['topics'].first)
+          topic_keys=data['cards'].values.select { |f| f['topic_labels'].include?(label) }.map { |f| f['key'] }
+          area['filter']=label if topic_keys.sort==area['papers'].sort
+        end
+        area['filter'] ||= area['title']
+        page.data.merge!('title'=>area['title'],'description'=>area['description'],'research_order'=>area['order'],
+                         'paper_keys'=>area['papers'],'filter_name'=>area['filter'])
+      end
       aliases, versions, duplicates = PaperVersions.resolve(entries, site.data.fetch('projects'), site.data.fetch('research_resources').fetch('labels',{}))
       site.data['paper_versions'] = versions
       duplicates.each_value { |ids| Jekyll.logger.warn "Check duplicate preprints: #{ids.join(', ')}" }
@@ -30,9 +52,6 @@ module Jekyll
       end
       entries.each do |paper|
         value = ->(field) { paper[field].to_s.strip }
-        value[:topics].split(';').map(&:strip).reject(&:empty?).uniq.each do |topic|
-          (areas[topic] ||= []) << paper.key
-        end
         next if value[:newsdate].empty?
         date = value[:newsdate]
         unless date.match?(/\A\d{4}-\d{2}-\d{2}\z/) && Date.iso8601(date).iso8601 == date
@@ -49,7 +68,6 @@ module Jekyll
         events << {'date'=>date, 'title'=>title, 'paper_title'=>value[:title],
                    'url'=>"/publications/#{paper.key}/"}
       end
-      site.data['publication_areas'] = areas
       docs = site.collections.fetch('news').docs
       # Ignore old paper announcement files during a staged migration.
       docs.reject! { |doc| doc.data['paper_news'] }

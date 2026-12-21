@@ -1,0 +1,19 @@
+.research-page .return{font-size:14px}
+.research-page h1{font-size:clamp(27px,2.6vw,33px);text-wrap:balance;margin:20px 0 28px;line-height:1.12}
+.research-page .columns,.research-page .area-title{display:grid;grid-template-columns:minmax(0,2.25fr) minmax(0,1fr);gap:clamp(36px,6vw,80px)}
+.research-page p{line-height:1.7;margin:0 0 15px;text-align:left}
+.research-page h2{font-size:27px;margin:0 0 10px}
+.research-page section{margin-top:32px}
+.research-page aside section:first-child{margin-top:0}
+.research-page ul{list-style:none;padding:0;margin:0}
+.research-page li{border-top:1px solid var(--rule);padding:12px 0;font-size:15px;line-height:1.5}
+.research-page li:first-child{border-top-color:#b99138}
+.research-page li>a{font-weight:550}
+.research-page small{display:block;font-size:13px;color:var(--muted,#62583f);margin-top:4px}
+.research-page .all{display:inline-block;margin-top:12px;font-size:15px;font-weight:600}
+.research-page aside li{font-size:14px}
+.research-page aside h2{font-size:24px}
+.research-page nav{border-top:1px solid var(--rule);margin-top:40px;padding-top:20px;display:flex;flex-wrap:wrap;gap:12px 35px;font-size:14px}
+@media(max-width:800px){.research-page .columns,.research-page .area-title{grid-template-columns:1fr}.research-page h1{margin-bottom:18px}}
+
+.research-page .columns > div > p:first-of-type {font:inherit;line-height:1.7;letter-spacing:normal}

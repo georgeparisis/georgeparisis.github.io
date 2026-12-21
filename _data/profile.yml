@@ -1,0 +1,60 @@
+# The most recent open appointment and leadership role supply the current titles. Use end: null for ongoing roles.
+name: George Parisis
+image: gp.jpg
+institution: University of Sussex
+office: Room C1-011, Chichester Building
+postcode: Brighton BN1 9RH, UK
+university_url: https://profiles.sussex.ac.uk/p334868-george-parisis
+email: G.Parisis@sussex.ac.uk
+scholar_userid: Jsmd7a0AAAAJ
+linkedin_username: george-parisis-39228514b
+orcid_id: 0000-0002-1298-7143
+appointments:
+- title: Professor of Computer Networks
+  unit: Department of Informatics
+  institution: University of Sussex
+  start: 2022
+  end: null
+- title: Reader in Computer Science
+  unit: Department of Informatics
+  institution: University of Sussex
+  start: 2020
+  end: 2022
+- title: Senior Lecturer in Computer Science
+  unit: Department of Informatics
+  institution: University of Sussex
+  start: 2018
+  end: 2020
+- title: Lecturer in Computer Science
+  unit: School of Engineering and Informatics
+  institution: University of Sussex
+  start: 2013
+  end: 2018
+- title: Research Associate
+  unit: Computer Laboratory
+  institution: University of Cambridge
+  start: 2010
+  end: 2013
+- title: Research Associate
+  unit: Communication Systems Lab
+  institution: Athens University of Economics and Business
+  start: 2009
+  end: 2010
+leadership:
+- title: Head of the School of Engineering and Informatics
+  organisation: University of Sussex
+  start: 2025
+  end: null
+- title: Head of the Department of Informatics
+  organisation: University of Sussex
+  start: 2024
+  end: 2025
+- title: Director of Research and Knowledge Exchange
+  organisation: School of Engineering and Informatics, University of Sussex
+  start: 2021
+  end: 2024
+education:
+- '2014 - 2015: PGCert in Learning and Teaching in Higher Education (with Distinction), University of Sussex.'
+- '2005 - 2009: PhD in Computer Science, Department of Informatics, Athens University of Economics and Business.'
+- '2003 - 2005: MSc in Information Systems, Athens University of Economics and Business.'
+- '1999 - 2003: BSc in Informatics, Athens University of Economics and Business.'
