@@ -1,0 +1,39 @@
+name: Weekly website maintenance
+on:
+  schedule:
+    - cron: '23 7 * * 1'
+  workflow_dispatch:
+    inputs:
+      external:
+        description: Check external links too
+        type: boolean
+        default: true
+permissions:
+  contents: read
+env:
+  BUNDLE_FROZEN: "true"
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.2.9'
+          bundler-cache: true
+      - name: Install image and PDF tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends imagemagick poppler-utils libreoffice-writer fonts-liberation2
+      - name: Build site, prepare images, generate CV and validate
+        run: bash _checks/build.sh
+      - name: Check accessibility, mobile layout and search
+        run: |
+          npm ci --prefix _checks --ignore-scripts --no-audit --no-fund
+          BROWSER_PATH="$(command -v google-chrome)" node _checks/browser.cjs
+      - name: Check external links
+        if: github.event_name == 'schedule' || inputs.external
+        run: bundle exec ruby _checks/external.rb

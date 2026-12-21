@@ -1,0 +1,15 @@
+# Topic IDs stay stable. Area definitions live in _research/*.md.
+topics:
+  ai: AI-driven networking
+  transport: Transport and congestion control
+  satellite: Satellite networks
+  simulation: Simulation and emulation
+  observability: Observability and diagnosis
+  graphs: Graphs and complex systems
+  vehicle: In-vehicle networks
+  traffic: Traffic analysis
+  sdn: SDN
+  verification: Network verification
+  icn: Information-centric networking
+  mobile: Mobile and opportunistic networks
+  storage: Storage and content delivery
