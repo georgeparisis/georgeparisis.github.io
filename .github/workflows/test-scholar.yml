@@ -1,61 +1,45 @@
-name: Build and deploy Jekyll Scholar
+name: Build, validate and deploy Jekyll Scholar
 on:
   push:
-    branches: [jekyll-scholar, master]
+    branches: [master]
+  pull_request:
+    branches: [master]
   workflow_dispatch:
-
 permissions:
   contents: read
-
+env:
+  BUNDLE_FROZEN: "true"
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
       - uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.2'
-
-      - name: Prepare dependencies
+          ruby-version: '3.2.9'
+          bundler-cache: true
+      - name: Install image and PDF tools
         run: |
-          sed -i '/github-pages/d' Gemfile
-          rm -f Gemfile.lock
-          bundle install
-
-      - name: Build website
-        run: bundle exec jekyll build --trace
-
-      - name: Generate academic CV from website and Word template
-        run: bash _cv/generate.sh
-
-      - name: Verify publications and BibTeX controls
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends imagemagick poppler-utils libreoffice-writer fonts-liberation2
+      - name: Build site, prepare images, generate CV and validate
+        run: bash _checks/build.sh
+      - name: Check accessibility, mobile layout and search
         run: |
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
-          from collections import Counter
-          bib = Path('_bibliography/papers.bib').read_text()
-          page = Path('_site/publications/index.html').read_text()
-          keys = re.findall(r'(?im)^\s*@(article|inproceedings|misc)\s*[{(]\s*([^,\s]+)\s*,', bib)
-          expected = Counter(k for _, k in keys)
-          if not expected or any(n != 1 for n in expected.values()):
-              raise SystemExit('Missing bibliography or duplicate citation keys')
-          for label, pattern in [('entries', r'id="paper-([^"]+)"'),
-                                 ('controls', r'aria-label="BibTeX for ([^"]+)"')]:
-              actual = Counter(re.findall(pattern, page))
-              if actual != expected:
-                  raise SystemExit(f'{label}: missing {expected-actual}, extra {actual-expected}')
-          print(f'Validated {len(expected)} publications and BibTeX controls')
-          PY
-
+          npm ci --prefix _checks --ignore-scripts --no-audit --no-fund
+          BROWSER_PATH="$(command -v google-chrome)" node _checks/browser.cjs
       - uses: actions/upload-pages-artifact@v5
+        if: github.ref == 'refs/heads/master' && github.event_name != 'pull_request'
         with:
           path: _site
 
   deploy:
     if: github.ref == 'refs/heads/master'
     needs: build
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     permissions:
       pages: write
       id-token: write
