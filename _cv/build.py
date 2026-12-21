@@ -1,9 +1,8 @@
-"""Generate the editable CV from Jekyll output and the original Word styles."""
+"""Generate the editable CV from shared data and the original Word styles."""
 from pathlib import Path
 from copy import deepcopy
 import datetime, json, re
-import yaml
-from lxml import html
+import sys
 from docx import Document
 from docx.shared import Pt, RGBColor
 from docx.text.paragraph import Paragraph
@@ -12,24 +11,21 @@ from docx.oxml.ns import qn
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 
 root=Path(__file__).resolve().parent
-site=root.parent/'_site'
-def page(slug):
-    return html.fromstring((site/slug/'index.html').read_text())
-def txt(n):
-    return ' '.join(n.text_content().split())
+data=json.load(sys.stdin)
+profile=data['profile']
+history=data['cv']
+projects=data['projects']
 def dates(s):
     return re.sub(r'\s+-\s+', '–', s.replace(' - :','–present:')).strip()
 def date(s):
     return datetime.datetime.strptime(s,'%Y-%m').strftime('%B %Y') if '-' in s else s
-home=page('')
-profile=yaml.safe_load((root.parent/'_pages/about.md').read_text().split('---',2)[1])['profile']
-history=json.loads((root/'history.json').read_text())
-projects=yaml.safe_load((root.parent/'_data/projects.yml').read_text())
 doc=Document(root/'template.docx')
+if doc.paragraphs[0].text != profile['name']:
+    doc.paragraphs[0].text=profile['name']
 heading,body=doc.paragraphs[2:4]
 for p in (heading,body):p._p.getparent().remove(p._p)
-doc.core_properties.title='George Parisis | Curriculum Vitae'
-doc.core_properties.author='George Parisis'
+doc.core_properties.title=profile['name']+' | Curriculum Vitae'
+doc.core_properties.author=profile['name']
 def run(p,s,b=False,i=False,size=10):
     r=p.add_run(s)
     r.font.name='Arial'
@@ -70,26 +66,26 @@ for i,s in enumerate(['',profile['role']+'\n'+profile['position'],profile['insti
         cell=table.cell(i,1).paragraphs[0]
         cell.alignment=0
         run(cell,s,True)
-email=home.xpath('//a[@aria-label="Email"]/@href')[0]
-from urllib.parse import unquote
-website=home.xpath('//link[@rel="canonical"]/@href')[0]
+email='mailto:'+profile['email']
+website=data['url'].rstrip('/')+'/'
 p=para()
-href(p,unquote(email)[7:],email)
+href(p,profile["email"],email)
 run(p,'   |   ')
 href(p,website.split('//')[1].strip('/'),website)
 run(p,'   |   ')
-href(p,'ORCID',home.xpath('//a[@aria-label="ORCID"]/@href')[0])
+href(p,'ORCID','https://orcid.org/'+profile['orcid_id'])
 title('Education')
-for line in history['education']:para(dates(line))
+for line in profile['education']:para(dates(line))
 title('Employment')
-for line in history['employment']:para(dates(line))
+for role in profile['appointments']:
+    para(role['period']+': '+', '.join(role[k] for k in ('title','unit','institution') if role.get(k))+'.')
 for group,name in [('lead','Research Projects (as Principal Investigator or Co-Principal Investigator)'),('associate','Research Projects (as Research Associate)'),('consultancy','Consultancy Projects')]:
     title(name)
     group_projects=[x for x in projects if x['group']==group]
     for x in sorted(group_projects,key=lambda v:v.get('end') or '9999',reverse=True):
         k=x['id']
         a,b=x['start'],x.get('end') or 'present'
-        precise=history['dates'].get(k)
+        precise=x.get('cv_dates')
         if precise:
             if precise[0].startswith(a):a=precise[0]
             if precise[1].startswith(b):b=precise[1]
@@ -101,101 +97,70 @@ for group,name in [('lead','Research Projects (as Principal Investigator or Co-P
         run(p,'.')
         if x.get('role'):run(p,' '+x['role']+'.',i=True)
         if x.get('summary') and k!='pened':run(p,' '+x['summary'])
-        if k in history['project_details']:run(p,' '+history['project_details'][k])
+        if x.get('cv_project_details'):run(p,' '+x['cv_project_details'])
 title('Publications',True)
-papers=[n for n in page('publications').find_class('paper-entry') if n.get('data-kind') != 'misc']
+papers=[p for p in data['papers'] if p['type']!='misc']
 written=[]
-for kind,name in [('article','Journal Papers'),('inproceedings','Conference Papers'),('workshop','Workshop Papers, Posters and Demonstrations')]:
-    group=[n for n in papers if n.get('data-kind')==kind]
+for kind,name in [('article','Journal Papers'),('conference','Conference Papers'),('workshop','Workshop Papers, Posters and Demonstrations')]:
+    group=[x for x in papers if (x['type'] if x['type']=='article' else x['category'])==kind]
     if not group:continue
     para(name,sub=True)
-    for n in group:
-        label=n.get('data-label')
+    for x in sorted(group,key=lambda x:(int(x['year']),int(x['key'][1:])),reverse=True):
+        label=x['key']
         written.append(label)
         p=para()
         p.alignment=0
         p.paragraph_format.space_after=Pt(8)
-        entry=n.find_class('paper-tools')[0]
-        bib=txt(entry.xpath('.//pre')[0])
-        fields=dict(re.findall(r'(doi|url) = [{]([^}]+)[}]',bib))
-        raw=n.text.lstrip()
-        assert raw.startswith('['+label+']'),label
-        href(p,'['+label+']',website.rstrip('/')+entry.xpath('.//a[starts-with(@aria-label,"Details for")]/@href')[0])
-        run(p,raw[len(label)+2:])
-        for tag in n:
-            if tag==entry:break
-            if tag.tag=='em':run(p,txt(tag),i=True)
-            elif tag.tag=='a' and re.fullmatch(r'\d+(?:\.\d+)?%',txt(tag)):run(p,txt(tag))
-            elif tag.tag=='a':href(p,txt(tag),tag.get('href'))
-            else:raise ValueError(tag.tag)
-            run(p,(tag.tail or '').replace('\n','').rstrip('\r'))
-        if 'doi' in fields:href(p,' doi:'+fields['doi'],'https://doi.org/'+fields['doi'])
+        href(p,'['+label+']',website+'publications/'+label+'/')
+        run(p,' '+x['byline']+', “'+x["title"].replace("--","–")+"”, ")
+        if kind=='article':
+            run(p,x['journal'],i=True)
+            run(p,x['venue'].removeprefix(x['journal']))
+        else:
+            run(p,'presented at ' if x.get('presentation')=='Presentation' else 'in Proc. of ')
+            run(p,x['venue'],i=True)
+            if x.get('presentation') not in (None,'Presentation'):run(p,' ('+x['presentation']+')')
+        run(p,', '+x['year']+(' (Accepted)' if x.get('status')=='accepted' else '')+'.')
+        if x.get('note'):run(p,' ('+x['note']+')',i=True)
+        if x.get('rate'):run(p,' ('+('Full-paper acceptance rate' if x.get('ratetrack')=='full' else 'Acceptance rate')+' '+x['rate']+'%)')
+        if x.get('doi'):href(p,' doi:'+x['doi'],'https://doi.org/'+x['doi'])
 assert len(set(written))==len(papers)>0
-sup=page('supervisions')
-for ident,name in [('research-associates','Research Associates'),('phd-students','PhD Student Supervisions')]:
-    title(name,ident=='research-associates')
-    block=sup.get_element_by_id(ident).getnext()
-    lines=[]
-    while block is not None and block.tag=='p':
-        # Omit web-only PDF labels while retaining punctuation and co-supervisors.
-        for link in block.find_class('thesis-pdf'):
-            link.drop_tree()
-        for br in block.xpath('.//br'):br.tail='|'+(br.tail or '')
-        lines.extend(s.strip() for s in txt(block).replace(' .', '.').split('|') if s.strip())
-        block=block.getnext()
-    assert lines
-    for s in lines:
-        year,rest=dates(s).split(': ',1)
-        person,topic=rest.split(', ',1)
-        row(year+' · '+person,topic)
+for ident,name in [('research_associates','Research Associates'),('phd','PhD Student Supervisions')]:
+    title(name,ident=='research_associates')
+    for x in data['supervisions'][ident]:
+        row(x['period']+' · '+x['name'],x['topic']+'.')
 title('Research Collaborations')
 para(history['collaborations'],keep=False)
 title('Teaching',True)
-for h in page('teaching').xpath('//article//h3'):
-    institution=txt(h)
-    for li in h.getnext().getnext().xpath('./li'):
-        module=txt(li.xpath('./header/b')[0])
-        when=txt(li.xpath('./header/span')[0])
-        codes=[k for k in history['teaching'] if k in module]
-        for code in codes or ['']:
-            m=module.split(' (')[0].replace(' '+code,'') if code else module
-            p=row(when,m+(' ('+code+')' if code else '')+', '+txt(h.getnext())+', '+institution+'.')
-            p.alignment=0
-            if code:
-                for line in history['teaching'][code]:
-                    run(p,'\n'+line,size=9.5)
-            elif li.find('p') is not None:run(p,' '+txt(li.find('p'))+'.')
+for group in data['teaching_groups']:
+    for school in group['schools']:
+        for m in school:
+            for code in m.get('codes') or ['']:
+                p=row(m['period'],m['title']+(' ('+code+')' if code else '')+', '+m['unit']+', '+m['institution']+'.')
+                p.alignment=0
+                notes=m.get('cv_notes',{}).get(code,[])
+                for line in notes:run(p,'\n'+line,size=9.5)
+                if not notes and m.get('description'):run(p,' '+m['description'].rstrip('.')+'.')
 para(dates('\n'.join(history['student_projects']))).alignment=0
-service=page('service')
-sections={txt(h):h.getnext().xpath('./li') for h in service.xpath('//article//h2')}
+service=data['service']
 title('Leadership and University Service')
-roles=[]
-for n in home.xpath('//ol[@class="iv-career"]/li'):
-    div=n.find('div')
-    job=txt(div.find('strong')) if div.find('strong') is not None else div.text.strip()
-    roles.append((txt(n.find('span')),job+', '+txt(div.find('small'))))
-def appointment(li):
-    return txt(li.find('span')).strip('· '),li.text.strip()+', '+txt(li.find('small'))
-roles.extend(appointment(li) for li in sections['University service'])
-for when,role in sorted(roles,key=lambda r:r[0],reverse=True):row(when,role+'.')
+roles=profile['leadership']+service['university']
+def appointment(x):row(x['period'],x.get('role',x.get('title'))+', '+x['organisation']+'.')
+for x in sorted(roles,key=lambda x:x["period"],reverse=True):appointment(x)
 title('Memberships, Networks and Professional Service',True)
 para(history['membership'])
-for li in sections['Advisory roles']:
-    when,role=appointment(li)
-    row(when,role+'.')
+for x in service['advisory']:appointment(x)
 para('Grant reviewing',sub=True)
-for li in sections['Grant reviewing']:para(txt(li)+'.')
+for item in service['grants']:para(item+'.')
 para('Conference service',sub=True)
-for li in sections['Conference service']:
-    for small in li.xpath('./small'):small.drop_tree()
-    for br in li.xpath('./br'):br.tail='|'+(br.tail or '')
-    name,*roles=txt(li).split('|')
-    row(name,'. '.join(roles)+'.')
+for c in service['conferences']:
+    row(c['name'],'. '.join(x['role']+' · '+x['period'] for x in c['roles'])+'.')
 para('Journal and magazine reviewing',sub=True)
-journals=[txt(li) for li in sections['Journal and magazine reviewing']]
-para(', '.join(journals[:-1])+' and '+journals[-1]+'.')
+journals=service['journals']
+if journals:para((', '.join(journals[:-1])+' and ' if len(journals)>1 else '')+journals[-1]+'.')
 title('Prizes, Awards and Other Honours')
-for n in page('service').find_class('review-note'):para('IEEE INFOCOM '+txt(n)+'.')
+for c in service['conferences']:
+    if c.get('honour'):para(c['name']+' '+c['honour']+'.')
 for s in history['awards']:para(s)
 assert len(roles)>0 and len(projects)>0
 doc.save(root/'George-Parisis-CV.docx')

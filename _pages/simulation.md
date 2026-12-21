@@ -1,12 +1,8 @@
 ---
+stylesheet: research
 layout: research
-title: Network simulation and digital twins
 permalink: /research/simulation/
 sitemap: true
-research_order: 3
-filter_name: Simulation and emulation
-topics: [Simulation and emulation]
-description: Combining network simulation, emulation and operational measurements to evaluate transport protocols and assess the reliability of network digital twins.
 ---
 
 Network simulations make it possible to evaluate transport protocols across a wide range of workloads and network configurations. Yet differences in how simulators and operating systems implement packet pacing and loss recovery can change how a congestion control algorithm behaves. I investigate which of these mechanisms a model needs to capture by comparing simulations with experiments that run real transport protocols in emulated networks. With **RayNet**, we also use simulation to train and evaluate reinforcement learning agents under controlled, repeatable conditions.

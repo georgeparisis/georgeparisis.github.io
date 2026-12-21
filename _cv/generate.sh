@@ -10,9 +10,10 @@ fi
 if [[ -z "${CV_PYTHON:-}" ]]; then
   python3 -m venv "$work/venv"
   CV_PYTHON="$work/venv/bin/python"
-  "$CV_PYTHON" -m pip install --disable-pip-version-check python-docx==1.2.0 PyYAML==6.0.3
+  "$CV_PYTHON" -m pip install --disable-pip-version-check python-docx==1.2.0
 fi
-"$CV_PYTHON" _cv/build.py
+mkdir -p _site
+bundle exec ruby _cv/records.rb | "$CV_PYTHON" _cv/build.py
 soffice "-env:UserInstallation=file://$work/profile" --headless --convert-to pdf --outdir "$work" _cv/George-Parisis-CV.docx
 test -s "$work/George-Parisis-CV.pdf"
 mv "$work/George-Parisis-CV.pdf" _site/

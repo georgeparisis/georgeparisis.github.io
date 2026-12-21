@@ -1,0 +1,17 @@
+.service-page {max-width:1080px}
+.service-page section {display:grid;grid-template-columns:26% 1fr;gap:4%;padding:26px 0;border-bottom:1px solid var(--rule)}
+.service-page h2 {font-size:27px;margin:0}
+.service-page ul {padding:0;margin:0;list-style:none}
+.service-page li+li {margin-top:9px}
+.service-page b {font-weight:550}
+.service-page .review-note {display:block;font-size:14px;color:#6d6149}
+.service-page .date {font-size:14px;color:var(--link);white-space:nowrap}
+.service-page .venues {columns:2;column-gap:28px;font-size:15px}
+.service-page .venues li {break-inside:avoid;margin:0 0 8px}
+@media(max-width:760px){
+.service-page section {display:block;padding:20px 0}
+.service-page h2 {margin-bottom:12px}
+.service-page .venues {columns:1}
+.service-page h1 {font-size:36px}
+}
+.service-page .affiliation {display:block;color:#6d6149;font-size:.84rem;margin-top:.12rem}

@@ -1,0 +1,4 @@
+{% for person in include.rows %}
+<p class="supervised"><span class="term">{{ person.period }}:</span> <span><strong>{% if person.profile %}<a href="{{ person.profile | escape }}" target="_blank" rel="noopener noreferrer">{% endif %}{{ person.name | escape }}{% if person.profile %}</a>{% endif %}</strong>, {{ person.topic | escape }}{% if person.thesis %}&nbsp;<a class="thesis-pdf" href="{{ person.thesis | escape }}" target="_blank" rel="noopener noreferrer" aria-label="PDF of the thesis by {{ person.name | escape }}">PDF</a>{% endif %}.</span></p>
+
+{% endfor %}

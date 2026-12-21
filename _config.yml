@@ -2,9 +2,6 @@
 # Site settings
 # -----------------------------------------------------------------------------
 
-title: George Parisis
-email: G.Parisis@sussex.ac.uk
-description: George Parisis, Professor of Computer Networks and Head of the School of Engineering and Informatics at the University of Sussex. Research, publications and teaching.
 footer_text: >
   Powered by <a href="http://jekyllrb.com/" target="_blank">Jekyll</a> with <a href="https://github.com/alshedivat/al-folio">al-folio</a> theme.
   Hosted by <a href="https://pages.github.com/" target="_blank">GitHub Pages</a>.
@@ -35,9 +32,6 @@ og_image: /assets/img/george-parisis.png
 
 #github_username: georgeparisis
 #twitter_username: gparisis
-linkedin_username: george-parisis-39228514b
-scholar_userid: Jsmd7a0AAAAJ
-orcid_id: 0000-0002-1298-7143
 #medium_username: # your Medium username
 #quora_username: # your Quora username
 #publons_id: # your ID on Publons

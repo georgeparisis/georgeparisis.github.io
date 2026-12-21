@@ -12,27 +12,27 @@
   {% assign heading = 'Blog' %}
   <meta name="robots" content="noindex,follow">
 {% when '/' %}
-  {% assign heading = 'George Parisis | Professor of Computer Networks | University of Sussex' %}
+  {% assign heading = site.title | append: ' | ' | append: page.profile.role | append: ' | ' | append: page.profile.institution %}
 {% when '/publications/' %}
-  {% assign summary = 'Search journal articles, conference papers, workshops and preprints by George Parisis. Filter by research area or year and find PDFs, code, datasets and BibTeX.' %}
+  {% assign summary = 'Search journal articles, conference papers, workshops and preprints by ' | append: site.title | append: '. Filter by research area or year and find PDFs, code, datasets and BibTeX.' %}
 {% when '/projects/' %}
   {% assign heading = 'Research projects' %}
-  {% assign summary = 'Explore funded research projects involving George Parisis, including network management, distributed systems and communication networks.' %}
+  {% assign summary = 'Explore funded research projects involving ' | append: site.title | append: ', including network management, distributed systems and communication networks.' %}
 {% when '/supervisions/' %}
   {% assign heading = 'PhD supervision and research associates' %}
-  {% assign summary = 'Find out how to enquire about a PhD in computer networks with George Parisis at Sussex and explore the work of doctoral researchers and research associates.' %}
+  {% assign summary = 'Find out how to enquire about a PhD in computer networks with ' | append: site.title | append: ' at Sussex and explore the work of doctoral researchers and research associates.' %}
 {% when '/teaching/' %}
-  {% assign summary = 'Operating Systems and Computer Networks at Sussex, and previous teaching by George Parisis at Sussex and Athens University of Economics and Business.' %}
+  {% assign summary = 'Operating Systems and Computer Networks at Sussex, and previous teaching by ' | append: site.title | append: ' at Sussex and Athens University of Economics and Business.' %}
 {% when '/service/' %}
   {% assign heading = 'Academic service' %}
-  {% assign summary = 'Academic service by George Parisis, including conference organisation, programme committees, journal and funding reviews, advisory roles and university service.' %}
+  {% assign summary = 'Academic service by ' | append: site.title | append: ', including conference organisation, programme committees, journal and funding reviews, advisory roles and university service.' %}
 {% endcase %}
 {% if page.collection == 'news' %}
   {% assign heading = page.paper_title | default: page.title %}
   {% if page.paper_title %}
     {% capture summary %}{{ page.title }}. {{ page.paper_title }} — {{ page.authors }}{% endcapture %}
   {% else %}
-    {% capture summary %}{{ page.date | date: '%-d %B %Y' }} — {{ page.title }}. News from George Parisis at the University of Sussex.{% endcapture %}
+    {% capture summary %}{{ page.date | date: '%-d %B %Y' }} — {{ page.title }}. News from {{ site.title }} at {{ site.data.profile.institution }}.{% endcapture %}
   {% endif %}
 {% endif %}
 {% if page.paper_detail %}
@@ -56,12 +56,12 @@
 <meta property="og:image" content="{{ card }}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="George Parisis, Professor of Computer Networks, University of Sussex">
+<meta property="og:image:alt" content="{{ site.title | escape }}, {{ site.data.profile.role | escape }}, {{ site.data.profile.institution | escape }}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{{ heading | escape }}">
 <meta name="twitter:description" content="{{ summary | escape }}">
 <meta name="twitter:image" content="{{ card }}">
-<meta name="twitter:image:alt" content="George Parisis, Professor of Computer Networks, University of Sussex">
+<meta name="twitter:image:alt" content="{{ site.title | escape }}, {{ site.data.profile.role | escape }}, {{ site.data.profile.institution | escape }}">
 {% endif %}
 {% if page.url == '/' %}
 <script type="application/ld+json">

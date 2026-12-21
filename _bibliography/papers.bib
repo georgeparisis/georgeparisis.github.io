@@ -9,9 +9,9 @@
   url = {https://arxiv.org/abs/2512.00844},
   preprint = {https://arxiv.org/abs/2512.00844},
   category = {preprint},
-  byline = {G. Winchester, G. Parisis and L. Berthouze},
   venue = {arXiv:2512.00844},
-  topics = {Observability and diagnosis; Graphs and complex systems},
+  topics = {observability; graphs},
+  projects = {neuroscience},
   abstract = {Microservices have transformed software architecture through the creation of modular and independent services. However, they introduce operational complexities in service integration and system management that makes swift and accurate anomaly detection and localisation challenging. Despite the complex, dynamic, and interconnected nature of microservice architectures, prior works that investigate metrics for anomaly detection rarely include explicit information about time-varying interdependencies. And whilst prior works on fault localisation typically do incorporate information about dependencies between microservices, they scale poorly to real world large-scale deployments due to their reliance on computationally expensive causal inference. To address these challenges we propose FC-ADL, an end-to-end scalable approach for detecting and localising anomalous changes from microservice metrics based on the neuroscientific concept of functional connectivity. We show that by efficiently characterising time-varying changes in dependencies between microservice metrics we can both detect anomalies and provide root cause candidates without incurring the significant overheads of causal and multivariate approaches. We demonstrate that our approach can achieve top detection and localisation performance across a wide degree of different fault scenarios when compared to state-of-the-art approaches. Furthermore, we illustrate the scalability of our approach by applying it to Alibaba's extremely large real-world microservice deployment.},
   synopsis = {FC-ADL tracks how relationships between microservice metrics change over time. It uses those changes to flag unusual behaviour and identify candidate causes. The evaluation compares fault detection and localisation across several scenarios and tests scalability using traces from Alibaba.}
 }
@@ -27,9 +27,9 @@
   url = {https://arxiv.org/abs/2510.25105},
   preprint = {https://arxiv.org/abs/2510.25105},
   category = {preprint},
-  byline = {M. Mazilu, L. Giacomoni and G. Parisis},
   venue = {arXiv:2510.25105},
-  topics = {AI-driven networking; Transport and congestion control},
+  topics = {ai; transport},
+  projects = {fair-rl-cc},
   abstract = {Learning-based congestion control (CC), including Reinforcement-Learning, promises efficient CC in a fast-changing networking landscape, where evolving communication technologies, applications and traffic workloads pose severe challenges to human-derived, static CC algorithms. Learning-based CC is in its early days and substantial research is required to understand existing limitations, identify research challenges and, eventually, yield deployable solutions for real-world networks. In this paper, we extend our prior work and present a reproducible and systematic study of learning-based CC with the aim to highlight strengths and uncover fundamental limitations of the state-of-the-art. We directly contrast said approaches with widely deployed, human-derived CC algorithms, namely TCP Cubic and BBR (version 3). We identify challenges in evaluating learning-based CC, establish a methodology for studying said approaches and perform large-scale experimentation with learning-based CC approaches that are publicly available. We show that embedding fairness directly into reward functions is effective; however, the fairness properties do not generalise into unseen conditions. We then show that RL learning-based approaches existing approaches can acquire all available bandwidth while largely maintaining low latency. Finally, we highlight that existing the latest learning-based CC approaches under-perform when the available bandwidth and end-to-end latency dynamically change while remaining resistant to non-congestive loss. As with our initial study, our experimentation codebase and datasets are publicly available with the aim to galvanise the research community towards transparency and reproducibility, which have been recognised as crucial for researching and evaluating machine-generated policies.},
   synopsis = {How well do learned congestion controllers perform outside the conditions used to train them? This study compares publicly available algorithms with TCP Cubic and BBRv3, examining when fairness incentives built into the training objective carry over to new network conditions.}
 }
@@ -45,9 +45,9 @@
   url = {https://arxiv.org/abs/2508.19067},
   preprint = {https://arxiv.org/abs/2508.19067},
   category = {preprint},
-  byline = {A. Valentine, I. Wakeman and G. Parisis},
   venue = {arXiv:2508.19067},
-  topics = {AI-driven networking; Transport and congestion control; Satellite networks},
+  topics = {ai; transport; satellite},
+  projects = {raptorq},
   abstract = {The highly dynamic nature of Low-Earth Orbit (LEO) satellite networks introduces challenges that existing transport protocols fail to address, including non-congestive latency variation and loss, transient congestion hotspots, and frequent handovers that cause temporary disconnections and route changes with unknown congestion and delay characteristics. Our contention is that with this increase in complexity, there is insufficient information being returned from the network for existing congestion control algorithms to minimise latency while maintaining high throughput and minimising retransmissions. Our approach, OrbCC, leverages in-network support to collect per-hop congestion information and uses it to (1) minimise buffer occupancy and end-user latency, (2) maximise application throughput and network utilisation, and (3) rapidly respond to congestion hotspots. We evaluate OrbCC against state-of-the-art transport protocols using OMNeT++/INET-based LEO satellite simulations and targeted micro-benchmarks. The simulations capture RTT dynamics in a LEO constellation, while the micro-benchmarks isolate key characteristics such as non-congestive latency variation and loss, path changes, and congestion hotspots. Results show that OrbCC significantly improves goodput while simultaneously reducing latency and retransmissions compared to existing approaches.},
   synopsis = {Satellite handovers and changing routes make it difficult to distinguish congestion from other causes of delay and loss. OrbCC uses congestion measurements from individual hops to adjust the sending rate as conditions change along a satellite path.}
 }
@@ -63,9 +63,9 @@
   url = {https://arxiv.org/abs/2504.13141},
   preprint = {https://arxiv.org/abs/2504.13141},
   category = {preprint},
-  byline = {G. Winchester, G. Parisis, G. Xu and L. Berthouze},
   venue = {arXiv:2504.13141},
-  topics = {Observability and diagnosis; Graphs and complex systems},
+  topics = {observability; graphs},
+  projects = {neuroscience},
   abstract = {Microservice management and testbed research often rests on assumptions about deployments that have rarely been validated at production scale. While recent studies have begun to characterise production microservice deployments, they are often limited in breadth, do not compare findings across deployments, and lack consideration of the implications of findings for commonly held assumptions. We analyse a distributed tracing dataset from Alibaba's production microservice deployment to examine its scale, heterogeneity, and dynamicity. By comparing our findings to prior measurements of Meta's MSA we illustrate both convergent and divergent properties, clarifying which patterns may generalise. Our study reveals extreme architectural scale, long-tail distributions of workloads and dependencies, highly diverse functionality, substantial call graph variability, and pronounced time-varying behaviour which diverge from assumptions underlying research models and testbeds. We summarise how these observations challenge common assumptions in research on fault management, scaling, and testbed design, and outline recommendations for more realistic future approaches and evaluations.},
   synopsis = {An analysis of Alibaba’s microservices examines how workloads, dependencies and service call graphs vary over time. A comparison with measurements from Meta highlights which assumptions about scaling and fault management need revisiting when designing realistic testbeds.}
 }
@@ -78,9 +78,7 @@
   articleno = {107920},
   year = {2024},
   doi = {10.1016/j.comcom.2024.08.002},
-  byline = {A. Ibraheem, Z. Sheng and G. Parisis},
-  venue = {Computer Communications, vols. 226–227, article 107920},
-  topics = {Observability and diagnosis; In-vehicle networks},
+  topics = {observability; vehicle},
   abstract = {Due to the emerging advances in connected and autonomous vehicles, today’s in-vehicle networks, unlike traditional networks, are not only internally connected but externally as well, exposing the vehicle to the outside world and making it more vulnerable to cyber-security threats. Monitoring the in-vehicle network, thus, becomes one of the essential and crucial tasks to be implemented in vehicles. However, the closed-in nature of the vehicle’s components hinders the global monitoring of the in-vehicle network, leading to incomplete measurements, which may result in undetected failures. One solution to this is to use network tomography. Nevertheless, applying network tomography in in-vehicle networks is not a trivial task. Mainly because it requires that the in-vehicle network topology should be identifiable. To this end, we propose in this work an identifiable in-vehicle network topology that enables overall monitoring of the network using network tomography. The new topology is proposed based on extensive analysis to ensure full identifiability under the constraint that only edge nodes can monitor the network, which is the case for in-vehicle networks where internal nodes are not directly accessible. We propose two main algorithms to transform existing in-vehicle network topologies. The first algorithm applies to an existing topology which can be transformed into full identifiability by adding extra nodes/links. Evaluation results show the effectiveness of the proposed transformation algorithms with a maximum added weight of only 3% of the original weight. Furthermore, a new optimization algorithm is also proposed to minimize the topology weight whilst maintaining the full identifiability by redesigning a new topology. With this algorithm, the results show that the total weight can be reduced by 6%. In addition, compared with the existing approaches, monitoring the in-vehicle networks with the proposed approach can achieve better monitoring overhead and a 100% identifiability ratio.},
   synopsis = {The study examines how to design an in-vehicle network so that measurements taken along paths can distinguish the performance of individual links. It considers how the choice of topology affects whether every link can be identified.}
 }
@@ -97,9 +95,8 @@
   doi = {10.1145/3653975},
   preprint = {https://arxiv.org/abs/2302.04519},
   code = {https://github.com/giacomoni/raynet},
-  byline = {L. Giacomoni, B. Benny and G. Parisis},
-  venue = {ACM Transactions on Modeling and Computer Simulation, vol. 34, no. 3, article 15, pp. 1–25},
-  topics = {AI-driven networking; Simulation and emulation},
+  topics = {ai; simulation},
+  projects = {reinforcement-learning},
   newsdate = {2024-01-16},
   abstract = {Reinforcement Learning (RL) has gained significant momentum in the development of network protocols. However, RL-based protocols are still in their infancy, and substantial research is required to build deployable solutions. Developing a protocol based on RL is a complex and challenging process that involves several model design decisions and requires significant training and evaluation in real and simulated network topologies. Network simulators offer an efficient training environment for RL-based protocols, because they are deterministic and can run in parallel. In this paper, we introduce RayNet, a scalable and adaptable simulation platform for the development of RL-based network protocols. RayNet integrates OMNeT++, a fully programmable network simulator, with Ray/RLlib, a scalable training platform for distributed RL. RayNet facilitates the methodical development of RL-based network protocols so that researchers can focus on the problem at hand and not on implementation details of the learning aspect of their research. We developed a simple RL-based congestion control approach as a proof of concept showcasing that RayNet can be a valuable platform for RL-based research in computer networks, enabling scalable training and evaluation. We compared RayNet with ns3-gym, a platform with similar objectives to RayNet, and showed that RayNet performs better in terms of how fast agents can collect experience in RL environments.}
 }
@@ -115,9 +112,7 @@
   year = {2021},
   doi = {10.1109/tnet.2021.3098386},
   preprint = {https://arxiv.org/abs/1909.08928},
-  byline = {M. Alasmar, G. Parisis and J. Crowcroft},
-  venue = {IEEE/ACM Transactions on Networking, vol. 29, no. 6, pp. 2723–2736},
-  topics = {Transport and congestion control},
+  topics = {transport},
   newsdate = {2021-07-21},
   abstract = {In this paper we propose SCDP, a novel, general-purpose data transport protocol for data centres that, in contrast to all other protocols proposed to date, natively supports one-to-many and many-to-one data communication, which is extremely common in modern data centres. SCDP does so without compromising on efficiency for short and long unicast flows. SCDP achieves this by integrating RaptorQ codes with receiver-driven data transport, in-network packet trimming and Multi-Level Feedback Queuing (MLFQ); (1) RaptorQ codes enable efficient one-to-many and many-to-one data transport; (2) on top of RaptorQ codes, receiver-driven flow control, in combination with in-network packet trimming, enable efficient usage of network resources as well as multi-path transport and packet spraying for all transport modes. Incast and Outcast are eliminated; (3) the systematic nature of RaptorQ codes, in combination with MLFQ, enable fast, decoding-free completion of short flows. We extensively evaluate SCDP in a wide range of simulated scenarios with realistic data centre workloads. For one-to-many and many-to-one transport sessions, SCDP performs significantly better compared to NDP. For short and long unicast flows, SCDP performs equally well or better compared to NDP.}
 }
@@ -134,9 +129,7 @@
   doi = {10.1109/tnet.2021.3059542},
   preprint = {https://arxiv.org/abs/2007.10150},
   archiveurl = {https://github.com/mohammedalasmar/InternetTraces},
-  byline = {M. Alasmar, R. G. Clegg, N. Zakhleniuk and G. Parisis},
-  venue = {IEEE/ACM Transactions on Networking, vol. 29, no. 3, pp. 1266–1279},
-  topics = {Traffic analysis},
+  topics = {traffic},
   newsdate = {2021-02-03},
   abstract = {Getting good statistical models of traffic on network links is a well-known, often-studied problem. A lot of attention has been given to correlation patterns and flow duration. The distribution of the amount of traffic per unit time is an equally important but less studied problem. We study a large number of traffic traces from many different networks including academic, commercial and residential networks using state-of-the-art statistical techniques. We show that traffic obeys the log-normal distribution which is a better fit than the Gaussian distribution commonly claimed in the literature. We also investigate an alternative heavy-tailed distribution (the Weibull) and show that its performance is better than Gaussian but worse than log-normal. We examine anomalous traces which exhibit a poor fit for all distributions tried and show that this is often due to traffic outages or links that hit maximum capacity. We demonstrate that the data we look at is stationary if we consider samples of 15-minute long or even 1-hour long. This gives confidence that we can use the distributions for estimation and modelling purposes. We demonstrate the utility of our findings in two contexts: predicting that the proportion of time traffic will exceed a given level (for service level agreement or link capacity estimation) and predicting 95th percentile pricing. We also show that the log-normal distribution is a better predictor than Gaussian or Weibull distributions in both contexts.}
 }
@@ -151,9 +144,8 @@
   year = {2019},
   doi = {10.1109/tnsm.2019.2932896},
   preprint = {https://arxiv.org/abs/1802.04036},
-  byline = {A. Messager, G. Parisis, I. Z. Kiss, R. Harper, P. Tee and L. Berthouze},
-  venue = {IEEE Transactions on Network and Service Management, vol. 16, no. 3, pp. 857–870},
-  topics = {Observability and diagnosis; Graphs and complex systems},
+  topics = {observability; graphs},
+  projects = {large-scale-networks},
   newsdate = {2019-08-04},
   abstract = {To respond rapidly and accurately to network and service outages, network operators must deal with a large number of events resulting from the interaction of various services operating on complex, heterogeneous and evolving networks. In this paper, we introduce the concept of functional connectivity as an alternative approach to monitoring those events. Commonly used in the study of brain dynamics, functional connectivity is defined in terms of the presence of statistical dependencies between nodes. Although a number of techniques exist to infer functional connectivity in brain networks, their straightforward application to commercial network deployments is severely challenged by: (a) non-stationarity of the functional connectivity, (b) sparsity of the time-series of events, and (c) absence of an explicit model describing how events propagate through the network or indeed whether they propagate. Thus, in this paper, we present a novel inference approach whereby two nodes are defined as forming a functional edge if they emit substantially more coincident or short-lagged events than would be expected if they were statistically independent. The output of the method is an undirected weighted graph, where the weight of an edge between two nodes denotes the strength of the statistical dependence between them. We develop a model of time-varying functional connectivity whose parameters are determined by maximising the model’s predictive power from one time window to the next. We assess the accuracy, efficiency and scalability of our method on two real datasets of network events spanning multiple months and on synthetic data for which ground truth is available. We compare our method against both a general-purpose time-varying network inference method and network management specific causal inference technique and discuss its merits in terms of sensitivity, accuracy and, importantly, scalability.}
 }
@@ -166,9 +158,7 @@
   articleno = {106852},
   year = {2019},
   doi = {10.1016/j.comnet.2019.07.008},
-  byline = {M. Kheirkhah, I. Wakeman and G. Parisis},
-  venue = {Computer Networks, vol. 162, article 106852},
-  topics = {Transport and congestion control},
+  topics = {transport},
   newsdate = {2019-01-01},
   abstract = {Modern data centres provide large aggregate network capacity and multiple paths among servers. Traffic in data centres is very diverse; most of the data is produced by long, bandwidth hungry flows but the large majority of flows, which commonly come with stringent deadlines regarding their completion time, are short. It has been shown that TCP is not efficient for any of these types of traffic in modern data centres. MultiPath TCP (MPTCP) employs multipath data transport and is efficient for long flows but ill-suited for short flows. In this paper, we present Maximum MultiPath TCP (MMPTCP), a novel transport protocol which extends MPTCP and, compared to TCP and MPTCP, reduces short flows’ completion times, while providing excellent goodput to long flows. To do so, MMPTCP runs in two phases; initially, it randomly scatters packets in the network under a single congestion window exploiting all available paths. This is beneficial to latency-sensitive flows. After a specific amount of data is sent, MMPTCP switches to a regular MultiPath TCP mode. MMPTCP is incrementally deployable in existing data centres as it does not require any modifications outside the transport layer and behaves well when competing with MPTCP flows. We also present a topology-specific extension of MMPTCP that adjusts the numbers of subflows during the second phase of the protocol based on knowledge about the location of the receiver in the data centre. We present extensive evaluation that shows that MMPTCP’s design objectives are met. We have implemented MMPTCP (along with MPTCP and packet spraying) in ns-3 and evaluated our protocol in simulated FatTree topologies. We have evaluated how MMPTCP performs compared to TCP and MPTCP and how its performance is affected by transient hotspots in the network. We have also experimented with different thresholds for duplicate acknowledgements and fast retransmissions and shown that MMPTCP performs well when the size of short flows is widely ranged. Finally, we have evaluated how MMPTCP performs under conditions that result in Incast, when different congestion control algorithms are used in its second phase and when varying the overall network load.}
 }
@@ -182,9 +172,7 @@
   articleno = {481},
   year = {2018},
   doi = {10.3390/e20070481},
-  byline = {P. Tee, G. Parisis, L. Berthouze and I. Wakeman},
-  venue = {Entropy, vol. 20, no. 7, article 481},
-  topics = {Graphs and complex systems},
+  topics = {graphs},
   newsdate = {2018-01-01},
   abstract = {Combinatoric measures of entropy capture the complexity of a graph but rely upon the calculation of its independent sets, or collections of non-adjacent vertices. This decomposition of the vertex set is a known NP-Complete problem and for most real world graphs is an inaccessible calculation. Recent work by Dehmer et al. and Tee et al. identified a number of vertex level measures that do not suffer from this pathological computational complexity, but that can be shown to be effective at quantifying graph complexity. In this paper, we consider whether these local measures are fundamentally equivalent to global entropy measures. Specifically, we investigate the existence of a correlation between vertex level and global measures of entropy for a narrow subset of random graphs. We use the greedy algorithm approximation for calculating the chromatic information and therefore Körner entropy. We are able to demonstrate strong correlation for this subset of graphs and outline how this may arise theoretically.}
 }
@@ -197,9 +185,7 @@
   pages = {105--121},
   year = {2018},
   doi = {10.1016/j.comcom.2018.05.014},
-  byline = {A. Rajaei, D. Chalmers, I. Wakeman and G. Parisis},
-  venue = {Computer Communications, vol. 127, pp. 105–121},
-  topics = {Mobile and opportunistic networks},
+  topics = {mobile},
   newsdate = {2018-01-01},
   abstract = {With the proliferation of smartphones and their advanced connectivity capabilities, opportunistic networks have gained a lot of traction during the past years; they are suitable for increasing network capacity and sharing ephemeral, localised content. They can also offload traffic from cellular networks to device-to-device ones, when cellular networks are heavily stressed. Opportunistic networks can play a crucial role in communication scenarios where the network infrastructure is inaccessible due to natural disasters, large-scale terrorist attacks or government censorship. Geocasting, where messages are destined to specific locations (casts) instead of explicitly identified devices, has a large potential in real world opportunistic networks, however it has attracted little attention in the context of opportunistic networking. In this paper we propose Geocasting Spray And Flood (GSAF), a simple and efficient geocasting protocol for opportunistic networks. GSAF follows an elegant and flexible approach where messages take random walks towards the destination cast. Messages that are routed away from the destination cast are extinct when devices’ buffers get full, freeing space for new messages to be delivered. In GSAF, casts do not have to be pre-defined; instead users can route messages to arbitrarily defined casts. GSAF does that in a privacy-preserving fashion. We also present DA-GSAF, a Direction-Aware extension of GSAF in which messages are forwarded to encountered nodes based on whether a node is moving towards their destination cast. In DA-GSAF only the direction of a mobile node is revealed to other devices. We experimentally evaluate our protocols and compare their performance to prominent geocasting protocols in a very wide set of scenarios, including different maps, mobility models and user populations. Both GSAF and DA-GSAF perform significantly better compared to all other studied protocols, in terms of message delivery ratio, latency and network overhead. DA-GSAF is particularly efficient in sparse scenarios minimising network overhead compared to all other studied protocols. Both GSAF and DA-GSAF perform very well for a wide range of device/user populations indicating that our proposal is viable for crowded and sparse opportunistic networks.}
 }
@@ -214,9 +200,7 @@
   year = {2017},
   doi = {10.1140/epjb/e2017-80185-5},
   preprint = {https://arxiv.org/abs/1612.03115},
-  byline = {P. Tee, I. Wakeman, G. Parisis, J. Dawes and I. Z. Kiss},
-  venue = {European Physical Journal B, vol. 90, no. 11, article 226},
-  topics = {Graphs and complex systems},
+  topics = {graphs},
   newsdate = {2017-01-01},
   abstract = {Barabási–Albert’s “Scale Free” model is the starting point for much of the accepted theory of the evolution of real world communication networks. Careful comparison of the theory with a wide range of real world networks, however, indicates that the model is in some cases, only a rough approximation to the dynamical evolution of real networks. In particular, the exponent γ of the power law distribution of degree is predicted by the model to be exactly 3, whereas in a number of real world networks it has values between 1.2 and 2.9. In addition, the degree distributions of real networks exhibit cut offs at high node degree, which indicates the existence of maximal node degrees for these networks. In this paper we propose a simple extension to the “Scale Free” model, which offers better agreement with the experimental data. This improvement is satisfying, but the model still does not explain why the attachment probabilities should favor high degree nodes, or indeed how constraints arrive in non-physical networks. Using recent advances in the analysis of the entropy of graphs at the node level we propose a first principles derivation for the “Scale Free” and “constraints” model from thermodynamic principles, and demonstrate that both preferential attachment and constraints could arise as a natural consequence of the second law of thermodynamics.}
 }
@@ -230,9 +214,8 @@
   pages = {646--660},
   year = {2017},
   doi = {10.1109/tnsm.2017.2724301},
-  byline = {P. Tee, G. Parisis and I. Wakeman},
-  venue = {IEEE Transactions on Network and Service Management, vol. 14, no. 3, pp. 646–660},
-  topics = {Observability and diagnosis; Graphs and complex systems},
+  topics = {observability; graphs},
+  projects = {graph-metrics},
   newsdate = {2016-12-03},
   abstract = {Understanding which node failures in a network have more impact is an important problem. Current understanding, motivated by the scale free models of network growth, places emphasis on the degree of the node. This is not a satisfactory measure; the number of connections a node has does not capture how redundantly it is connected into the whole network. Conversely, the structural entropy of a graph captures the resilience of a network well, but is expensive to compute, and, being a global measure, does not attribute any specific value to a given node. This lack of locality prevents the use of global measures as a way of identifying critical nodes. In this paper, we introduce local vertex measures of entropy which do not suffer from such drawbacks. In our theoretical analysis, we establish the possibility that our local vertex measures approximate global entropy, with the advantage of locality and ease of computation. We establish properties that vertex entropy must have in order to be useful for identifying critical nodes. We have access to a proprietary event, topology, and incident dataset from a large commercial network. Using this dataset, we demonstrate a strong correlation between vertex entropy and incident generation over events.}
 }
@@ -245,9 +228,7 @@
   pages = {118--128},
   year = {2017},
   doi = {10.1016/j.comcom.2016.12.005},
-  byline = {G. Parisis, V. Sourlas, K. V. Katsaros, W. K. Chai, G. Pavlou and I. Wakeman},
-  venue = {Computer Communications, vol. 100, pp. 118–128},
-  topics = {Mobile and opportunistic networks; Storage and content delivery},
+  topics = {mobile; storage},
   newsdate = {2016-12-03},
   abstract = {Opportunistic networks can increase network capacity, support collaborative downloading of content and offload traffic from a cellular to a cellular-assisted, device-to-device network. They can also support communication and content exchange when the cellular infrastructure is under severe stress and when the network is down or inaccessible. Fountain coding has been considered as especially suitable for lossy networks, providing reliable multicast transport without requiring feedback from receivers. It is also ideal for multi-path and multi-source communication that fits exceptionally well with opportunistic networks. In this paper, we propose a content-centric approach for disseminating content in opportunistic networks efficiently and reliably. Our approach is based on Information-Centric Networking (ICN) and employs fountain coding. When tied together, ICN and fountain coding provide a comprehensive solution that overcomes significant limitations of existing approaches. Extensive network simulations indicate that our approach is viable. Cache hit ratio can be increased by up to five times, while the overall network traffic load is reduced by up to four times compared to content dissemination on top of the standard Named Data Networking architecture.}
 }
@@ -261,9 +242,7 @@
   pages = {46--54},
   year = {2014},
   doi = {10.1145/2581555.2581563},
-  byline = {G. Parisis and D. Trossen},
-  venue = {ACM SIGMOBILE Mobile Computing and Communications Review, vol. 18, no. 1, pp. 46–54},
-  topics = {Storage and content delivery},
+  topics = {storage},
   abstract = {Lowest Cost Denominator Networking (LCDnet) envisions "breaking the mould of thinking that law of economics should govern connectivity to all". It brings together a multi-layer resource pooling of communication technologies at several levels to support benevolence in the Internet. One of the proposed levels of resource pooling involves better network and storage utilisation, as promised by Information-centric networking architectures. In this paper we present a transport and resource management approach on top of an informationcentric network that enables efficient, multi-source and multi-path information dissemination as well as in-network caching and mobility support, characteristics that are well desired in the LCDnet context.},
   synopsis = {The paper examines how to distribute information using spare network capacity. Fountain coding lets receivers combine encoded packets from different sources and paths, with cached data also contributing to delivery as users move.}
 }
@@ -277,9 +256,8 @@
   pages = {3249--3266},
   year = {2013},
   doi = {10.1016/j.comnet.2013.08.015},
-  byline = {B. Tagger, D. Trossen, A. Kostopoulos, S. Porter and G. Parisis},
-  venue = {Computer Networks, vol. 57, no. 16, pp. 3249–3266},
-  topics = {Information-centric networking},
+  topics = {icn},
+  projects = {pursuit},
   abstract = {It has been argued by many that the Future Internet should address information at the core of its operation. Prototypes have emerged to embody this new paradigm. Applications for such networks, however, are noted primarily by their absence. In spite of an appetite for Information-Centric Networking (ICN) applications, relatively little has come to fruition. We suggest that this is due to an unfavorable development environment, requiring applications to interface with the ICN substrate directly. This paper aims to answer this shortcoming by providing a middleware layer that aids the development of more advanced applications. We also present an application that leverages the middleware and answers a real-world problem concerning personalised media delivery. We argue that the development of this, and potentially other, application(s) is aided by the presence of such an application environment.},
   synopsis = {The paper examines the interface between applications and an information-centric network. It considers how applications publish and retrieve named information and what support the underlying network must provide.}
 }
@@ -294,9 +272,8 @@
   year = {2013},
   doi = {10.1587/transcom.e96.b.1650},
   code = {https://github.com/fp7-pursuit/blackadder},
-  byline = {G. Parisis, D. Trossen and H. Asaeda},
-  venue = {IEICE Transactions on Communications, vol. E96-B, no. 7, pp. 1650–1660},
-  topics = {Information-centric networking},
+  topics = {icn},
+  projects = {pursuit},
   abstract = {Information-centric networking has been touted as an alternative to the current Internet architecture. Our work addresses a crucial part of such a proposal, namely the design of a network node within an information-centric networking architecture. Special attention is given in providing a platform for development and experimentation in an emerging network research area; an area that questions many starting points of the current Internet. In this paper, we describe the service model exposed to applications and provide background on the operation of the platform. For illustration, we present current efforts in deployment and experimentation with demo applications presented, too.},
   synopsis = {This paper presents the design of a programmable information-centric network node. It describes how applications interact with the node, how its internal components process information and how researchers can use the platform to deploy and evaluate experimental applications.}
 }
@@ -310,9 +287,8 @@
   pages = {60--67},
   year = {2012},
   doi = {10.1109/mcom.2012.6231280},
-  byline = {D. Trossen and G. Parisis},
-  venue = {IEEE Communications Magazine, vol. 50, no. 7, pp. 60–67},
-  topics = {Information-centric networking},
+  topics = {icn},
+  projects = {pursuit},
   abstract = {Information-centric networking has been attracting increasing attention within the networking community. Technological solutions as well as entire architectures have been proposed with subtle but seemingly important differences. In this article, we define a set of design tenets for an information-centric architecture together with a demonstration of its feasibility. For the latter, we present an early prototype of an artifact that is directly based on our design framework. This prototype is available under open source, deployed in a European-wide testbed, and can be used for Planetlab-scale experiments. Early indications of its performance show promising results for our future work.},
   synopsis = {The paper follows an information-centric Internet architecture from design principles to a working prototype. It describes an open-source implementation, its deployment across a European testbed and early experiments assessing its performance.}
 }
@@ -326,9 +302,7 @@
   pages = {232--246},
   year = {2008},
   doi = {10.1016/j.elerap.2007.04.003},
-  byline = {A. Kousaridas, G. Parisis and T. Apostolopoulos},
-  venue = {Electronic Commerce Research and Applications, vol. 7, no. 2, pp. 232–246},
-  topics = {Mobile and opportunistic networks},
+  topics = {mobile},
   abstract = {The scope of this paper is to explore, analyze and develop a universal architecture that supports mobile payments and mobile banking, taking into consideration the third and the emerging fourth generation communication technologies. Interaction and cooperation between payment and banking systems, integration of existing technologies and exploitation of intelligent procedures provide the prospect to develop an open financial services architecture (OFSA), which satisfies requirements of all involved entities. A unified scenario is designed and a prototype is implemented to demonstrate the feasibility of the proposed architecture.},
   synopsis = {The paper explores how mobile devices can support financial transactions involving different banking and payment systems. It sets out an architecture for bringing those systems together while making use of services available on the device.}
 }
@@ -345,9 +319,9 @@
   rate = {16.8},
   counts = {400 of 2388},
   ratesource = {https://openaccept.org/c/net/infocom/},
-  byline = {M. Mazilu, J. Knowles and G. Parisis},
   venue = {IEEE INFOCOM},
-  topics = {AI-driven networking; Transport and congestion control},
+  topics = {ai; transport},
+  projects = {fair-rl-cc},
   newsdate = {2026-12-08},
   abstract = {Reinforcement learning-based congestion control has attracted sustained attention as a promising approach to adapting sending behaviour to diverse and changing network conditions. However, existing schemes are often embedded in bespoke training and deployment pipelines, making them difficult to extend and their experimental evaluations difficult to reproduce or compare. We present Olympus, a modular framework that separates the environment, state representation, action space, reward function, and learner into interchangeable components. Olympus supports single-agent and multi-agent training, parallel experience collection, simulated and real transport stacks, including controlled emulation, under a common orchestration model. It also decouples policy execution from the traffic generator used during training, allowing learnt schemes to operate with unchanged client and server applications. Using Olympus, we implemented and successfully reproduced the behaviour of single-agent (Orca) and multi-agent (Astraea) schemes. To demonstrate Olympus' extendability, we also implemented a model based DreamerV3-based scheme, further demonstrating Olympus' flexibility and fidelity using heterogeneous experience mixing, continuous simulation-to-emulation refinement, continual adaptation after deployment, and evaluation with off-the-shelf video-streaming and file-transfer applications.}
 }
@@ -364,7 +338,7 @@
   ratesource = {https://ss.korea.ac.kr/news/aug-2026-three-papers-accepted-at-mascots-2026/},
   byline = {A. Valentine, M. Mazilu, J. Knowles, I. Wakeman and G. Parisis},
   venue = {MASCOTS},
-  topics = {Transport and congestion control; Satellite networks; Simulation and emulation},
+  topics = {transport; satellite; simulation},
   newsdate = {2026-08-03},
   abstract = {Evaluating congestion control is inherently challenging because performance depends on the interaction between the congestion-control algorithm, transport stack, application behaviour, measurement process, and network dynamics. This challenge is growing as state-of-the-art protocols incorporate pacing, selective loss recovery, model-based control, and, more recently, reinforcement learning. Low Earth Orbit (LEO) satellite networks are a particularly demanding setting: rapidly changing paths, handovers, non-congestive loss, RTT variation, and transient hotspots all affect transport behaviour. This paper reports the lessons learned from an extensive evaluation campaign across both simulation and emulation for LEO satellite congestion control. We compare multiple classes of congestion-control algorithms, including Cubic, BBR variants, LEO-specific protocols, and reinforcement-learning-based control, using comparable implementations across OMNeT++/INET simulation and Mininet-based emulation with the Linux transport stack. This gives us a rare opportunity to examine not only protocol performance, but also the methodological strengths and limitations of each experimental environment. Our findings show that simulation is indispensable for constellation-scale exploration, controlled parameter sweeps, and future deployment studies, but can miss behaviours caused by production transport-stack mechanisms such as pacing, SACK, RACK, kernel timing, and rate sampling. Emulation exposes these implementation-dependent effects and provides a necessary validation step, but is harder to scale and less exactly repeatable. We distil these experiences into practical lessons for combining simulation and emulation to obtain results that are scalable, reproducible, and deployment-relevant.}
 }
@@ -383,7 +357,7 @@
   ratesource = {https://www.linkedin.com/posts/wu-feng-557963_icpp-26-icpp-2026-55th-international-activity-7493199390472437760-Syx1},
   byline = {M. A. Salehin, G. Parisis and L. Berthouze},
   venue = {ICPP},
-  topics = {Observability and diagnosis; Graphs and complex systems},
+  topics = {observability; graphs},
   newsdate = {2026-07-13},
   abstract = {Temporal random walks, which sample causality-preserving paths, are widely used to analyze time-stamped interactions in domains such as microservices, finance, and online platforms. Generating such walks at scale is challenging because real-world graphs evolve as high-volume streams, making continuous ingestion, efficient memory usage, and strict temporal ordering essential for practical deployment. We present Tempest (TEMPoral nEtwork Streaming Traversals), a GPU-accelerated engine for streaming temporal random walks. Tempest introduces a GPU-native dual-index organization over a shared edge store, enabling efficient start-edge selection, hop-by-hop causality enforcement, and window-based eviction without synchronization. It further provides closed-form constant-time samplers for common temporal bias functions. Our evaluation demonstrates sustained real-time processing of billion-edge streams under sliding windows, outperforming prior systems in ingestion and walk generation throughput while preserving walk correctness and downstream ML accuracy.}
 }
@@ -398,9 +372,9 @@
   doi = {10.23919/ifipnetworking70592.2026.11579033},
   preprint = {https://arxiv.org/abs/2510.25498},
   code = {https://github.com/Aruuni/mininettestbed/tree/ifip2026},
-  byline = {M. Mazilu, A. Valentine, I. Wakeman and G. Parisis},
   venue = {IFIP Networking},
-  topics = {Transport and congestion control; Satellite networks},
+  topics = {transport; satellite},
+  projects = {raptorq},
   newsdate = {2026-04-20},
   abstract = {Low Earth Orbit (LEO) satellite networks introduce unique congestion control (CC) challenges due to frequent handovers, rapidly changing round-trip times (RTTs), and non-congestive loss. Developing effective transport for these environments requires a clear, comparable understanding of the performance profiles of both state-of-the-art Internet CC and emerging LEO-tailored designs, yet producing such profiles is challenging because LEO dynamics make experiments difficult to control, reproduce, and interpret. To address this, we conduct an emulation-driven evaluation of CC schemes in LEO networks, combining realistic orbital dynamics via the LeoEM framework with targeted Mininet micro-benchmarks that isolate specific conditions. We evaluate representative algorithms from three classes: loss-based Cubic, model-based BBRv3, and learning-based approaches Vivace and Astraea, alongside LEO-tailored SaTCP and LeoCC, across diverse scenarios. Results show that (1) handover-aware schemes can reclaim bandwidth but often at the cost of increased latency; (2) BBRv3 sustains high throughput with modest delay penalties, yet adapts slowly to abrupt RTT shifts; (3) learning-based schemes underperform under dynamic conditions, despite strong resistance to non-congestive loss; and (4) fairness degrades markedly under RTT asymmetry and multiple bottlenecks, particularly for human-designed CC schemes. These findings highlight limitations of today’s CC approaches and help inform the design of LEO-specific schemes.}
 }
@@ -413,9 +387,9 @@
   pages = {165--170},
   year = {2025},
   doi = {10.1109/icdcsw63273.2025.00034},
-  byline = {G. Winchester, G. Parisis and L. Berthouze},
   venue = {IEEE ICDCSW},
-  topics = {Observability and diagnosis; Graphs and complex systems},
+  topics = {observability; graphs},
+  projects = {neuroscience},
   newsdate = {2025-05-16},
   newstitle = {Paper accepted at IEEE ICDCS 2025 (short paper)},
   abstract = {Microservices have transformed software architecture through the creation of modular and independent services. However, they introduce operational complexities in service integration and system management that makes swift and accurate anomaly detection and localisation challenging. Prior works on fault localisation within microservice architectures have seen the use of causal inference to infer dependencies between microservices during a fault. However, they scale poorly to real world deployments due to their reliance on computationally expensive causal inference. Furthermore, such approaches often rely on the onset of a fault being known, or on anomaly detection approaches that do not consider the dependencies between microservices. In this paper we explore the use of functional connectivity to efficiently infer statistical relationships between microservice metrics at runtime and to detect changes within microservice deployments. We demonstrate that such structural changes can be indicative of faults which in turn can be used to locate candidates for root cause analysis without incurring the significant overheads of causal inference approaches, achieving state-of-the-art localisation performance.}
@@ -433,9 +407,9 @@
   rate = {19.6},
   counts = {256 of 1307},
   ratesource = {https://openaccept.org/c/net/infocom/},
-  byline = {L. Giacomoni and G. Parisis},
   venue = {IEEE INFOCOM},
-  topics = {AI-driven networking; Transport and congestion control},
+  topics = {ai; transport},
+  projects = {fair-rl-cc},
   newsdate = {2023-12-01},
   abstract = {Reinforcement learning (RL)-based congestion control (CC) promises efficient CC in a fast-changing networking landscape, where evolving communication technologies, applications and traffic workloads pose severe challenges to human-derived CC algorithms. RL-based CC is in its early days and substantial research is required to understand existing limitations, identify research challenges and yield deployable solutions. In this paper we present the first reproducible and systematic study of RL-based CC with the aim to highlight strengths and uncover fundamental limitations of the state-of-the-art. We identify challenges in evaluating RL-based CC, establish a methodology for studying said approaches and perform experimentation with RL-based CC approaches that are publicly available. We show that existing approaches can acquire all available bandwidth swiftly and are resistant to non-congestive loss, at the cost of excessive packet loss in normal operation. We show that, as fairness is not embedded into reward functions, existing approaches exhibit unfairness in almost all tested network setups. Finally, we show that existing RL-based CC approaches under-perform when the available bandwidth and end-to-end latency dynamically change. Our codebase and datasets are publicly available with the aim to galvanise the community towards transparency and reproducibility, which have been recognised as crucial for researching and evaluating machine-generated policies.}
 }
@@ -448,9 +422,8 @@
   pages = {1--6},
   year = {2024},
   doi = {10.1109/wcnc57260.2024.10570795},
-  byline = {A. Ibraheem, Z. Sheng and G. Parisis},
   venue = {IEEE WCNC},
-  topics = {AI-driven networking; Observability and diagnosis; In-vehicle networks; SDN},
+  topics = {ai; observability; vehicle; sdn},
   newsdate = {2023-11-01},
   abstract = {Modern in-vehicle networks are shifting towards an Ethernet-based backbone where high bandwidth and low latency can be guaranteed. However, this comes with the cost of exposing the vehicle to more IP-based attacks such as blackholes and Denial of Service (DoS) attacks. To better secure the in-vehicle network, it is essential to provide efficient monitoring and anomaly detection mechanisms in order to detect such attacks. Software-Define Networking (SDN) facilitates these tasks by providing a global view of the underlying network available at the SDN controller. To this end, we propose in this work an anomaly detection solution for SDN-enabled in-vehicle networks. In particular, we use deep learning and network tomography to monitor the network. The deep learning model used in this paper is based on deep autoencoder neural networks. Moreover, network tomography is leveraged so that only a subset of the network is monitored while the remaining can be inferred using the available measurements. We investigate anomaly detection using two types of statistics: flows and ports. We found that the flows’ stats outperform the ports’ stats in detecting anomalies. Moreover, by only monitoring selected flows, the proposed solution can detect anomalies with an accuracy of up to 99%. In addition, our approach can classify the type of attack, whether it is DoS, SYN flooding, or ARP spoofing attack with only 3% maximum error.}
 }
@@ -463,10 +436,10 @@
   pages = {1--2},
   year = {2023},
   doi = {10.1109/infocomwkshps57453.2023.10226070},
-  byline = {A. Valentine and G. Parisis},
   presentation = {Poster Session},
   venue = {IEEE INFOCOM},
-  topics = {Transport and congestion control; Satellite networks},
+  topics = {transport; satellite},
+  projects = {raptorq},
   newsdate = {2023-04-27},
   newstitle = {Paper accepted at IEEE INFOCOM (poster session) 2023},
   abstract = {In this paper, we introduce Orbiting TCP (OrbTCP), a novel multipath data transport protocol for Low Earth Orbit (LEO) satellite networks. OrbTCP utilises in-network telemetry (INT) to obtain per-hop congestion information for each of its active subflows running on edge-disjoint paths. As a result, OrbTCP (1) enables network operation with low buffer capacity and low latency for end-hosts; (2) maximises application throughput and network utilisation; and (3) swiftly reacts to network hotspots due to bursty traffic or path reconfiguration. In this paper, we present early results showcasing the limitations of state-of-the-art data transport in LEO satellite networks, motivate the need for a novel data transport protocol and offer initial evidence that OrbTCP could overcome the identified limitations.}
@@ -480,9 +453,9 @@
   pages = {1--6},
   year = {2023},
   doi = {10.1109/noms56928.2023.10154427},
-  byline = {G. Winchester, G. Parisis and L. Berthouze},
   venue = {IEEE/IFIP AnNet},
-  topics = {Observability and diagnosis; Graphs and complex systems},
+  topics = {observability; graphs},
+  projects = {neuroscience},
   newsdate = {2023-04-27},
   abstract = {Microservices are fast becoming the predominant architectural style for orchestrating online services due to the advantages they can bestow over monolithic systems. However, as microservice architectures grow in size they quickly become complicated to understand and manage. Their characteristics raise the question as to whether they may behave like complex systems. In this paper, we use tools from graph theory to analyse the static and temporal dependency structure of a large-scale microservice architecture. We find that the dependency structure can fluctuate significantly at run time and further, that it can be clustered into distinct and persistent states with recognisable characteristics. Importantly, we show that these states can have functional implications for the performance of the microservice architecture. These early findings suggest that microservices may indeed behave like complex systems and, as such, would benefit from complex systems thinking when approaching their management and development.}
 }
@@ -495,9 +468,8 @@
   pages = {1--6},
   year = {2023},
   doi = {10.1109/coins57856.2023.10189258},
-  byline = {A. Ibraheem, Z. Sheng, G. Parisis and D. Tian},
   venue = {IEEE COINS},
-  topics = {Observability and diagnosis; In-vehicle networks},
+  topics = {observability; vehicle},
   abstract = {The new automotive Electrical/Electronic (E/E) architecture is shifting towards a new design of in-vehicle network that is based on a centralised, cross-domain architecture. Such architecture implies communication between different domains of the vehicle network. From security standpoint, such cross-traffic can easily be exploited by adversaries to gain access to different system domains, including the safety-critical ones, and perform attacks that may result in serious consequences. Accurate detection and localisation of these anomalies is important in such critical systems where false alarms cannot be tolerated. To this end, in this work, we propose an anomaly detection and localisation approach using network tomography-based monitoring solution. Compared to existing solutions, network tomography approaches require only limited number of probes and do not necessitate direct access to the vehicle's networking devices. In this work, we evaluate three types of network tomography (binary tomography, delay tomography, and deep learning-based tomography) to detect and locate anomalies in in-vehicle networks. The results show that binary tomography can accurately detect and locate Denial-of-Service (DoS) attacks in centralised in-vehicle networks.},
   synopsis = {The study compares network tomography methods for detecting and locating faults in centralised vehicle networks. It examines whether binary observations of paths can reveal where denial-of-service attacks affect the network.}
 }
@@ -515,9 +487,9 @@
   rate = {15.3},
   counts = {18 of 118},
   ratesource = {https://sites.cs.ucsb.edu/~almeroth/conf/stats/},
-  byline = {G. Winchester, G. Parisis, R. Harper and L. Berthouze},
   venue = {CNSM},
-  topics = {Observability and diagnosis; Graphs and complex systems},
+  topics = {observability; graphs},
+  projects = {large-scale-networks},
   newsdate = {2022-08-26},
   abstract = {A crucial step in remedying faults within network infrastructures is to determine their root cause. However, the large-scale, complex and dynamic nature of modern networks makes causal inference-based root cause analysis challenging in terms of scalability and knowledge drift over time. In this paper, we propose a framework that utilises the neuroscientific concept of functional connectivity - a graph representation of statistical dependencies between events - as a scalable approach to acquire and maintain prior knowledge for causal inference-based RCA approaches in dynamic networks. We demonstrate on both synthetic and real-world data that our proposed approach can provide significant speedups to existing causal inference approaches without significant loss of accuracy. We show that, in some cases, such prior knowledge can even improve the accuracy of causal inference. Finally, we discuss the impact of the choice of user-defined parameters on causal inference accuracy and conclude that the framework can safely be deployed in the real world.}
 }
@@ -530,9 +502,8 @@
   pages = {928--933},
   year = {2022},
   doi = {10.1109/icus55513.2022.9986596},
-  byline = {A. Ibraheem, Z. Sheng, G. Parisis, J. Zhou and D. Tian},
   venue = {IEEE ICUS},
-  topics = {AI-driven networking; Observability and diagnosis; In-vehicle networks},
+  topics = {ai; observability; vehicle},
   abstract = {With the advancements in Internet-of-Things (IoTs), particularly in Internet-of-Vehicles (IoVs), the vehicle becomes more vulnerable to more attack types caused by connecting the vehicle to the outside world. Moreover, the shift towards automotive Ethernet exposes the vehicle to IP-based attacks similar to attacks on computer networks. Most of such attacks tamper with the internal network components in order to gain control or disable some (or all) of the vehicle's functions. To this end, in this work, we study two in-vehicle network monitoring approaches based on network tomography. The first approach relies purely on deep neural network (DNN) and we call it DNN-based tomography approach, while the second was proposed in a previous work and it uses algebraic network tomography with deep neural network, we call this one DNN-based algebraic approach. We evaluated the inference performance of both approaches using simulations and found that the DNN-based algebraic tomography approach outperforms DNN-based tomography approach with less inference error of about 4.5 μs.},
   synopsis = {Two approaches to estimating internal link delays in vehicle networks are compared in simulation. Combining algebraic network tomography with a neural network reduced inference error relative to using the neural network alone.}
 }
@@ -545,9 +516,8 @@
   pages = {5528--5533},
   year = {2022},
   doi = {10.1109/globecom48099.2022.10001499},
-  byline = {A. Ibraheem, Z. Sheng, G. Parisis and D. Tian},
   venue = {IEEE GLOBECOM},
-  topics = {Observability and diagnosis; In-vehicle networks},
+  topics = {observability; vehicle},
   newsdate = {2022-08-02},
   newstitle = {Paper accepted at GLOBECOM 2022},
   abstract = {Due to the increased complexity of new in-vehicle networking architectures, which makes direct monitoring of internal network components intractable, alternative solutions are required to tackle this issue. One solution is to leverage the end-to-end measurements to estimate the internal network performance. To this end, we propose to employ network tomography as a monitoring tool for in-vehicle networks. Network tomography can infer the overall network performance by measuring only subset of the network. We investigate the use of network tomography in in-vehicle network by analysing network identifiability of three main architectures: bus-based, central-gateway, and Ethernet-based architectures. Our analysis results indicate the applicability of network tomography in in-vehicle networks based on certain topological and monitors' conditions. Furthermore, we validate our analytical results through simulation which shows a maximum error of only 0.174 milliseconds. Moreover, we compare the proposed approach with one of existing solutions and show that network tomography achieves better performance with minimal monitoring overhead of up to 52.2% and 782.3 microseconds bandwidth and latency improvements, respectively.}
@@ -561,9 +531,9 @@
   pages = {1--5},
   year = {2022},
   doi = {10.1109/noms54207.2022.9789837},
-  byline = {G. Winchester, G. Parisis and L. Berthouze},
   venue = {IEEE/IFIP NOMS},
-  topics = {Observability and diagnosis; Graphs and complex systems},
+  topics = {observability; graphs},
+  projects = {large-scale-networks},
   newsdate = {2022-04-25},
   abstract = {A crucial step in remedying faults within network infrastructure is to determine their root cause. However, the large-scale, complex and dynamic nature of modern architecture makes root cause analysis challenging. Statistical approaches for causal inference are promising, however, their deployment has been historically limited due to their high time complexity. In this paper we propose a general framework for leveraging the concept of functional connectivity to reduce the computational overhead of causal inference algorithms. We demonstrate on synthetic data that our approach can achieve substantial speedups when combined with state-of-the-art causal discovery algorithms, with only a small cost in terms of loss of causal information in some cases.}
 }
@@ -577,9 +547,9 @@
   year = {2021},
   preprint = {https://arxiv.org/abs/2109.12046},
   code = {https://github.com/Avian688/leosatellites},
-  byline = {A. Valentine and G. Parisis},
   venue = {OMNeT++ Community Summit},
-  topics = {Satellite networks; Simulation and emulation},
+  topics = {satellite; simulation},
+  projects = {raptorq},
   newsdate = {2021-08-13},
   newstitle = {Paper accepted at the 8th OMNeT++ Community Summit 2021},
   abstract = {In this paper, we present our work in designing and implementing a LEO satellite constellation simulation model1 within OMNeT++ and INET, which is validated by comparing the results with existing work. Our model builds upon the fundamentals of the Open Source Satellite Simulator (OS3 ), which was ported to INET 4.3. We describe how the model was integrated on top of the INET and ported OS3 Framework. We then experiment with the simulation model to demonstrate its viability in simulating LEO satellite constellations. This involved simulating both outdated and more recent satellite constellations, using FCC filing information, to validate latency results.}
@@ -593,9 +563,8 @@
   pages = {1--6},
   year = {2021},
   doi = {10.1109/iccworkshops50388.2021.9473498},
-  byline = {A. Ibraheem, Z. Sheng, G. Parisis and D. Tian},
   venue = {IEEE ICC Workshops},
-  topics = {AI-driven networking; Observability and diagnosis; In-vehicle networks},
+  topics = {ai; observability; vehicle},
   newsdate = {2021-03-24},
   newstitle = {Paper accepted at IEEE ICC 2021 Workshop on Time-sensitive and Deterministic Networking},
   abstract = {In-vehicle network monitoring is one of the important elements in vehicular network management and security. Most of the existing network monitoring approaches rely on measuring every part of the network. Such approaches overburden the network by transmitting active probes. In this work, we propose a new in-vehicle network monitoring approach that benefits from network tomography and the advances in deep learning to infer the network delay performance. Specifically, the available measurements can be used to estimate the performance of the remaining network where direct measurements cannot be applied.}
@@ -610,9 +579,8 @@
   year = {2020},
   doi = {10.34727/2020/isbn.978-3-85448-042-6_25},
   preprint = {https://arxiv.org/abs/2008.06149},
-  byline = {V. Klimis, G. Parisis and B. Reus},
   venue = {FMCAD},
-  topics = {SDN; Network verification},
+  topics = {sdn; verification},
   newsdate = {2020-07-04},
   newstitle = {Short paper accepted at FMCAD 2020},
   abstract = {Software-defined networking (SDN) enables advanced operation and management of network deployments through (virtually) centralised, programmable controllers, which deploy network functionality by installing rules in the flow tables of network switches. Although this is a powerful abstraction, buggy controller functionality could lead to severe service disruption and security loopholes, motivating the need for (semi-)automated tools to find, or even verify absence of, bugs. Model checking SDNs has been proposed in the literature, but none of the existing approaches can support dynamic network deployments, where flow entries expire due to timeouts. This is necessary for automatically refreshing (and eliminating stale) state in the network (termed as soft-state in the network protocol design nomenclature), which is important for scaling up applications or recovering from failures. In this paper, we extend our model (MoCS) to deal with timeouts of flow table entries, thus supporting soft state in the network. Optimisations are proposed that are tailored to this extension. We evaluate the performance of the proposed model in UPPAAL using a load balancer and firewall in network topologies of varying size.}
@@ -630,9 +598,8 @@
   rate = {27.1},
   counts = {65 of 240},
   ratesource = {https://link.springer.com/book/10.1007/978-3-030-53291-8},
-  byline = {V. Klimis, G. Parisis and B. Reus},
   venue = {CAV},
-  topics = {SDN; Network verification},
+  topics = {sdn; verification},
   newsdate = {2020-04-06},
   abstract = {In software-defined networks (SDN), a controller program is in charge of deploying diverse network functionality across a large number of switches, but this comes at a great risk: deploying buggy controller code could result in network and service disruption and security loopholes. The automatic detection of bugs or, even better, verification of their absence is thus most desirable, yet the size of the network and the complexity of the controller makes this a challenging undertaking. In this paper we propose MOCS, a highly expressive, optimised SDN model that allows capturing subtle real-world bugs, in a reasonable amount of time. This is achieved by (1) analysing the model for possible partial order reductions, (2) statically pre-computing packet equivalence classes and (3) indexing packets and rules that exist in the model. We demonstrate its superiority compared to the state of the art in terms of expressivity, by providing examples of realistic bugs that a prototype implementation of MOCS in UPPAAL caught, and performance/scalability, by running examples on various sizes of network topologies, highlighting the importance of our abstractions and optimisations.}
 }
@@ -646,9 +613,9 @@
   year = {2019},
   doi = {10.29007/h27x},
   code = {https://github.com/mohammedalasmar/omnetpp-data-transport-model-ndp},
-  byline = {M. Alasmar and G. Parisis},
   venue = {OMNeT++ Community Summit},
-  topics = {Transport and congestion control; Simulation and emulation},
+  topics = {transport; simulation},
+  projects = {data-centre-simulation},
   abstract = {In this paper we present our work towards an evaluation platform for data centre transport protocols. We developed a simulation model for NDP1, a modern data transport protocol in data centres, a FatTree network topology and per-packet ECMP load balancing. We also developed a data centre environment that can be used to evaluate and compare data transport protocols, usch as NDP and TCP. We describe how we integrated our model with the INET Framework and present example simulations to showcase the workings of the developed framework. For that, we ran a comprehensive set of experiments and studied different components and parameters of the developed models.},
   synopsis = {The authors implement NDP, a fat-tree topology and per-packet load balancing in OMNeT++ and INET. Simulation experiments illustrate how the models can be used to evaluate transport protocols under different data centre configurations.}
 }
@@ -666,9 +633,8 @@
   rate = {19.7},
   counts = {288 of 1464},
   ratesource = {https://openaccept.org/c/net/infocom/},
-  byline = {M. Alasmar, G. Parisis, R. G. Clegg and N. Zakhleniuk},
   venue = {IEEE INFOCOM},
-  topics = {Traffic analysis},
+  topics = {traffic},
   newsdate = {2018-11-30},
   abstract = {Getting good statistical models of traffic on network links is a well-known, often-studied problem. A lot of attention has been given to correlation patterns and flow duration. The distribution of the amount of traffic per unit time is an equally important but less studied problem. We study a large number of traffic traces from many different networks including academic, commercial and residential networks using state-of-the-art statistical techniques. We show that the log-normal distribution is a better fit than the Gaussian distribution commonly claimed in the literature. We also investigate a second heavy-tailed distribution (the Weibull) and show that its performance is better than Gaussian but worse than log-normal. We examine anomalous traces which are a poor fit for all distributions tried and show that this is often due to traffic outages or links that hit maximum capacity. We demonstrate the utility of the log-normal distribution in two contexts: predicting the proportion of time traffic will exceed a given level (for service level agreement or link capacity estimation) and predicting 95th percentile pricing. We also show the log-normal distribution is a better predictor than Gaussian or Weibull distributions.}
 }
@@ -680,9 +646,8 @@
   booktitle = {IFIP/IEEE International Symposium on Integrated Network Management (IM), Poster Sessions},
   pages = {619--623},
   year = {2019},
-  byline = {A. Messager, G. Parisis, I. Z. Kiss, R. Harper, P. Tee and L. Berthouze},
   venue = {IFIP/IEEE IM},
-  topics = {Observability and diagnosis; Graphs and complex systems},
+  topics = {observability; graphs},
   newsdate = {2018-11-16},
   newstitle = {Short paper accepted at IEEE/IFIP IM 2019},
   abstract = {In this paper we present a novel approach for inferring functional connectivity within a large-scale network from time series of emitted node events. We do so under the following constraints: (a) non-stationarity of the underlying connectivity, (b) sparsity of the time-series of events, and (c) absence of an explicit model describing how events propagate through the network. We develop an inference method whose output is an undirected weighted network, where the weight of an edge between two nodes denotes the probability of these nodes being functionally connected. Two nodes are assumed to be functionally connected if they show significantly more coincident or short-lagged events than randomly picked pairs of nodes with similar levels of activity. We develop a model of time-varying connectivity whose parameters are determined by maximising the model's predictive power from one time window to the next. We assess the accuracy, efficiency and scalability of our method on a real dataset of network events spanning multiple months.}
@@ -696,10 +661,9 @@
   pages = {69--71},
   year = {2018},
   doi = {10.1145/3234200.3234222},
-  byline = {M. Alasmar, G. Parisis and J. Crowcroft},
   presentation = {Poster Session},
   venue = {ACM SIGCOMM},
-  topics = {Transport and congestion control},
+  topics = {transport},
   newsdate = {2018-06-19},
   newstitle = {Poster paper accepted at ACM SIGCOMM 2018},
   abstract = {In this paper, we introduce Polyraptor, a novel data transport protocol that uses RaptorQ (RQ) codes and is tailored for one-to-many and many-to-one data transfer patterns, which are extremely common in modern data centres. Polyraptor builds on previous work on fountain coding-based transport and provides excellent performance, by exploiting native support for multicasting in data centres and data resilience provided by data replication.}
@@ -713,9 +677,8 @@
   pages = {1--6},
   year = {2018},
   doi = {10.1109/noms.2018.8406289},
-  byline = {A. Messager, G. Parisis, R. Harper, P. Tee, I. Z. Kiss and L. Berthouze},
   venue = {IEEE/IFIP AnNet},
-  topics = {Observability and diagnosis; Traffic analysis},
+  topics = {observability; traffic},
   newsdate = {2018-03-06},
   newstitle = {Paper accepted at IEEE/IFIP NOMS AnNet workshop 2018},
   abstract = {ISP and commercial networks are complex and thus difficult to characterise and manage. Network operators rely on a continuous flow of event log messages to identify and handle service outages. However, there is little published information about such events and how they are typically exploited. In this paper, we describe in as much detail as possible the event logs and network topology of a major commercial network. Through analysing the network topology, textual information of events and time of events, we highlight opportunities and challenges brought by such data. In particular, we suggest that the development of methods for inferring functional connectivity could unlock more of the informational value of event log messages and assist network management operators.}
@@ -729,10 +692,9 @@
   pages = {73--74},
   year = {2017},
   doi = {10.1145/3131944.3131954},
-  byline = {P. Fussey and G. Parisis},
   presentation = {Poster Session},
   venue = {ACM CarSys},
-  topics = {In-vehicle networks; SDN},
+  topics = {vehicle; sdn},
   abstract = {Vehicular network architectures are being reviewed and re-designed to meet requirements for increasing data rates and flexibility driven in part by the adoption of Connected and Automated Vehicles (CAV) strategies. A progressive move from traditional bus based networks, such as CAN, to Ethernet-based network architectures is being considered across the automotive industry. In this paper we advocate for an in-vehicle Software-Defined Network architecture and discuss benefits that such a shift in the architectural paradigm will bring by strengthening cyber-security defences and enabling a fail-operational capability through network programmability and provably correct networks.},
   synopsis = {This poster explores how programmable control of an in-vehicle network could help connected vehicles maintain essential functions during failures. It considers the roles of network verification and security in that design.}
 }
@@ -745,9 +707,9 @@
   pages = {1049--1054},
   year = {2016},
   doi = {10.1109/noms.2016.7502959},
-  byline = {P. Tee, G. Parisis and I. Wakeman},
   venue = {IEEE/IFIP AnNet},
-  topics = {Observability and diagnosis; Graphs and complex systems},
+  topics = {observability; graphs},
+  projects = {graph-metrics},
   newsdate = {2015-11-27},
   newstitle = {Paper accepted at IEEE/IFIP NOMS AnNet workshop 2016},
   abstract = {A key objective of monitoring networks is to identify potential service threatening outages from events within the network before service is interrupted. Identifying causal events, Root Cause Analysis (RCA), is an active area of research, but current approaches are vulnerable to scaling issues with high event rates. Elimination of noisy events that are not causal is key to ensuring the scalability of RCA. In this paper, we introduce vertex-level measures inspired by Graph Entropy and propose their suitability as a categorization metric to identify nodes that are a priori of more interest as a source of events. We consider a class of measures based on Structural, Chromatic and Von Neumann Entropy. These measures require NP-Hard calculations over the whole graph, an approach which obviously does not scale for large dynamic graphs that characterise modern networks. In this work we identify and justify a local measure of vertex graph entropy, which behaves in a similar fashion to global measures of entropy when summed across the whole graph. We show that such measures are correlated with nodes that generate incidents across a network from a real data set.}
@@ -765,9 +727,8 @@
   rate = {19.5},
   counts = {24 of 123},
   ratesource = {https://sites.cs.ucsb.edu/~almeroth/conf/stats/},
-  byline = {A. Rajaei, D. Chalmers, I. Wakeman and G. Parisis},
   venue = {IEEE WoWMoM},
-  topics = {Mobile and opportunistic networks},
+  topics = {mobile},
   newsdate = {2016-03-15},
   abstract = {With the proliferation of smartphones and their advanced connectivity capabilities, opportunistic networks have gained a lot of traction during the past years; they are suitable for increasing network capacity and sharing ephemeral, localised content. They can also offload traffic from cellular networks to device-to-device ones, when cellular networks are heavily stressed. Opportunistic networks can play a crucial role in communication scenarios where the network infrastructure is inaccessible due to natural disasters, large-scale terrorist attacks or government censorship. Geocasting, where messages are destined to specific locations (casts) instead of explicitly identified devices, has a large potential in real world opportunistic networks, however it has attracted little attention in the context of opportunistic networking. In this paper we propose Geocasting Spray And Flood (GSAF), a simple but efficient and flexible geocasting protocol for opportunistic, delay-tolerant networks. GSAF follows a simple but elegant and flexible approach where messages take random walks towards the destination cast. Messages that follow directions away from the cast are extinct when the device buffer gets full, freeing space for new messages to be delivered. In GSAF, casts do not have to be pre-defined; instead users can route messages to arbitrarily defined casts. Our extensive evaluation shows that GSAF is efficient, in terms of message delivery ratio and latency as well as network overhead.}
 }
@@ -784,9 +745,8 @@
   rate = {18.2},
   counts = {300 of 1644},
   ratesource = {https://openaccept.org/c/net/infocom/},
-  byline = {M. Kheirkhah, I. Wakeman and G. Parisis},
   venue = {IEEE INFOCOM},
-  topics = {Transport and congestion control},
+  topics = {transport},
   newsdate = {2015-11-27},
   abstract = {Modern data centres provide large aggregate network capacity and multiple paths among servers. Traffic is very diverse; most of the data is produced by long, bandwidth hungry flows but the large majority of flows, which commonly come with strict deadlines regarding their completion time, are short. It has been shown that TCP is not efficient for any of these types of traffic in modern data centres. More recent protocols such MultiPath TCP (MPTCP) are very efficient for long flows, but are ill-suited for short flows. In this paper, we present Maximum MultiPath TCP (MMPTCP), a novel transport protocol which, compared to TCP and MPTCP, reduces short flows' completion times, while providing excellent goodput to long flows. To do so, MMPTCP runs in two phases; initially, it randomly scatters packets in the network under a single congestion window exploiting all available paths. This is beneficial to latency-sensitive flows. After a specific amount of data is sent, MMPTCP switches to a regular MultiPath TCP mode. MMPTCP is incrementally deployable in existing data centres as it does not require any modifications outside the transport layer and behaves well when competing with legacy TCP and MPTCP flows. Our extensive experimental evaluation in simulated FatTree topologies shows that all design objectives for MMPTCP are met.}
 }
@@ -800,9 +760,8 @@
   articleno = {4},
   year = {2015},
   doi = {10.1145/2836183.2836187},
-  byline = {G. Parisis, V. Sourlas, K. V. Katsaros, W. K. Chai and G. Pavlou},
   venue = {ACM CoNEXT CCDWN},
-  topics = {Information-centric networking; Storage and content delivery},
+  topics = {icn; storage},
   abstract = {Fountain coding has been considered as especially suitable for lossy environments, such as wireless networks, as it provides redundancy while reducing coordination overheads between sender(s) and receiver(s). As such it presents beneficial properties for multi-source and/or multicast communication. In this paper we investigate enhancing the efficiency of multi-source content delivery in the context of Content-Centric Networking (CCN) with the usage of fountain codes. In particular, we examine whether the combination of fountain coding with the in-network caching capabilities of CCN can further improve performance. We also present an enhancement of CCN's Interest forwarding mechanism that aims at minimizing duplicate transmissions that may occur in a multi-source transmission scenario, where all available content providers and caches with matching (cached) content transmit data packets simultaneously. Our simulations indicate that the use of fountain coding in CCN is a valid approach that further increases network performance compared to traditional schemes.},
   synopsis = {Multiple caches may hold copies of the same content. This work uses fountain codes to let caches transmit complementary packets simultaneously, and evaluates the resulting content delivery scheme in simulation.}
 }
@@ -815,10 +774,9 @@
   pages = {349--350},
   year = {2015},
   doi = {10.1145/2785956.2790018},
-  byline = {M. Kheirkhah, I. Wakeman and G. Parisis},
   presentation = {Poster Session},
   venue = {ACM SIGCOMM},
-  topics = {Transport and congestion control; Traffic analysis},
+  topics = {transport; traffic},
   abstract = {In this paper, we introduce MMPTCP, a novel transport protocol which aims at unifying the way data is transported in data centres. MMPTCP runs in two phases; initially, it randomly scatters packets in the network under a single congestion window exploiting all available paths. This is beneficial to latency-sensitive flows. During the second phase, MMPTCP runs in Multi-Path TCP (MPTCP) mode, which has been shown to be very efficient for long flows. Initial evaluation shows that our approach significantly improves short flow completion times while providing high throughput for long flows and high overall network utilisation.},
   synopsis = {MMPTCP initially distributes packets across paths under a single congestion window, then changes how it uses those paths for longer transfers. The evaluation examines short-flow completion time alongside throughput and network utilisation.}
 }
@@ -832,9 +790,9 @@
   numpages = {2},
   year = {2014},
   preprint = {https://arxiv.org/abs/1510.07721},
-  byline = {M. Kheirkhah, I. Wakeman and G. Parisis},
   venue = {WNS3},
-  topics = {Transport and congestion control; Simulation and emulation},
+  topics = {transport; simulation},
+  projects = {data-centre-simulation},
   abstract = {In this paper we present our work on designing and implementing an ns-3 model for MultiPath TCP (MPTCP). Our MPTCP model closely follows MPTCP specifications, as described in RFC 6824, and supports TCP NewReno loss recovery on a per subflow basis. Subflow management is based on MPTCP's kernel implementation. We briefly describe how we integrate our MPTCP model with ns-3 and present example simulation results to showcase its working state.},
   synopsis = {The paper describes an implementation of Multipath TCP for the ns-3 simulator. It explains how the model handles subflow management and loss recovery and illustrates its behaviour through example simulations.}
 }
@@ -851,9 +809,8 @@
   rate = {23.6},
   counts = {26 of 110},
   ratesource = {https://www.acm.org/binaries/content/assets/sigs/sgb/sgb-meeting-materials/march-31-2015/sigcomm_viability_33015.pdf#page=4},
-  byline = {G. Parisis, T. Moncaster, A. Madhavapeddy and J. Crowcroft},
   venue = {ACM HotNets},
-  topics = {Transport and congestion control; Storage and content delivery},
+  topics = {transport; storage},
   abstract = {Datacenter networking has brought high-performance storage systems' research to the foreground once again. Many modern storage systems are built with commodity hardware and TCP/IP networking to save costs. In this paper, we highlight a group of problems that are present in such storage systems and which are all related to the use of TCP. As an alternative, we explore Trevi: a fountain coding-based approach for distributing I/O requests that overcomes these problems while still efficiently scheduling resources across both networking and storage layers. We also discuss how receiver-driven flow and congestion control, in combination with fountain coding, can guide the design of Trevi and provide a viable alternative to TCP for datacenter storage.},
   synopsis = {Trevi examines the interaction between data centre storage and network congestion. It explores how fountain coding and receiver-controlled transfers can spread demand when many clients compete for the same storage resources.}
 }
@@ -866,10 +823,9 @@
   pages = {35--40},
   year = {2013},
   doi = {10.1145/2502880.2502885},
-  byline = {G. Parisis and D. Trossen},
   venue = {ACM MobiCom LCDNet},
   note = {Best paper award},
-  topics = {Storage and content delivery},
+  topics = {storage},
   abstract = {Lowest Cost Denominator Networking (LCDnet) envisions "breaking the mould of thinking that law of economics should govern connectivity to all". It brings together a multi-layer resource pooling of Internet technologies at several levels to support benevolence in the Internet. One of the proposed levels of resource pooling involves better network and storage utilisation, as promised by Information-centric networking architectures. In this paper we present a transport and resource management approach on top of an information-centric network that enables efficient, multi-source and multi-path information dissemination as well as in-network caching and mobility support, characteristics that are well desired in the LCDnet context.},
   synopsis = {This workshop paper considers how an information-centric network can make use of capacity that would otherwise go unused. The proposed design combines fountain coding, multiple delivery paths and caching to move information between publishers and mobile receivers.}
 }
@@ -882,10 +838,9 @@
   pages = {37--38},
   year = {2013},
   doi = {10.1145/2491224.2491239},
-  byline = {G. Parisis and D. Trossen},
   presentation = {Poster Session},
   venue = {ACM SIGCOMM ICN},
-  topics = {Information-centric networking; Storage and content delivery},
+  topics = {icn; storage},
   abstract = {In this paper, we revisit digital fountains as an information theoretic approach for disseminating information. We embed this approach, however, into the architectural context of information centric networking (ICN). We discuss how our information-centric network architecture enables efficient information dissemination through fountain coding and we present the basic network operations for disseminating information from publishers to subscribers.},
   synopsis = {The paper explains how publishers and subscribers can exchange fountain-coded information. It traces the network operations needed to deliver encoded packets and reconstruct the requested content at the receiver.}
 }
@@ -901,9 +856,8 @@
   rate = {26.2},
   counts = {50 of 191},
   ratesource = {https://sites.cs.ucsb.edu/~almeroth/conf/stats/},
-  byline = {G. Parisis, D. Trossen and D. Syrivelis},
   venue = {IFIP Networking},
-  topics = {Information-centric networking},
+  topics = {icn},
   abstract = {Information-centric networking (ICN) has been touted as an alternative to the current Internet architecture by several research groups. So far little has been done towards the implementation of ICN network stacks and their evaluation in realistic ICN deployments. In this paper we describe Blackadder, a sophisticated prototype of our ICN architecture, and we present an extended experimental evaluation in high-performance and wide-area testbeds. Our evaluation shows the feasibility of the design and the performance of our prototype in test bed setups. In addition, we contrast our implementation against CCNx.},
   synopsis = {The authors implement an information-centric network and evaluate it on high-performance and wide-area testbeds. They examine how the prototype behaves under different experimental conditions and compare it with CCNx.}
 }
@@ -915,10 +869,9 @@
   booktitle = {IEEE Conference on Computer Communications Workshops (INFOCOM WKSHPS)},
   year = {2013},
   doi = {10.1109/infcomw.2013.6970708},
-  byline = {G. Parisis, B. Tagger, D. Trossen, C. Tsilopoulos, Y. Thomas, C. Stais and G. Xylomenos},
   presentation = {Demo Session},
   venue = {IEEE INFOCOM},
-  topics = {Information-centric networking},
+  topics = {icn},
   abstract = {Information-Centric Networking (ICN) is becoming increasingly popular: various architectures have been proposed to transform today’s host-centric networks to information-centric ones. An important question that begs to be answered is whether the ICN paradigm can adequately support various types of existing network usage, as well as set the foundations for new application types. In this demonstration, we exhibit four different communication models via corresponding applications supported by our architecture. All applications are realized through the publish/subscribe service model exported by our ICN nodes.},
   synopsis = {Four demonstration applications illustrate how a single publish/subscribe interface can support different communication patterns. Each uses the services exposed by the underlying information-centric network nodes.}
 }
@@ -934,9 +887,8 @@
   rate = {25.2},
   counts = {133 of 527},
   ratesource = {https://sites.cs.ucsb.edu/~almeroth/conf/stats/},
-  byline = {P. Flegkas, V. Sourlas, G. Parisis and D. Trossen},
   venue = {ICNC},
-  topics = {Information-centric networking; Storage and content delivery},
+  topics = {icn; storage},
   abstract = {Shifting the communication paradigm of the internetworking layer from endpoints to information has been the focus for a variety of research efforts. Optimized dissemination of information within transient communication relationships of endpoints is the main promise of such efforts. Efficient replication of information is key to delivering on this promise. In this paper, we address this promise by proposing a storage placement and replica assignment algorithm for an information-centric networking architecture. For this, we present a node architecture that is based on a coherent set of architectural invariants that are utilized in the storage solution. By directly utilizing the information structures provided at the new internetworking layer, we enable the differentiation of classes of information based on their popularity with the attempt to minimize the overall network traffic. We show that such an algorithm can be easily implemented in an information-centric network environment and we evaluate our implementation through experimentation in a testbed and simulations, showing the feasibility but also the potential of such solutions.},
   synopsis = {This study explores where to replicate information to reduce network traffic. The algorithm distinguishes content by popularity and uses network information to guide placement. Experiments on a testbed and in simulation assess the approach.}
 }
@@ -949,9 +901,8 @@
   pages = {103--108},
   year = {2012},
   doi = {10.1109/ewsdn.2012.20},
-  byline = {D. Syrivelis, G. Parisis, D. Trossen, P. Flegkas, V. Sourlas, T. Korakis and L. Tassiulas},
   venue = {EWSDN},
-  topics = {SDN; Information-centric networking},
+  topics = {sdn; icn},
   abstract = {The areas of Software-Defined Networking (SDN) and Information-Centric Networking (ICN) have gained increasing attention in the wider research community, while gaining credibility through corporate interest and investment. With the promise of SDN to simplify the deployment of alternative network architectures, the question arises how SDN and ICN could concretely be combined, deployed and tested. In this paper, we address this very question within a particular architectural context for ICN. We outline a possible realization in a novel design for ICN solutions and point to possible test bed deployments for future testing.},
   synopsis = {The paper considers which functions of an information-centric network could be controlled through software. It describes how those functions fit into a proposed architecture and outlines how to test the design.}
 }
@@ -964,10 +915,10 @@
   pages = {400--402},
   year = {2012},
   doi = {10.1007/978-3-642-35576-9_42},
-  byline = {G. Parisis, B. Tagger, D. Trossen, D. Syrivelis, P. Flegkas, L. Tassiulas, C. Stais, C. Tsilopoulos and G. Xylomenos},
   presentation = {Demo Session},
   venue = {TRIDENTCOM},
-  topics = {Information-centric networking},
+  topics = {icn},
+  projects = {pursuit},
   abstract = {Information-Centric Networking (ICN) has increasingly been attracting attention by the research community. In ICN the center of attention becomes the information itself and not the endpoints as in today’s IP networks. In this demonstration we present applications that we developed as proof of concepts for our ICN approach. A video streaming as well as a voice and a HTTP over publish/subscribe application that run on top of our ICN prototype will be demonstrated running in an international testbed.},
   synopsis = {This demonstration uses the Blackadder prototype on an international testbed to run video, voice and web applications. The examples show how conventional application interactions can be supported by a publish/subscribe network.}
 }
@@ -979,9 +930,8 @@
   booktitle = {International Congress on Ultra Modern Telecommunications and Control Systems and Workshops (ICUMT)},
   pages = {1--8},
   year = {2011},
-  byline = {D. Trossen, X. Vasilakos, P. Flegkas, V. Sourlas and G. Parisis},
   venue = {ICUMT},
-  topics = {Mobile and opportunistic networks},
+  topics = {mobile},
   abstract = {The Internet is a universal source of information for its users. However, obtaining desired content has become the main focus of interest rather than the communication with machine endpoints. The increased availability of mobile devices makes such desired access continuous in time and space, adding an extra dimension and level of complexity for satisfying users’ needs. Together with the almost ubiquitous availability of computing and storage resources, this has led to efforts that focus on disseminating information to a possibly changing set of consumers. In this paper, we revisit several strands of IP mobility work with respect to the benefit when being seen from an information-centric networking (ICN) angle. We present a set of architecture invariants together with a functional model, both of which allow for formulating the various concepts of mobility from an ICN angle. We furthermore present and evaluate two approaches to support mobility in ICN, a proactive one based on prefetching subscriptions to possible reconnection points of a mobile node and a reactive one based on buffer relocation. Finally, we also outline various challenges in evaluating such approaches, these challenges caused by the paradigm change that ICN constitutes.},
   synopsis = {The authors compare two ways to maintain access to content as users move. One prepares subscriptions at likely reconnection points in advance, while the other moves buffered data after a change of attachment.}
 }
@@ -997,9 +947,8 @@
   rate = {29.1},
   counts = {55 of 189},
   ratesource = {https://davidtchiu.github.io/CV.pdf#page=6},
-  byline = {G. Parisis, G. Xylomenos and T. Apostolopoulos},
   venue = {IEEE/ACM CCGrid},
-  topics = {Storage and content delivery},
+  topics = {storage},
   abstract = {Large, reliable and efficient storage systems are becoming increasingly important in enterprise environments. Our research in storage system design is oriented towards the exploitation of commodity hardware for building a high performance, resilient and scalable storage system. We present the design and implementation of DHTbd, a general purpose decentralized storage system where storage nodes support a distributed hash table based interface and clients are implemented as in-kernel device drivers. DHTbd, unlike most storage systems proposed to date, is implemented at the block device level of the I/O stack, a simple yet efficient design. The experimental evaluation of the proposed system demonstrates its very good I/O performance, its ability to scale to large clusters, as well as its robustness, even when massive failures occur.},
   synopsis = {DHTbd presents a block storage system for computing clusters built around a distributed hash table. Experiments examine input/output performance, scaling across a cluster and behaviour when multiple components fail.}
 }
@@ -1010,10 +959,9 @@
   title = {Towards an implementation of an information-centric network},
   booktitle = {Euro-NF International Workshop on Traffic and Congestion Control for the Future Internet},
   year = {2011},
-  byline = {G. Parisis and D. Trossen},
   presentation = {Presentation},
   venue = {Euro-NF Workshop},
-  topics = {Information-centric networking},
+  topics = {icn},
   synopsis = {This workshop contribution considers how to implement a network organised around named information and the operations needed to exchange it.}
 }
 
@@ -1025,9 +973,8 @@
   pages = {148--155},
   year = {2009},
   doi = {10.1109/npc.2009.27},
-  byline = {G. Parisis, G. Xylomenos and D. Gritzalis},
   venue = {IFIP NPC},
-  topics = {Storage and content delivery},
+  topics = {storage},
   abstract = {During the past few years, large, reliable and efficient storage systems have become increasingly important in enterprise environments. Additional requirements for these environments include low installation, maintenance and administration costs. In this paper we propose a hash-based storage approach, combined with block-level operating system semantics. The experimental evaluation confirms that the proposed approach is viable and can offer a cost-effective storage solution.},
   synopsis = {BLAST uses hashing to distribute storage across commodity cluster hardware. The paper examines whether a block-level interface can deliver an economical storage system while retaining compatibility with operating system storage services.}
 }
@@ -1040,9 +987,8 @@
   pages = {1--8},
   year = {2009},
   doi = {10.1109/ngi.2009.5175751},
-  byline = {G. Parisis and T. Apostolopoulos},
   venue = {NGI},
-  topics = {Storage and content delivery},
+  topics = {storage},
   abstract = {During the past years, anywhere, anytime access to large and reliable storage has become increasingly important in both enterprise and home computer environments. In this paper we present the design and implementation of a distributed storage infrastructure, which combines the benefits emanating by the usage of a distributed hash table as the core storage layer with the transparency provided by a low level operating system storage interface. The results of the experimental evaluation are very promising.},
   synopsis = {A distributed hash table provides the storage layer beneath a block-level operating system interface. The paper examines how this separation lets different file systems use the same distributed storage infrastructure.}
 }
@@ -1055,9 +1001,8 @@
   pages = {284--291},
   year = {2008},
   doi = {10.1109/ngi.2008.45},
-  byline = {G. Parisis, S. Arkoulis and T. Apostolopoulos},
   venue = {NGI},
-  topics = {Observability and diagnosis},
+  topics = {observability},
   abstract = {Wireless community networks (WCNs) are wide-area wireless networks whose nodes are owned and managed by volunteers. These networks are rarely supported by any infrastructure for measuring network performance indicators. In this paper, we present the design, the implementation and the experimental evaluation of KIXEM, an open agent-based architecture, whose design meets the special requirements and characteristics of WCNs. The proposed architecture is designed to passively monitor multiple wireless routing nodes within a WCN, in order to extract flow based network measurements. KIXEM is evaluated on a simulated WCN, representing part of the Athens wireless metropolitan network.},
   synopsis = {KIXEM collects traffic measurements passively from routing nodes in a wireless community network. The authors evaluate the monitoring approach using a simulation based on part of the Athens Wireless Metropolitan Network.}
 }
@@ -1070,9 +1015,8 @@
   pages = {151--156},
   year = {2007},
   doi = {10.5220/0001282501510156},
-  byline = {A. Kousaridas, G. Parisis and T. Apostolopoulos},
   venue = {WEBIST},
-  topics = {Mobile and opportunistic networks},
+  topics = {mobile},
   abstract = {Mobile devices are expected to extend financial information systems, providing additional communication interfaces and new dimensions in computing. Several architectures and commercial systems have been proposed and implemented during the last years for m-payment and m-banking services. However, few of them have met wide acceptance. In this paper, a real case scenario is described; where payment and banking services are taking place using a mobile phone. Through this scenario, we identify the main characteristics and the fundamental functional and technological requirements that should be satisfied by advanced mobile financial systems.},
   synopsis = {A mobile transaction scenario is used to identify what financial services must support when a phone participates in a payment. The analysis separates functional requirements from the technologies needed to implement them.}
 }
