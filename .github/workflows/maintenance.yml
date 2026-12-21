@@ -88,7 +88,7 @@ jobs:
             name = k
             path="/publications/#{k}/"
             detail=docs[path]
-            errors << "#{k}: number and URL disagree" unless label==k && detail && detail.at_css('.where')&.text&.start_with?("[#{k}]") && norm(detail.at_css('h1')&.text)==norm(field[:title])
+            errors << "#{k}: number and URL disagree" unless label==k && detail && (type=='misc' ? !detail.at_css('.where').text.include?("[#{k}]") : detail.at_css('.where').text.start_with?("[#{k}]")) && norm(detail.at_css('h1')&.text)==norm(field[:title])
             errors << "#{k}: incorrect details link" unless papers.find { |node| node['id']=="paper-#{k}" }&.at_css('.paper-tools a')&.[]('href')==path
             errors << "#{name}: wrong series" unless label.match?(/\A#{prefix}[1-9]\d*\z/)
             if type=='inproceedings' && !%w[conference workshop].include?(group)
@@ -97,6 +97,17 @@ jobs:
             required = [:author,:year,:title,:byline,:venue] + { 'article'=>[:journal], 'inproceedings'=>[:booktitle], 'misc'=>[:eprint,:preprint] }.fetch(type,[])
             required.each { |f| errors << "#{name}: missing #{f}" if field[f].empty? }
             errors << "#{name}: invalid year" unless field[:year].match?(/\A\d{4}\z/)
+            former=field[:formerkey]
+            unless former.empty?
+              old="/publications/#{former}/"
+              errors << "#{k}: incorrect former URL" unless docs[old]&.at_css('meta[http-equiv="refresh"]')&.[]('content')=="0; url=#{path}"
+              errors << "#{k}: former URL in sitemap" if File.read('_site/sitemap.xml').include?("#{old}</loc>")
+            end
+            parent=field[:extends]
+            unless parent.empty?
+              earlier="/publications/#{parent}/"
+              errors << "#{k}: missing version links" unless detail.at_css(".paper-version a[href='#{earlier}']") && docs[earlier]&.at_css(".paper-version a[href='#{path}']")
+            end
             title=norm(field[:title])
             if titles[title]
               previous_key, previous_name = titles[title]
@@ -127,7 +138,7 @@ jobs:
             notes << "#{name}: acceptance rate without source" if !field[:rate].empty? && field[:ratesource].empty?
           end
           duplicates(labels).each { |label| errors << "Duplicate public number #{label}" }
-          %w[P J C W].each do |letter|
+          %w[J C W].each do |letter|
             numbers=labels.grep(/^#{letter}/).map { |l| l[1..].to_i }.sort
             errors << "Check gaps in #{letter} series: #{numbers}" unless numbers==(1..numbers.size).to_a
           end
@@ -281,6 +292,12 @@ jobs:
               }
               for(const file of pages) {
                 const url='/'+file.replace(/index\.html$/,'');
+                const redirect=fs.readFileSync(path.join(root,file),'utf8').match(/<meta http-equiv="refresh" content="0; url=(\/publications\/[JCW]\d+\/)">/);
+                if(redirect){
+                  await page.goto(origin+url,{waitUntil:'commit'});
+                  await page.waitForURL(origin+redirect[1]);
+                  continue;
+                }
                 await page.goto(origin+url);
                 const problems=await page.evaluate(()=>{
                   const bad=[];
