@@ -69,17 +69,14 @@ jobs:
           end
           # Reviewed exceptions use BibTeX keys and normalised titles, not display numbers.
           accepted = []
-          no_link = {
-            'C11' => 'Functional Topology Inference from Network Events',
-            'C8' => 'Implementation and Evaluation of an Information-Centric Network',
-            'C6'  => 'Mobility Work Re-Visited Not Considered Harmful',
-            'W1'  => 'Towards an implementation of an information-centric network'
-          }
-          shared_title = norm('Filling the gaps of unused capacity through a fountain coded dissemination of information')
+          require_relative '_plugins/site_records'
+          rules=YAML.safe_load_file('_data/review_exceptions.yml', permitted_classes:[Date])
+          no_link=rules.fetch('no_link')
           titles = {}
           entries.each do |entry|
             k = entry.key
-            field = ->(name) { entry[name].to_s.strip }
+            card=SiteRecords.paper(entry)
+            field = ->(name) { card[name.to_s].to_s.strip }
             type = entry.type.to_s
             group = field[:category]
             prefix = type=='article' ? 'J' : type=='misc' ? 'P' : group=='workshop' ? 'W' : 'C'
@@ -111,7 +108,7 @@ jobs:
             title=norm(field[:title])
             if titles[title]
               previous_key, previous_name = titles[title]
-              reviewed = [previous_key,k].sort == %w[J5 W6] && title == shared_title
+              reviewed = rules.fetch('duplicate_titles').any? { |v| v['keys'].sort==[previous_key,k].sort && norm(v['title'])==title }
               (reviewed ? accepted : notes) << "#{name}: same title as #{previous_name}"
             end
             titles[title]=[k,name]
@@ -361,6 +358,9 @@ jobs:
             out, _, status = Open3.capture3(*cmd, '--', URI::DEFAULT_PARSER.escape(url, /[^[:ascii:]]/))
             status.success? ? out.to_i : 0
           end
+          require 'yaml'
+          require 'date'
+          exceptions=YAML.safe_load_file('_data/review_exceptions.yml',permitted_classes:[Date]).fetch('unverified_external_links',[])
           links = JSON.parse(File.read('links.json'))
           queue = Queue.new
           links.group_by { |url,_| url.split('/')[2] }.each_value { |batch| queue << batch }
@@ -376,6 +376,7 @@ jobs:
                   code = probe(url,false) unless (200..299).cover?(code) || code == 429
                   throttled = true if code == 429
                   unless (200..299).cover?(code)
+                    next if ![404,410].include?(code) && exceptions.any? { |x| x['url']==url && x['status']==code && x['reviewed'] && !x['reason'].to_s.empty? }
                     kind = [404,410].include?(code) ? 'Possible broken link' : 'Unverified'
                     results << "#{kind} (#{code.zero? ? 'connection failed' : code}) — #{url} on #{sources.uniq.join(', ')}"
                   end
