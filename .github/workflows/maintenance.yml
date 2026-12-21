@@ -133,25 +133,25 @@ jobs:
           end
           links=Hash.new { |h,k| h[k]=[] }
           home='https://georgeparisis.github.io'
-          announcements=docs.select { |_,d| d.at_css('.iv-paper-news') }
-          events=docs.fetch('/').css('.iv-event').map{ |e| e['href'] }
-          if docs.key?('/news/')
-            archive=docs.fetch('/news/').css('.iv-event').map { |e| e['href'] }
-            errors << 'Archive and paper announcements differ' unless archive.sort == announcements.keys.sort
-            errors << 'Homepage should show the latest six announcements' unless events == archive.first(6)
-            errors << 'Missing archive link' if archive.size > 6 && !docs.fetch('/').at_css('.iv-news a[href="/news/"]')
-          else
-            errors << 'News links and generated announcements differ' unless events.sort == announcements.keys.sort
+          announcements=docs.fetch('/news/').css('.iv-event')
+          events=docs.fetch('/').css('.iv-news .iv-event')
+          signature=->(a) { [a['href'],a.at_css('time')['datetime']] }
+          archive=announcements.map(&signature)
+          errors << 'Homepage news differs from archive' unless events.map(&signature)==archive.first(6)
+          errors << 'Missing archive link' if archive.size>6 && !docs['/'].at_css('.iv-news a[href="/news/"]')
+          errors << 'News dates out of order' unless archive.map(&:last)==archive.map(&:last).sort.reverse
+          actual=archive.select { |href,_| href.start_with?('/publications/') }
+          expected=entries.filter_map do |entry|
+            date=entry[:newsdate].to_s.strip
+            next if date.empty?
+            target="/publications/#{entry.key}/"
+            a=announcements.find { |row| row['href']==target }
+            errors << "#{entry.key}: incorrect news title" unless a && norm(a.at_css('small')&.text)==norm(entry[:title])
+            errors << "#{entry.key}: missing research link" unless docs[target]&.at_css('.topic-links a')
+            [target,date]
           end
-          announcements.each do |path,d|
-            target=d.at_css('.paper-link')&.[]('href').to_s
-            id=target[%r{\A/publications/([^/]+)/\z},1]
-            errors << "#{path}: missing return link" unless docs[target]&.css('.paper-announcement a')&.any? { |a| a['href']==path }
-            errors << "#{path}: missing research link" unless d.at_css('.topic-links a')
-            entry=bib.entries[id]
-            errors << "#{path}: missing or mismatched paper" unless entry && norm(d.at_css('h1')&.text)==norm(entry[:title])
-            errors << "#{path}: missing summary" if d.at_css('.contribution')&.text.to_s.strip.empty?
-          end
+          errors << 'News links differ from bibliography' unless actual.sort==expected.sort
+          errors << 'Duplicate paper announcements' if docs.values.any? { |d| d.at_css('.iv-paper-news') }
           docs.each do |path,d|
             duplicates(d.css('[id]').map{|el|el['id']}).each { |id| errors << "#{path}: duplicate HTML id #{id}" }
             d.css('a[href],img[src],script[src],link[rel=stylesheet][href]').each do |el|
