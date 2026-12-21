@@ -29,7 +29,7 @@
       });
     })();
   </script>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap">
+
   <link rel="stylesheet" href="{{ '/assets/css/ivory.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/css/header.css' | relative_url }}">
   {% if page.stylesheet %}<link rel="stylesheet" href="{{ '/assets/css/' | append: page.stylesheet | append: '.css' | relative_url }}">{% endif %}
@@ -74,6 +74,11 @@
     <script src="{{ '/assets/js/navigation.js' | relative_url }}"></script>
   </header>
   <main id="main" class="iv-main">{{ content }}</main>
-  {% include hemline.html %}
+  <script src="{{ '/assets/js/common.js' | relative_url }}"></script>
+  {% if page.math %}
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/{{ site.katex.version }}/katex.min.css" integrity="{{ site.katex.integrity.css }}" crossorigin="anonymous">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/{{ site.katex.version }}/katex.min.js" integrity="{{ site.katex.integrity.js }}" crossorigin="anonymous"></script>
+  <script src="{{ '/assets/js/katex.js' | relative_url }}"></script>
+  {% endif %}
 </body>
 </html>
