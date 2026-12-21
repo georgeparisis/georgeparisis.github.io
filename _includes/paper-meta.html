@@ -5,8 +5,7 @@
 {% for name in names %}<meta name="citation_author" content="{{ name | strip | escape }}">
 {% endfor %}
 <meta name="citation_publication_date" content="{{ entry.year }}">
-{% assign announcement = site.news | where: "paper_key", key | first %}
-{% if entry.abstract or site.data.paper_abstracts[key] or announcement %}
+{% if entry.abstract %}
 <meta name="citation_abstract_html_url" content="{{ canonical | escape }}">
 {% endif %}
 {% if entry.journal %}<meta name="citation_journal_title" content="{{ entry.journal | escape }}">{% endif %}

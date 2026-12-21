@@ -1,12 +1,12 @@
 ---
 layout: default
 title: News archive
-description: Browse George Parisis’s research announcements by year, with paper titles, abstracts and links to publications.
+description: Browse George Parisis’s research announcements by year, with direct links to publications.
 permalink: /news/
 sitemap: true
 nav: false
 ---
-{% assign items = site.news | where: "paper_news", true | sort: "date" | reverse %}
+{% assign items = site.data.announcements %}
 {% assign years = items | group_by_exp: "item", "item.date | date: '%Y'" %}
 <style>
 .archive-index{display:flex;flex-wrap:wrap;gap:6px 20px;margin:0 0 28px;font-size:15px}

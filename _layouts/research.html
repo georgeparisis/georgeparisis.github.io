@@ -1,10 +1,9 @@
 ---
 layout: default
 ---
-{% assign library = site.pages | where: 'url', '/publications/' | first %}
 {% assign keys = '' | split: ',' %}
 {% for topic in page.topics %}
-  {% assign keys = keys | concat: library.areas[topic] | uniq %}
+  {% assign keys = keys | concat: site.data.publication_areas[topic] | uniq %}
 {% endfor %}
 {% assign entries = site.pages | where: 'paper_detail', true | where_exp: 'p', 'keys contains p.key' | sort: 'entry.year' | reverse %}
 {% assign siblings = site.pages | where: 'layout','research' | sort: 'research_order' %}

@@ -22,13 +22,13 @@ layout: default
   <div class="iv-bio">
     {{ content }}
     {% if page.news %}
-      {% assign announcements = site.news | where: "paper_news", true | sort: "date" | reverse %}
+      {% assign announcements = site.data.announcements %}
       {% assign limit_count = page.news_limit | default: 6 %}
       {% if announcements.size > 0 %}
       <section aria-labelledby="news" class="iv-news">
         <h2 id="news">News</h2>
         {% for item in announcements limit:limit_count %}
-          <a class="iv-event" href="{{ item.url | relative_url }}"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %-d, %Y" }}</time><span>{{ item.title | escape }}</span></a>
+          <a class="iv-event" href="{{ item.url | relative_url }}"><time datetime="{{ item.date | date: '%Y-%m-%d' }}">{{ item.date | date: "%b %-d, %Y" }}</time><span>{{ item.title | escape }}{% if item.paper_title %}<small style="display:block;font-size:.94em;margin-top:3px;color:var(--ink)">{{ item.paper_title | escape }}</small>{% endif %}</span></a>
         {% endfor %}
         {% if announcements.size > limit_count %}<p style="margin:16px 0 0;font-size:15px"><a href="{{ '/news/' | relative_url }}">View all news →</a></p>{% endif %}
       </section>
