@@ -84,11 +84,11 @@ jobs:
           # Match permanent keys and titles. Display numbers may change.
           no_project = {
             'J13' => "Internet Traffic Volumes Are Not Gaussian -- They Are Log-Normal: An 18-Year Longitudinal Study With Implications for Modelling and Prediction",
-            'C44' => "Emulation vs Simulation: A Case Study from Congestion Control Algorithms in Low Earth Orbit Satellite Networks",
-            'C43' => "Tempest: A GPU-Accelerated Engine for Streaming Temporal Random Walks",
-            'C12' => "Implementation and Evaluation of an Information-Centric Network"
+            'C24' => "Emulation vs Simulation: A Case Study from Congestion Control Algorithms in Low Earth Orbit Satellite Networks",
+            'C23' => "Tempest: A GPU-Accelerated Engine for Streaming Temporal Random Walks",
+            'C8' => "Implementation and Evaluation of an Information-Centric Network"
           }
-          no_abstract = {'C5' => "Towards an implementation of an information-centric network"}
+          no_abstract = {'W1' => "Towards an implementation of an information-centric network"}
           exceptions=[]
           missing=[]
           pending=[]
@@ -113,8 +113,8 @@ jobs:
             prefix= e.type==:article ? 'J' : e.type==:misc ? 'P' : cat=='workshop' ? 'W' : 'C'
             note[b,"#{id} has an inconsistent type or public number"] unless id.match?(/\A#{prefix}[1-9]\d*\z/) && (e.type!=:inproceedings || %w[workshop conference].include?(cat))
             # Reviewed IM poster and ICUMT conference. Keep the checks for other records.
-            reviewed=(k=='C25' && title==norm('Functional Topology Inference from Network Events')) ||
-                     (k=='C7' && title==norm('Mobility Work Re-Visited Not Considered Harmful'))
+            reviewed=(k=='C11' && title==norm('Functional Topology Inference from Network Events')) ||
+                     (k=='C6' && title==norm('Mobility Work Re-Visited Not Considered Harmful'))
             note[b,"#{id} conference entry mentions workshop, poster or demo"] if !reviewed && cat=='conference' && [f[:booktitle],f[:presentation],f[:venue]].join(' ').match?(/\b(workshops?|wkshps|posters?|demos?)\b/i)
             note[b,"#{id} acceptance rate and source are incomplete"] if f[:rate].empty? != f[:ratesource].empty?
             note[b,"#{id} invalid year"] unless f[:year].match?(/\A\d{4}\z/)
