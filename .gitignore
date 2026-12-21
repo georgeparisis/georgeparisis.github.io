@@ -3,3 +3,9 @@ _site
 .jekyll-cache
 .jekyll-metadata
 vendor
+
+_checks/node_modules/
+_cv/George-Parisis-CV.docx
+/links.json
+/report.md
+/research-review.md
