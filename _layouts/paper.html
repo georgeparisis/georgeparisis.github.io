@@ -52,10 +52,6 @@ paper_detail: true
 <div class="cite"><h2>BibTeX</h2><button id="copy-paper" type="button" aria-live="polite">Copy BibTeX</button></div>
 {% include paper-bib.html %}
 </section>
-{% assign previous = site.data.previous_paper_ids[key] %}
-{% if previous %}
-<p class="previous-paper"><small>Following an older link? The paper previously at this address is now <a href="{{ '/publications/' | relative_url }}{{ previous }}/">{{ previous }}</a>.</small></p>
-{% endif %}
 </article>
 <script>
 (() => {
