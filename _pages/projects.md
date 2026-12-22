@@ -1,4 +1,5 @@
 ---
+seo_description: "Explore funded research projects involving {name}, their research aims and related publications."
 stylesheet: projects
 layout: default
 title: projects

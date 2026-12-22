@@ -1,4 +1,5 @@
 ---
+seo_description: "Explore doctoral research and research associates supervised by {name} at Sussex, find theses and publications, and enquire about PhD opportunities."
 stylesheet: supervisions
 layout: page
 permalink: /supervisions/

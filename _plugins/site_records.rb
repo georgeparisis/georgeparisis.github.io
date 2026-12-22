@@ -74,10 +74,19 @@ module SiteRecords
     end
   end
 
+  def phase(row,today)
+    first=ProjectRecords.month(row.fetch('start'))
+    last=row['end'] && ProjectRecords.month(row['end'],true)
+    raise "End before start: #{first} to #{last}" if last && first>last
+    now=today.strftime('%Y-%m')
+    return :future if first>now
+    last && last<now ? :past : :current
+  end
+
   def period(item)
-    a=item.fetch('start')
-    b=item['end'] || 'present'
-    a==b ? a.to_s : "#{a}–#{b}"
+    [item.fetch('start'),item['end'] || 'present'].map do |v|
+      v.to_s.size==7 && v!='present' ? Date.strptime(v.to_s,'%Y-%m').strftime('%b %Y') : v.to_s
+    end.uniq.join('–')
   end
 
   def supervision_groups(raw)
@@ -87,7 +96,7 @@ module SiteRecords
     end
   end
 
-  def supervision_data(raw,entries)
+  def supervision_data(raw,entries,today=Date.today)
     groups=supervision_groups(raw)
     issues=[]
     index=Hash.new { |h,k| h[k]=[] }
@@ -103,12 +112,13 @@ module SiteRecords
       kind=group.fetch('kind','other')
       raise "Invalid supervision category #{label}" unless %w[phd research_associates other].include?(kind)
       seen={}
-      group.fetch('items').each do |row|
+      group.fetch('items').reject! { |row| phase(row,today)==:future }
+      group['items'].each do |row|
         name=row.fetch('name')
         start=row.fetch('start')
         finish=row['end']
         who="#{label} / #{name}"
-        raise "#{who}: invalid year range" unless start.is_a?(Integer) && (finish.nil? || (finish.is_a?(Integer) && finish>=start))
+        row['current']=phase(row,today)==:current
         %w[website cv].each { |k| raise "#{who}: invalid #{k}" unless [true,false].include?(row.fetch(k,true)) }
         %w[profile thesis].each { |k| raise "#{who}: invalid #{k}" if row[k] && !row[k].match?(%r{\Ahttps?://[^\s]+\z}i) }
         key=[norm[name],start,finish]
@@ -119,9 +129,10 @@ module SiteRecords
         issues << "#{who}: missing profile" unless row['profile'] || skip.include?('profile')
         show=row.fetch('website',true)
         if kind=='phd'
-          status=row['status'] || (finish ? 'ended' : 'active')
-          raise "#{who}: check status and end year" unless %w[active completed ended].include?(status) && (status=='active')==finish.nil?
-          issues << "#{who}: confirm completion status" if finish && !row['status']
+          status=row['status'] || (row['current'] ? 'active' : 'ended')
+          raise "#{who}: check status and end year" unless %w[active completed ended].include?(status) && (status=='active' ? row['current'] : finish && ProjectRecords.month(finish)<=today.strftime('%Y-%m'))
+          row['current']=status=='active'
+          issues << "#{who}: confirm completion status" if !row['current'] && !row['status']
           issues << "#{who}: active student with a thesis" if status=='active' && row['thesis']
           issues << "#{who}: missing thesis PDF" if status=='completed' && !row['thesis'] && !skip.include?('thesis')
           stats[status]+=1 if show && stats.key?(status)
@@ -139,7 +150,7 @@ module SiteRecords
           ids
         end.uniq
       end
-      group['items'].sort_by!.with_index { |x,i| [-(x['end'] || 9999),i] }
+      group['items'].sort_by!.with_index { |x,i| [x['current'] ? -999999 : -ProjectRecords.month(x['end'],true).delete('-').to_i,i] }
     end
     [groups,stats,issues]
   end
@@ -186,11 +197,11 @@ module SiteRecords
     [rank.is_a?(Integer) && rank>0 ? rank : 999999,key]
   end
 
-  def enrich(data)
+  def enrich(data,today=Date.today)
     p=data.fetch('profile')
-    profile_roles(p)
+    profile_roles(p,today)
     entries=BibTeX.open('_bibliography/papers.bib').data.grep(BibTeX::Entry)
-    groups,stats,_=supervision_data(data.fetch('supervisions'),entries)
+    groups,stats,_=supervision_data(data.fetch('supervisions'),entries,today)
     data['supervision_stats']=stats
     %w[website cv].each do |flag|
       data["#{flag}_supervisions"]=groups.filter_map do |g|
@@ -211,8 +222,7 @@ module SiteRecords
     end
     service ||= []
     raise 'service.yml must contain a list of sections' unless service.is_a?(Array)
-    appointments=[]
-    data['service_sections']=service.select.with_index do |section,i|
+    validated=service.select.with_index do |section,i|
       label="service.yml section #{i+1}"
       raise "#{label}: expected a heading and type" unless section.is_a?(Hash)
       items=section['items'] || []
@@ -221,7 +231,11 @@ module SiteRecords
       kind=section['type']
       raise "#{label}: missing heading" if section['heading'].to_s.strip.empty?
       raise "#{label}: invalid type" unless %w[list venues conferences appointments].include?(kind)
-      raise "#{label}: use cv: true or cv: false" unless [true,false].include?(section.fetch('cv',true))
+      [section,*items].grep(Hash).each do |record|
+        %w[website cv].each do |flag|
+          raise "#{label}: #{flag} must be true or false" unless [true,false].include?(record.fetch(flag,true))
+        end
+      end
       group=section['cv_group']
       if group && !(kind=='appointments' && %w[leadership memberships].include?(group))
         raise "#{label}: invalid cv_group for #{kind}"
@@ -229,10 +243,12 @@ module SiteRecords
       items.each do |item|
         case kind
         when 'list','venues'
+          item=item.fetch('text') if item.is_a?(Hash)
           raise "#{label}: expected text, quote entries containing a colon" unless item.is_a?(String) && !item.strip.empty?
         when 'appointments'
           %w[role organisation start].each { |field| item.fetch(field) }
-          appointments << item
+          item['period']=period(item)
+          item['sort_start']=ProjectRecords.month(item['start'])
         when 'conferences'
           item.fetch('name')
           roles=item.fetch('roles')
@@ -249,17 +265,27 @@ module SiteRecords
       end
       true
     end
-    [appointments,data['teaching']].each do |rows|
-      rows.each { |r| r['period']=period(r) }
+    {'website'=>'service_sections','cv'=>'cv_service_sections'}.each do |flag,key|
+      data[key]=validated.filter_map do |section|
+        next unless section.fetch(flag,true)
+        visible=section['items'].filter_map do |item|
+          next item if item.is_a?(String)
+          next unless item.fetch(flag,true)
+          next if section['type']=='appointments' && phase(item,today)==:future
+          %w[list venues].include?(section['type']) ? item.fetch('text') : item
+        end
+        section.merge('items'=>visible) unless visible.empty?
+      end
     end
     defaults = ['Current teaching', 'Previous teaching']
-    modules = data.fetch('teaching')
+    modules = data.fetch('teaching').reject { |m| phase(m,today)==:future }
     modules.each do |m|
       %w[website cv].each do |key|
         raise "#{m['title']}: #{key} must be true or false" unless [true,false].include?(m.fetch(key,true))
       end
+      m['period']=period(m)
       heading = m['heading'].to_s.strip
-      m['teaching_heading'] = heading.empty? ? defaults[m['end'].nil? ? 0 : 1] : heading
+      m['teaching_heading'] = heading.empty? ? defaults[phase(m,today)==:current ? 0 : 1] : heading
       urls = m.fetch('urls', {})
       raise "#{m['title']}: urls must map module codes to links" unless urls.is_a?(Hash)
       codes = Array(m['codes']).map(&:to_s)

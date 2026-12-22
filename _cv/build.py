@@ -152,7 +152,7 @@ for group in data.get('cv_teaching_groups', data['teaching_groups']):
                 if not notes and m.get('description'):run(p,' '+m['description'].rstrip('.')+'.')
 if not projects_written:
     teaching_projects()
-sections=[section for section in data['service_sections'] if section.get('cv',True)]
+sections=data['cv_service_sections']
 def grouped(name):
     return [item for section in sections if section.get('cv_group')==name for item in section['items']]
 def appointment(x):row(x['period'],x.get('role',x.get('title'))+', '+x['organisation']+'.')

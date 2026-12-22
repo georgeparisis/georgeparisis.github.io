@@ -9,18 +9,7 @@ layout: default
   </header>
 
   <article>
-    {% if page.permalink == '/supervisions/' %}
-      {% assign rows = content | split: '<p class="supervised">' %}
-      {% for row in rows %}
-        {% unless forloop.first %}
-          {% assign term = row | split: '</span>' | first | downcase %}
-          <p class="supervised{% if term contains 'present' %} ongoing{% endif %}">
-        {%- endunless -%}
-        {{ row }}
-      {% endfor %}
-    {% else %}
-      {{ content }}
-    {% endif %}
+    {{ content }}
   </article>
 
 </div>

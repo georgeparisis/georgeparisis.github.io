@@ -34,9 +34,9 @@
   for (const y of years) for (const k of ['from','to']) fields[k].add(new Option(y,y));
   const themes = JSON.parse(document.getElementById('research-filters').textContent);
   const options = new Set(papers.flatMap(p=>p.areas));
-  const groupsByName = new Map(themes.map(t=>[t.filter,new Set(t.papers)]));
-  const labels=new Map(themes.map(t=>[t.filter,t.title]));
-  for (const t of themes) options.add(t.filter);
+  const groupsById = new Map(themes.map(t=>[t.id,new Set(t.papers)]));
+  const labels=new Map(themes.map(t=>[t.id,t.title]));
+  for (const t of themes) { options.delete(t.filter); options.add(t.id); }
   for (const a of [...options].sort((a,b)=>(labels.get(a)||a).localeCompare(labels.get(b)||b))) fields.area.add(new Option(labels.get(a)||a,a));
   function update() {
     const terms = clean(fields.q.value).split(' ');
@@ -47,7 +47,7 @@
       s[f.name] = f.type==='checkbox' && !f.checked ? '' : f.value;
       if(s[f.name]) params.set(f.name,s[f.name]); else params.delete(f.name);
     }
-    const theme = groupsByName.get(s.area);
+    const theme = groupsById.get(s.area);
     let count=0;
     for(const p of papers) {
       const match = (!s.kind || p.d.kind===s.kind) && (!s.area || (theme ? theme.has(p.d.label) : p.areas.includes(s.area)))
@@ -77,7 +77,11 @@
   for(const f of fields) {
     if(!f.name || !params.has(f.name)) continue;
     if(f.type==='checkbox') f.checked=params.get(f.name)===f.value;
-    else f.value=params.get(f.name);
+    else {
+      const value=params.get(f.name);
+      const match=f.name==='area' && themes.find(t=>[t.id,t.title,t.filter].includes(value));
+      f.value=match ? match.id : value;
+    }
   }
   form.oninput = e => {
     const {from,to}=fields;

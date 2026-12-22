@@ -1,4 +1,5 @@
 ---
+seo_description: "Search publications by {name} by research area, year and publication type. Find abstracts, PDFs, code, datasets and BibTeX."
 stylesheet: publications
 layout: page
 permalink: /publications/

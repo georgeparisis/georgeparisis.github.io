@@ -1,4 +1,5 @@
 ---
+seo_description: "Explore current and previous university teaching by {name}, including module descriptions and course links."
 stylesheet: teaching
 layout: default
 title: teaching

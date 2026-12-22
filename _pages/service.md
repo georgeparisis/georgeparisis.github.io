@@ -1,4 +1,5 @@
 ---
+seo_description: "Academic service by {name} includes grant reviewing, conference organisation, programme committees, journal reviewing, advisory roles and university service."
 stylesheet: service
 layout: default
 title: service

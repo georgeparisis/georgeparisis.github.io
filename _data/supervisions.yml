@@ -24,7 +24,7 @@ sections:
   - name: Nick Toomey
     start: 2022
     end: 2024
-    profile: https://www.linkedin.com/search/results/people/?keywords=Nick%20Toomey%20Sprint%20Electric
+    review_skip: [profile]
     title: Developing an industry 4.0-ready system for real-time management and monitoring of motor controllers
   - name: Russel Waller
     review_skip: [profile]
