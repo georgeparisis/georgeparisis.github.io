@@ -6,3 +6,19 @@
   padding: 0 .12em;
   line-height: 1.9;
 }
+.iv-main .supervision-counts {
+  display:flex; flex-wrap:wrap; gap:.6rem 1.9rem; list-style:none;
+  padding:.85rem 0; margin:1.3rem 0;
+  border-block:1px solid color-mix(in srgb,currentColor 22%,transparent);
+}
+.iv-main .supervision-counts li {margin:0; font-size:.94em}
+.supervision-counts strong {font-size:1.23em; margin-right:.22em}
+.iv-main .supervision-papers {margin:-.25rem 0 1.1rem; font-size:.9em}
+.supervision-papers summary {cursor:pointer; font-weight:600; width:fit-content; padding:.2rem 0}
+.supervision-papers summary:hover {text-decoration:underline}
+.supervision-papers ul {padding-left:1.25rem; margin:.5rem 0; overflow-wrap:anywhere}
+.supervision-papers li {margin:.35rem 0}
+.iv-main .post .supervision-heading {font-size:clamp(23px,2.4vw,28px);margin:28px 0 18px}
+.iv-main .post p.supervised:has(+ .supervision-papers) {padding-bottom:0}
+.iv-main .post .supervision-papers {margin:0 0 0 5px;border-left:1px solid var(--rule);padding:0 0 14px calc(19px + 8.2rem)}
+@media(max-width:600px){.iv-main .post .supervision-papers {padding-left:19px}}

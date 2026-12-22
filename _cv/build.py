@@ -125,10 +125,11 @@ for kind,name in [('article','Journal Papers'),('conference','Conference Papers'
         if x.get('rate'):run(p,' ('+('Full-paper acceptance rate' if x.get('ratetrack')=='full' else 'Acceptance rate')+' '+x['rate']+'%)')
         if x.get('doi'):href(p,' doi:'+x['doi'],'https://doi.org/'+x['doi'])
 assert len(set(written))==len(papers)>0
-for ident,name in [('research_associates','Research Associates'),('phd','PhD Student Supervisions')]:
-    title(name,ident=='research_associates')
-    for x in data['supervisions'][ident]:
-        row(x['period']+' · '+x['name'],x['topic']+'.')
+for i,group in enumerate(data['cv_supervisions']):
+    title(group.get('cv_heading',group['heading']),i==0)
+    for x in group['items']:
+        affiliation=', '+x['institution'] if x.get('institution') else ''
+        row(x['period']+' · '+x['name']+affiliation,x['cv_topic']+'.')
 title('Research Collaborations')
 para(history['collaborations'],keep=False)
 title('Teaching',True)

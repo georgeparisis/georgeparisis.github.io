@@ -79,6 +79,70 @@ module SiteRecords
     a==b ? a.to_s : "#{a}–#{b}"
   end
 
+  def supervision_groups(raw)
+    return raw['sections'] if raw['sections']
+    [['research_associates','Research associates','Research Associates'],['phd','PhD students','PhD Student Supervisions']].map do |kind,name,cv|
+      {'kind'=>kind,'heading'=>name,'cv_heading'=>cv,'items'=>raw.fetch(kind)}
+    end
+  end
+
+  def supervision_data(raw,entries)
+    groups=supervision_groups(raw)
+    issues=[]
+    index=Hash.new { |h,k| h[k]=[] }
+    norm=->(s){s.to_s.downcase.gsub(/[^[:alnum:]]/,'')}
+    entries.each do |paper|
+      authors=paper[:author].map { |n| norm[[n.first,n.prefix,n.last,n.suffix].compact.join(' ')] }.uniq
+      next if (authors & %w[gparisis georgeparisis]).empty?
+      authors.each { |a| index[a] << paper.key }
+    end
+    stats={'active'=>0,'completed'=>0,'associates'=>0}
+    groups.each do |group|
+      label=group.fetch('heading')
+      kind=group.fetch('kind','other')
+      raise "Invalid supervision category #{label}" unless %w[phd research_associates other].include?(kind)
+      seen={}
+      group.fetch('items').each do |row|
+        name=row.fetch('name')
+        start=row.fetch('start')
+        finish=row['end']
+        who="#{label} / #{name}"
+        raise "#{who}: invalid year range" unless start.is_a?(Integer) && (finish.nil? || (finish.is_a?(Integer) && finish>=start))
+        %w[website cv].each { |k| raise "#{who}: invalid #{k}" unless [true,false].include?(row.fetch(k,true)) }
+        %w[profile thesis].each { |k| raise "#{who}: invalid #{k}" if row[k] && !row[k].match?(%r{\Ahttps?://[^\s]+\z}i) }
+        key=[norm[name],start,finish]
+        issues << "#{who}: duplicate appointment" if seen[key]
+        seen[key]=true
+        skip=Array(row['review_skip'])
+        raise "#{who}: unknown review exception" unless (skip-%w[profile thesis]).empty?
+        issues << "#{who}: missing profile" unless row['profile'] || skip.include?('profile')
+        show=row.fetch('website',true)
+        if kind=='phd'
+          status=row['status'] || (finish ? 'ended' : 'active')
+          raise "#{who}: check status and end year" unless %w[active completed ended].include?(status) && (status=='active')==finish.nil?
+          issues << "#{who}: confirm completion status" if finish && !row['status']
+          issues << "#{who}: active student with a thesis" if status=='active' && row['thesis']
+          issues << "#{who}: missing thesis PDF" if status=='completed' && !row['thesis'] && !skip.include?('thesis')
+          stats[status]+=1 if show && stats.key?(status)
+        elsif kind=='research_associates' && show
+          stats['associates']+=1
+        end
+        co=Array(row['cosupervisors'])
+        tail=co.empty? ? '' : " (with #{co.join(', ')})"
+        row['topic']=row.fetch('title').delete_suffix('.')+tail
+        row['cv_topic']=row.fetch('thesis_title',row['title']).delete_suffix('.')+tail
+        row['period']=period(row)
+        row['papers']=Array(row['publication_author']).flat_map do |author|
+          ids=index[norm[author]]
+          issues << "#{who}: unmatched author #{author}" if ids.empty?
+          ids
+        end.uniq
+      end
+      group['items'].sort_by!.with_index { |x,i| [-(x['end'] || 9999),i] }
+    end
+    [groups,stats,issues]
+  end
+
   def enrich(data)
     p=data.fetch('profile')
     job=p.fetch('appointments').select { |x| !x['end'] }.max_by { |x| x['start'] }
@@ -86,11 +150,13 @@ module SiteRecords
     p['institution']=job&.fetch('institution') || p['institution']
     p['leadership'].sort_by! { |x| -x['start'] }
     p['position']=p['leadership'].find { |x| !x['end'] }&.fetch('title') || ''
-    data.fetch('supervisions').each_value do |rows|
-      rows.sort_by!.with_index { |x,i| [-(x['end'] || 9999),i] }
-      rows.each do |row|
-        co=Array(row['cosupervisors'])
-        row['topic']=row.fetch('title').delete_suffix('.')+(co.empty? ? '' : " (with #{co.join(', ')})")
+    entries=BibTeX.open('_bibliography/papers.bib').data.grep(BibTeX::Entry)
+    groups,stats,_=supervision_data(data.fetch('supervisions'),entries)
+    data['supervision_stats']=stats
+    %w[website cv].each do |flag|
+      data["#{flag}_supervisions"]=groups.filter_map do |g|
+        rows=g['items'].select { |x| x.fetch(flag,true) }
+        g.merge('items'=>rows) unless rows.empty?
       end
     end
     service=data.fetch('service')
@@ -144,7 +210,7 @@ module SiteRecords
       end
       true
     end
-    [p['appointments'],p['leadership'],appointments,data['teaching'],*data['supervisions'].values].each do |rows|
+    [p['appointments'],p['leadership'],appointments,data['teaching']].each do |rows|
       rows.each { |r| r['period']=period(r) }
     end
     defaults = ['Current teaching', 'Previous teaching']

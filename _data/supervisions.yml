@@ -1,98 +1,140 @@
-# Use end: null while active. Optional profile, cosupervisors and thesis fields are shown only when supplied.
-research_associates:
-- name: Giles Winchester
-  start: 2024
-  end: 2025
-  profile: https://uk.linkedin.com/in/giles-winchester-912625189
-  title: Rethinking large-scale network management through the lens of neuroscience
-- name: Nick Toomey
-  start: 2022
-  end: 2024
-  profile: https://www.linkedin.com/search/results/people/?keywords=Nick%20Toomey%20Sprint%20Electric
-  title: Developing an industry 4.0-ready system for real-time management and monitoring of motor controllers
-- name: Russel Waller
-  start: 2023
-  end: 2024
-  title: Rethinking the management of large-scale networks through the lens of neuroscience
-- name: Shahriar Etemadi Tajbakhsh
-  start: 2018
-  end: 2021
-  profile: https://uk.linkedin.com/in/shahriar-etemadi-tajbakhsh-471ba5b0
-  title: Efficient and scalable computation of metrics for logical and physical IT infrastructure networks
-phd:
-- name: Mihai Mazilu
-  start: 2024
-  end: null
-  profile: https://uk.linkedin.com/in/mihai-mazilu-263327252
-  title: Computer-generated congestion control algorithms
-- name: Ashfaq Salehin
-  start: 2024
-  end: null
-  profile: https://uk.linkedin.com/in/ashfaq-salehin
-  cosupervisors:
-  - Prof Berthouze
-  title: Next-generation network management
-- name: Aiden Valentine
-  start: 2022
-  end: null
-  profile: https://uk.linkedin.com/in/aiden-valentine26
-  title: Data transport protocols for LEO satellite constellations
-- name: Giles Winchester
-  start: 2021
-  end: 2025
-  profile: https://uk.linkedin.com/in/giles-winchester-912625189
-  thesis: https://ndownloader.figshare.com/files/59725988
-  cosupervisors:
-  - Prof Berthouze
-  title: Managing complex computer networks through the lens of neuroscience
-- name: Amani Ibraheem
-  start: 2019
-  end: 2024
-  profile: https://sa.linkedin.com/in/amani-ibraheem-071ab842
-  thesis: https://ndownloader.figshare.com/files/43921692?download=true
-  cosupervisors:
-  - Prof Sheng
-  title: In-vehicle network monitoring with network tomography
-- name: Luca Giacomoni
-  start: 2016
-  end: 2024
-  profile: https://uk.linkedin.com/in/luca-giacomoni-343b8582
-  thesis: https://ndownloader.figshare.com/files/47341744?download=pdf
-  title: Enhancing design and evaluation methods for Reinforcement Learning-based congestion control
-- name: Vassilis Klimis
-  start: 2016
-  end: 2020
-  profile: https://uk.linkedin.com/in/vasiliosklimis
-  thesis: https://ndownloader.figshare.com/files/41189264?download=1
-  cosupervisors:
-  - Prof Reus
-  title: Abstractions and optimisations for model-checking software-defined networks
-- name: Mohammed Alasmar
-  start: 2015
-  end: 2019
-  profile: https://uk.linkedin.com/in/mohammed-alasmar-854497170
-  thesis: https://ndownloader.figshare.com/files/41183813
-  title: Designing an efficient RaptorQ-based data transport protocol for modern data centres
-- name: Walla Al-Eidarous
-  start: 2014
-  end: 2019
-  thesis: https://ndownloader.figshare.com/files/41180546
-  title: Efficient opportunistic routing in dense mobile networks
-- name: Phil Tee
-  start: 2014
-  end: 2017
-  profile: https://www.linkedin.com/in/philtee
-  thesis: https://ndownloader.figshare.com/files/41159711
-  title: The role of graph entropy in fault localization and network evolution
-- name: Aydin Rajaei
-  start: 2013
-  end: 2016
-  profile: http://www.sussex.ac.uk/profiles/285739
-  thesis: https://ndownloader.figshare.com/files/41150783?download
-  title: Efficient and flexible geocasting for opportunistic networks
-- name: Morteza Kheirkhah
-  start: 2013
-  end: 2015
-  profile: https://uk.linkedin.com/in/mkheirkhah
-  thesis: https://ndownloader.figshare.com/files/41144732?inline=1
-  title: 'MMPTCP: a novel transport protocol for data centre networks'
+# Omit heading blocks you do not need. Keep at least sections: [].
+intro: I welcome enquiries from prospective PhD students interested in computer networks. Studentships are sometimes available so please
+email_label: email me
+email_subject: PhD supervision enquiry
+after_email: if you are interested in pursuing a PhD with me as the supervisor.
+apply_label: Apply to Sussex ↗
+apply_url: https://www.sussex.ac.uk/study/apply
+show_stats: true
+
+# Optional fields include website: false, cv: false, institution and thesis_title.
+# Match publication_author to BibTeX author names. For aliases use a list.
+# Use status: completed for awarded PhDs or ended for other closed records.
+sections:
+- heading: Research associates
+  cv_heading: Research Associates
+  kind: research_associates
+  items:
+  - name: Giles Winchester
+    publication_author: G. Winchester
+    start: 2024
+    end: 2025
+    profile: https://uk.linkedin.com/in/giles-winchester-912625189
+    title: Rethinking large-scale network management through the lens of neuroscience
+  - name: Nick Toomey
+    start: 2022
+    end: 2024
+    profile: https://www.linkedin.com/search/results/people/?keywords=Nick%20Toomey%20Sprint%20Electric
+    title: Developing an industry 4.0-ready system for real-time management and monitoring of motor controllers
+  - name: Russel Waller
+    review_skip: [profile]
+    start: 2023
+    end: 2024
+    title: Rethinking the management of large-scale networks through the lens of neuroscience
+  - name: Shahriar Etemadi Tajbakhsh
+    start: 2018
+    end: 2021
+    profile: https://uk.linkedin.com/in/shahriar-etemadi-tajbakhsh-471ba5b0
+    title: Efficient and scalable computation of metrics for logical and physical IT infrastructure networks
+- heading: PhD students
+  cv_heading: PhD Student Supervisions
+  kind: phd
+  items:
+  - name: Mihai Mazilu
+    publication_author: M. Mazilu
+    start: 2024
+    end: null
+    profile: https://uk.linkedin.com/in/mihai-mazilu-263327252
+    title: Computer-generated congestion control algorithms
+  - name: Ashfaq Salehin
+    publication_author: Md Ashfaq Salehin
+    start: 2024
+    end: null
+    profile: https://uk.linkedin.com/in/ashfaq-salehin
+    cosupervisors:
+    - Prof Berthouze
+    title: Next-generation network management
+  - name: Aiden Valentine
+    publication_author: A. Valentine
+    start: 2022
+    end: null
+    profile: https://uk.linkedin.com/in/aiden-valentine26
+    title: Data transport protocols for LEO satellite constellations
+  - name: Giles Winchester
+    publication_author: G. Winchester
+    start: 2021
+    end: 2025
+    status: completed
+    profile: https://uk.linkedin.com/in/giles-winchester-912625189
+    thesis: https://ndownloader.figshare.com/files/59725988
+    cosupervisors:
+    - Prof Berthouze
+    title: Managing complex computer networks through the lens of neuroscience
+  - name: Amani Ibraheem
+    publication_author: A. Ibraheem
+    start: 2019
+    end: 2024
+    status: completed
+    profile: https://sa.linkedin.com/in/amani-ibraheem-071ab842
+    thesis: https://ndownloader.figshare.com/files/43921692?download=true
+    cosupervisors:
+    - Prof Sheng
+    title: In-vehicle network monitoring with network tomography
+  - name: Luca Giacomoni
+    publication_author: L. Giacomoni
+    start: 2016
+    end: 2024
+    status: completed
+    profile: https://uk.linkedin.com/in/luca-giacomoni-343b8582
+    thesis: https://ndownloader.figshare.com/files/47341744?download=pdf
+    thesis_title: "Enhancing design and evaluation methods for Reinforcement Learning-based congestion control: a large scale experimental study of fairness, efficiency, responsiveness and a novel simulation framework as a training and evaluation playground"
+    title: Enhancing design and evaluation methods for Reinforcement Learning-based congestion control
+  - name: Vassilis Klimis
+    publication_author: V. Klimis
+    start: 2016
+    end: 2020
+    status: completed
+    profile: https://uk.linkedin.com/in/vasiliosklimis
+    thesis: https://ndownloader.figshare.com/files/41189264?download=1
+    cosupervisors:
+    - Prof Reus
+    title: Abstractions and optimisations for model-checking software-defined networks
+  - name: Mohammed Alasmar
+    publication_author: M. Alasmar
+    start: 2015
+    end: 2019
+    status: completed
+    profile: https://uk.linkedin.com/in/mohammed-alasmar-854497170
+    thesis: https://ndownloader.figshare.com/files/41183813
+    title: Designing an efficient RaptorQ-based data transport protocol for modern data centres
+  - name: Walla Al-Eidarous
+    review_skip: [profile]
+    start: 2014
+    end: 2019
+    status: completed
+    thesis: https://ndownloader.figshare.com/files/41180546
+    title: Efficient opportunistic routing in dense mobile networks
+  - name: Phil Tee
+    publication_author: P. Tee
+    start: 2014
+    end: 2017
+    status: completed
+    profile: https://www.linkedin.com/in/philtee
+    thesis: https://ndownloader.figshare.com/files/41159711
+    title: The role of graph entropy in fault localization and network evolution
+  - name: Aydin Rajaei
+    publication_author: A. Rajaei
+    start: 2013
+    end: 2016
+    status: completed
+    profile: http://www.sussex.ac.uk/profiles/285739
+    thesis: https://ndownloader.figshare.com/files/41150783?download
+    title: Efficient and flexible geocasting for opportunistic networks
+  - name: Morteza Kheirkhah
+    publication_author: M. Kheirkhah
+    start: 2013
+    end: 2015
+    status: completed
+    profile: https://uk.linkedin.com/in/mkheirkhah
+    thesis: https://ndownloader.figshare.com/files/41144732?inline=1
+    title: 'MMPTCP: a novel transport protocol for data centre networks'

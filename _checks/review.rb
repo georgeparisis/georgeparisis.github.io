@@ -107,6 +107,15 @@ targets=resources.to_h do |url,pairs|
   note[r,"#{ids.join(', ')} use different resource fields for #{url}"] if pairs.map(&:last).uniq.size>1
   [url,ids]
 end
+sup_section='Supervision records'
+groups,stats,findings=SiteRecords.supervision_data(data('supervisions'),entries)
+findings.each { |msg| note[sup_section,msg] }
+groups.each do |group|
+  group['items'].each do |person|
+    next unless person['thesis'] && person.fetch('website',true)
+    (targets[person['thesis']] ||= []) << "Thesis: #{person['name']}"
+  end
+end
 rows=LinkChecker.new.run(targets)
 rows.each do |row|
   context="#{row.sources.join(', ')} #{row.url}"
@@ -119,12 +128,15 @@ rows.each do |row|
   end
 end
 report=["# Monthly research review","","#{keys.size} papers · #{projects.size} projects · #{resources.size} distinct resource links · #{news.size} announcements","","Review only. A missing association can be intentional. A blocked request does not prove a resource is unavailable.",""]
-[b,r,u].each do |section|
+[b,r,sup_section,u].each do |section|
   report << "## #{section} (#{issues[section].uniq.size})"
   report << "No findings." if issues[section].empty?
   issues[section].uniq.each{|s|report << "- <code>#{CGI.escapeHTML(s)}</code>"}
   report << ""
 end
+report << "## Public supervision counts"
+report << "#{stats['active']} current PhD records · #{stats['completed']} completed PhDs · #{stats['associates']} research associate appointments"
+report << ""
 report << "## Abstract coverage"
 report << "#{keys.size-missing.size} papers with abstracts. #{missing.size} without a full abstract."
 report << "Abstracts to review: #{CGI.escapeHTML(pending.join(', '))}" if pending.any?
@@ -134,7 +146,7 @@ report << "None currently apply." if exceptions.empty?
 exceptions.each { |line| report << "- #{CGI.escapeHTML(line)}" }
 report << ""
 report.concat(LinkChecker.report(rows))
-puts "::warning::Research records or links need review. See report." if [b,r,u].any? { |section| issues[section].any? } || pending.any?
+puts "::warning::Research records or links need review. See report." if [b,r,sup_section,u].any? { |section| issues[section].any? } || pending.any?
 File.write('research-review.md',report.join("\n")+"\n")
 puts report
 File.open(ENV.fetch('GITHUB_STEP_SUMMARY','report.md'),'a'){|file|file.puts report}

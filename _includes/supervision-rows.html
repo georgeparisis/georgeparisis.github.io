@@ -1,4 +1,14 @@
 {% for person in include.rows %}
-<p class="supervised"><span class="term">{{ person.period }}:</span> <span><strong>{% if person.profile %}<a href="{{ person.profile | escape }}" target="_blank" rel="noopener noreferrer">{% endif %}{{ person.name | escape }}{% if person.profile %}</a>{% endif %}</strong>, {{ person.topic | escape }}{% if person.thesis %}&nbsp;<a class="thesis-pdf" href="{{ person.thesis | escape }}" target="_blank" rel="noopener noreferrer" aria-label="PDF of the thesis by {{ person.name | escape }}">PDF</a>{% endif %}.</span></p>
+<p class="supervised"><span class="term">{{ person.period }}:</span> <span><strong>{% if person.profile %}<a href="{{ person.profile | escape }}" target="_blank" rel="noopener noreferrer">{% endif %}{{ person.name | escape }}{% if person.profile %}</a>{% endif %}</strong>{% if person.institution %} ({{ person.institution | escape }}){% endif %}, {{ person.topic | escape }}{% if person.thesis %}&nbsp;<a class="thesis-pdf" title="{{ person.thesis_title | default: person.title | escape }}" href="{{ person.thesis | escape }}" target="_blank" rel="noopener noreferrer" aria-label="PDF of the thesis by {{ person.name | escape }}">PDF</a>{% endif %}.</span></p>
 
+{% if person.papers.size > 0 %}
+<details class="supervision-papers">
+<summary aria-label="Co-authored publications with {{ person.name | escape }} ({{ person.papers.size }})">Publications ({{ person.papers.size }})</summary>
+<ul>
+{% for id in person.papers %}{% assign paper = site.data.cards[id] %}
+<li><a href="{{ '/publications/' | relative_url }}{{ id | escape }}/">{{ paper.title | escape }}</a> · {{ paper.year }}</li>
+{% endfor %}
+</ul>
+</details>
+{% endif %}
 {% endfor %}
