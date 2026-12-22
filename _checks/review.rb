@@ -31,7 +31,6 @@ require_relative '../_plugins/paper_versions'
 require_relative '../_plugins/site_records'
 cards=SiteRecords.classify(entries,projects,SiteRecords.research)
 rules=data('review_exceptions')
-blocked=->(url,status) { rules.fetch('unverified_external_links',[]).any? { |x| x['url']==url && x['status']==status && x['reviewed'] && !x['reason'].to_s.empty? } }
 _,_,duplicates=PaperVersions.resolve(entries,projects,refs.fetch('labels',{}))
 duplicates.each_value { |ids| note[b,"Review duplicate preprint links for #{ids.join(', ')}"] }
 news=entries.select { |entry| present(entry[:newsdate]) }
@@ -102,38 +101,22 @@ end
 names.each_value do |pairs|
   note[b,"Check surname variants #{pairs.uniq.inspect}"] if pairs.map(&:first).uniq.size>1
 end
-def request(url,api=false)
-  args=['curl','-q','-gsS','--proto','=https','--connect-timeout','6','--max-time','18','--max-filesize',api ? '2000000' : '200000','-w',"\n%{http_code}"]
-  args+=['-L','--max-redirs','5','-I'] unless api
-  body,_,ok=Open3.capture3(*args,'--',url)
-  status=body.lines.last.to_i
-  [ok.success? ? status : 0,body.lines[0...-1].join]
+require_relative 'link_checker'
+targets=resources.to_h do |url,pairs|
+  ids=pairs.map(&:first).uniq
+  note[r,"#{ids.join(', ')} use different resource fields for #{url}"] if pairs.map(&:last).uniq.size>1
+  [url,ids]
 end
-resources.each do |url,pairs|
-  ids=pairs.map(&:first).join(', ')
-  note[r,"#{ids} use different resource fields for #{url}"] if pairs.map(&:last).uniq.size>1
-  if (m=url.match(%r{\Ahttps://github\.com/([\w.-]+)/([\w.-]+)(?:/|$)}))
-    code,body=request("https://api.github.com/repos/#{m[1]}/#{m[2].delete_suffix('.git')}",true)
-    if code==200
-      repo=JSON.parse(body)
-      note[r,"#{ids} archived repository #{url}"] if repo['archived']
-      note[r,"#{ids} disabled repository #{url}"] if repo['disabled']
-      next if url.sub(%r{/$},'')==repo['html_url']
-    elsif code==301
-      note[r,"#{ids} repository moved. Review #{url}"]
-    end
+rows=LinkChecker.new.run(targets)
+rows.each do |row|
+  context="#{row.sources.join(', ')} #{row.url}"
+  note[r,"#{row.repo}: #{context}"] if row.repo
+  case row.state
+  when 'Potentially broken'
+    note[r,"#{context} — #{row.detail}"]
+  when 'Unverified'
+    note[u,"#{context} — #{row.detail}"]
   end
-  status,_=request(url)
-  if [0,404,410,405].include?(status)
-    out,_,ok=Open3.capture3('curl','-q','-gsSL','--proto','=https','--max-redirs','5','--max-time','18','--range','0-4095','--max-filesize','2000000','-o','/dev/null','-w','%{http_code}','--',url)
-    status=ok.success? ? out.to_i : 0
-  end
-  if [404,410].include?(status)
-    note[r,"#{ids} possible missing or private resource (#{status}) #{url}"]
-  elsif !(200..299).cover?(status) && !blocked[url,status]
-    note[u,"#{ids} #{status.zero? ? 'Connection failed' : status} #{url}"]
-  end
-  note[u,"#{ids} could not verify archive status for #{url}"] if m && code!=200
 end
 report=["# Monthly research review","","#{keys.size} papers · #{projects.size} projects · #{resources.size} distinct resource links · #{news.size} announcements","","Review only. A missing association can be intentional. A blocked request does not prove a resource is unavailable.",""]
 [b,r,u].each do |section|
@@ -149,6 +132,9 @@ report << ""
 report << "## Previously reviewed exceptions (#{exceptions.size})"
 report << "None currently apply." if exceptions.empty?
 exceptions.each { |line| report << "- #{CGI.escapeHTML(line)}" }
+report << ""
+report.concat(LinkChecker.report(rows))
+puts "::warning::Research records or links need review. See report." if [b,r,u].any? { |section| issues[section].any? } || pending.any?
 File.write('research-review.md',report.join("\n")+"\n")
 puts report
 File.open(ENV.fetch('GITHUB_STEP_SUMMARY','report.md'),'a'){|file|file.puts report}
