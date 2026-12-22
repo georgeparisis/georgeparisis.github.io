@@ -104,10 +104,11 @@ home='https://georgeparisis.github.io'
 announcements=docs.fetch('/news/').css('.iv-event')
 events=docs.fetch('/').css('.iv-news .iv-event')
 signature=->(a) { [a['href'],a.at_css('time')['datetime']] }
-limit=YAML.safe_load(File.read('_pages/about.md').split(/^---\s*$/,3).fetch(1)).fetch('news_limit',6)
+about=YAML.safe_load(File.read('_pages/about.md').split(/^---\s*$/,3).fetch(1))
+limit=about['sections'].include?('news') ? about.fetch('news_limit',6) : 0
 archive=announcements.map(&signature)
 errors << 'Homepage news differs from archive' unless events.map(&signature)==archive.first(limit)
-errors << 'Missing archive link' if archive.size>limit && !docs['/'].at_css('.iv-news a[href="/news/"]')
+errors << 'Missing archive link' if limit>0 && archive.size>limit && !docs['/'].at_css('.iv-news a[href="/news/"]')
 errors << 'News dates out of order' unless archive.map(&:last)==archive.map(&:last).sort.reverse
 actual=archive.select { |href,_| href.start_with?('/publications/') }
 expected=entries.filter_map do |entry|

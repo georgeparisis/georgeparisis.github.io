@@ -158,7 +158,10 @@ def grouped(name):
 def appointment(x):row(x['period'],x.get('role',x.get('title'))+', '+x['organisation']+'.')
 title('Leadership and University Service')
 roles=profile['leadership']+grouped('leadership')
-for x in sorted(roles,key=lambda x:x["period"],reverse=True):appointment(x)
+def role_dates(x):
+    start=x.get('sort_start',str(x['start'])+'-01')
+    return start,str(x.get('end') or '9999-12')
+for x in sorted(roles,key=role_dates,reverse=True):appointment(x)
 title('Memberships, Networks and Professional Service',True)
 para(history['membership'])
 for x in grouped('memberships'):appointment(x)

@@ -14,15 +14,23 @@ module Jekyll
       profile=data.fetch('profile')
       %w[email linkedin_username scholar_userid orcid_id].each { |k| site.config[k]=profile[k] }
       site.config['title']=profile['name']
-      site.config['description']="#{profile['name']}, #{[profile['role'],profile['position']].reject(&:empty?).join(' and ')} at #{profile['institution']}. Research, publications and teaching."
-      site.pages.find { |p| p.url=='/' }.data['profile']=profile
+      site.config['description']="#{profile['name']}, #{profile['current_titles'].join(' and ')} at #{profile['institution']}. Research, publications and teaching."
+      home=site.pages.find { |p| p.url=='/' }.data
+      home['profile']=profile
+      parts=home.fetch('sections')
+      valid=%w[background leadership research selected_publications news]
+      raise 'Check sections in about.md for duplicates or unknown names' unless parts.is_a?(Array) && parts.uniq==parts && (parts-valid).empty?
+      data['home_sections']=parts
+      limit=home.fetch('news_limit',6)
+      raise 'news_limit must be a non-negative integer' unless limit.is_a?(Integer) && limit>=0
       research=data.fetch('research')
       pages=site.collections.fetch('research').docs.to_h { |doc| [File.basename(doc.path,'.md'),doc] }
       research['areas']=pages.transform_values { |doc| doc.data.slice('title','order','summary','description','topics') }
       events = []
       entries = BibTeX.open(site.in_source_dir('_bibliography', 'papers.bib')).data.grep(BibTeX::Entry)
+      home['has_picks']=entries.any? { |e| e[:selected].to_s=='true' }
       data['cards']=SiteRecords.classify(entries,data.fetch('projects'),research)
-      data['research_list']=research['areas'].values.sort_by { |area| area['order'] }
+      data['research_list']=research['areas'].values.sort_by { |area| SiteRecords.area_rank(area['id'],area) }
       data['research_list'].each do |area|
         page=pages.fetch(area['id'])
         raise "Missing research page #{area['url']}" unless page

@@ -1,4 +1,6 @@
-# The most recent open appointment and leadership role supply the current titles. Use end: null for ongoing roles.
+# Use years or quoted YYYY-MM. End dates include the last month.
+# Future roles stay hidden. An optional primary: true selects a concurrent appointment.
+# image is a filename in assets/img. The build generates stable JPEG and WebP URLs.
 name: George Parisis
 image: gp.jpg
 institution: University of Sussex

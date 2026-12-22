@@ -30,7 +30,16 @@ refs=data('research_resources')
 projects=data('projects')
 require_relative '../_plugins/paper_versions'
 require_relative '../_plugins/site_records'
-cards=SiteRecords.classify(entries,projects,SiteRecords.research)
+research=SiteRecords.research
+homepage='Homepage'
+SiteRecords.profile_roles(data('profile')).each { |msg| note[homepage,msg] }
+about=YAML.safe_load(File.read('_pages/about.md').split(/^---\s*$/,3).fetch(1))
+if about['sections'].include?('selected_publications') && entries.none? { |e| e[:selected].to_s=='true' }
+  note[homepage,'No publications are selected for the homepage']
+end
+ranks=research['areas'].values.map { |area| area['order'] }
+note[homepage,'Research areas need distinct positive integer order values'] unless ranks.uniq==ranks && ranks.all? { |n| n.is_a?(Integer) && n>0 }
+cards=SiteRecords.classify(entries,projects,research)
 rules=data('review_exceptions')
 _,_,duplicates=PaperVersions.resolve(entries,projects,refs.fetch('labels',{}))
 duplicates.each_value { |ids| note[b,"Review duplicate preprint links for #{ids.join(', ')}"] }
@@ -139,7 +148,7 @@ rows.each do |row|
   end
 end
 report=["# Monthly research review","","#{keys.size} papers · #{projects.size} projects · #{resources.size} distinct resource links · #{news.size} announcements","","Review only. A missing association can be intentional. A blocked request does not prove a resource is unavailable.",""]
-[b,r,project_section,sup_section,u].each do |section|
+[b,r,homepage,project_section,sup_section,u].each do |section|
   report << "## #{section} (#{issues[section].uniq.size})"
   report << "No findings." if issues[section].empty?
   issues[section].uniq.each{|s|report << "- <code>#{CGI.escapeHTML(s)}</code>"}
@@ -162,7 +171,7 @@ report << "None currently apply." if exceptions.empty?
 exceptions.each { |line| report << "- #{CGI.escapeHTML(line)}" }
 report << ""
 report.concat(LinkChecker.report(rows))
-puts "::warning::Research records or links need review. See report." if [b,r,project_section,sup_section,u].any? { |section| issues[section].any? } || pending.any?
+puts "::warning::Research records or links need review. See report." if [b,r,homepage,project_section,sup_section,u].any? { |section| issues[section].any? } || pending.any?
 File.write('research-review.md',report.join("\n")+"\n")
 puts report
 File.open(ENV.fetch('GITHUB_STEP_SUMMARY','report.md'),'a'){|file|file.puts report}

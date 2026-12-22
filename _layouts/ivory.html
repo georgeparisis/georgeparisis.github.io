@@ -4,8 +4,8 @@ layout: default
 <div class="iv-home">
   <aside class="iv-profile" aria-label="Profile">
     <picture>
-      {% if page.profile.image == "gp.jpg" %}<source type="image/webp" sizes="(max-width:850px) 90vw, 251px" srcset="{{ "/assets/img/gp-400.webp" | relative_url }} 400w, {{ "/assets/img/gp.webp" | relative_url }} 800w">{% endif %}
-      <img src="{{ page.profile.image | prepend: '/assets/img/' | relative_url }}" alt="{{ site.title | escape }}" width="800" height="800">
+      <source type="image/webp" sizes="(max-width:850px) 90vw, 251px" srcset="{{ "/assets/img/gp-400.webp" | relative_url }} 400w, {{ "/assets/img/gp.webp" | relative_url }} 800w">
+      <img src="{{ '/assets/img/gp.jpg' | relative_url }}" alt="{{ site.title | escape }}" width="800" height="800">
     </picture>
     <h1>{{ site.title | escape }}</h1>
     <div class="iv-role">{{ page.profile.role | escape }}</div>
@@ -20,11 +20,48 @@ layout: default
     <address>{{ page.profile.office | escape }}<br>{{ page.profile.institution | escape }}<br>{{ page.profile.postcode | escape }}</address>
   </aside>
   <div class="iv-bio">
-    {{ content }}
-    {% if page.news %}
+    {% for part in page.sections %}
+    {% case part %}
+    {% when 'background' %}
+      {% assign biography = page.background | strip %}
+      {% if biography != empty %}
+      <h2 id="background">Background</h2>
+      {{ biography | markdownify }}
+      {% endif %}
+    {% when 'leadership' %}
+      {% if page.profile.leadership.size > 0 %}
+      <h2 id="academic-leadership">Academic leadership</h2>
+      <ol class="iv-career">
+      {% for role in page.profile.leadership %}
+        <li{% if role.current %} class="is-current"{% endif %}><span>{{ role.period }}</span><div>{% if role.current %}<strong>{% endif %}{{ role.title | escape }}{% if role.current %}</strong>{% endif %}<small>{{ role.organisation | escape }}</small></div></li>
+      {% endfor %}
+      </ol>
+      {% endif %}
+    {% when 'research' %}
+      {% assign intro = page.research_intro | strip %}
+      {% if intro != empty or site.data.research_list.size > 0 %}
+      <h2 id="research">Research</h2>
+      {{ intro | markdownify }}
+      {% if site.data.research_list.size > 0 %}
+<ul class="iv-research-areas">
+{% for area in site.data.research_list %}
+<li><b><a href="{{ area.url | relative_url }}">{{ area.title | escape }}&nbsp;<span aria-hidden="true">→</span></a></b>{{ area.summary | escape }}</li>
+{% endfor %}
+</ul>
+      {% endif %}
+      {% endif %}
+    {% when 'selected_publications' %}
+      {% if page.has_picks %}
+<section id="selected-publications" aria-labelledby="selected-heading">
+<h2 id="selected-heading">Selected publications</h2>
+{% bibliography --template selected-paper --query @*[selected=true] %}
+<a class="all" href="{{ '/publications/' | relative_url }}">View all publications →</a>
+</section>
+      {% endif %}
+    {% when 'news' %}
       {% assign announcements = site.data.announcements %}
       {% assign limit_count = page.news_limit | default: 6 %}
-      {% if announcements.size > 0 %}
+      {% if announcements.size > 0 and limit_count > 0 %}
       <section aria-labelledby="news" class="iv-news">
         <h2 id="news">News</h2>
         {% for item in announcements limit:limit_count %}
@@ -33,6 +70,7 @@ layout: default
         {% if announcements.size > limit_count %}<p style="margin:16px 0 0;font-size:15px"><a href="{{ '/news/' | relative_url }}">View all news →</a></p>{% endif %}
       </section>
       {% endif %}
-    {% endif %}
+    {% endcase %}
+    {% endfor %}
   </div>
 </div>

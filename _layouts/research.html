@@ -31,7 +31,11 @@ layout: default
 {% endcapture %}
 
 <article class="research-page">
+{% if site.data.home_sections contains 'research' %}
 <a class="return" href="{{ '/' | relative_url }}#research">← Research interests</a>
+{% else %}
+<a class="return" href="{{ '/' | relative_url }}">← About</a>
+{% endif %}
 <div class="area-title"><h1>{{ page.title | escape }}</h1></div>
 <div class="columns">
 <div>

@@ -20,11 +20,14 @@ module Regression
       errors << "#{path}: missing or duplicate navigation" unless menu[page].sort==expected.uniq.sort && menu[page]==menu[home]
     end
     picks=entries.select { |e| e[:selected].to_s=='true' }
+    parts=YAML.safe_load(File.read('_pages/about.md').split(/^---\s*$/,3).fetch(1)).fetch('sections')
+    picks.each { |e| errors << "Missing selected paper #{e.key}" unless docs.key?("/publications/#{e.key}/") }
+    expected_picks=parts.include?('selected_publications') ? picks : []
     actual=home.css('a.pick').map { |a| a['href'] }
-    errors << 'Selected publications differ from BibTeX' unless actual.sort==picks.map { |e| "/publications/#{e.key}/" }.sort
+    errors << 'Selected publications differ from BibTeX' unless actual.sort==expected_picks.map { |e| "/publications/#{e.key}/" }.sort
     areas=SiteRecords.research.fetch('areas')
     urls=home.css('.iv-research-areas a').map { |a| a['href'] }
-    errors << 'Research area list or order differs' unless urls==areas.sort_by { |_,a| a['order'] }.map { |k,_| "/research/#{k}/" }
+    errors << 'Research area list or order differs' unless urls==(parts.include?('research') ? areas.sort_by { |k,a| SiteRecords.area_rank(k,a) }.map { |k,_| "/research/#{k}/" } : [])
     index=JSON.parse(docs.fetch('/publications/').at_css('#research-filters').text).to_h { |a| [a.fetch('id'),a] }
     sitemap=Nokogiri::XML(File.read('_site/sitemap.xml')) { |c| c.strict }.remove_namespaces!.xpath('//loc').map { |n| URI(n.text).path }
     areas.each do |key,area|

@@ -9,7 +9,7 @@
 {% when '/404.html' %}
   <meta name="robots" content="noindex,follow">
 {% when '/' %}
-  {% assign heading = site.title | append: ' | ' | append: page.profile.role | append: ' | ' | append: page.profile.institution %}
+  {% assign heading = site.title %}{% if page.profile.role != empty %}{% assign heading = heading | append: ' | ' | append: page.profile.role %}{% endif %}{% assign heading = heading | append: ' | ' | append: page.profile.institution %}
 {% when '/publications/' %}
   {% assign summary = 'Search journal articles, conference papers, workshops and preprints by ' | append: site.title | append: '. Filter by research area or year and find PDFs, code, datasets and BibTeX.' %}
 {% when '/projects/' %}
@@ -71,8 +71,8 @@
   "@id":"{{ canonical }}#george-parisis",
   "name":{{ site.title | jsonify }},
   "url":{{ canonical | jsonify }},
-  "image":{{ page.profile.image | prepend: '/assets/img/' | absolute_url | jsonify }},
-  "jobTitle":[{{ page.profile.role | jsonify }},{{ page.profile.position | jsonify }}],
+  "image":{{ '/assets/img/gp.jpg' | absolute_url | jsonify }},
+  "jobTitle":{{ page.profile.current_titles | jsonify }},
   "worksFor":{"@type":"CollegeOrUniversity","name":{{ page.profile.institution | jsonify }}},
   "sameAs":[{{ page.profile.university_url | jsonify }},"https://orcid.org/{{ site.orcid_id }}","https://scholar.google.com/citations?user={{ site.scholar_userid }}","https://www.linkedin.com/in/{{ site.linkedin_username }}/"]
  }

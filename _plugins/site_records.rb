@@ -1,3 +1,4 @@
+require_relative 'project_records'
 require 'yaml'
 require 'json'
 require 'bibtex'
@@ -47,7 +48,7 @@ module SiteRecords
     raise 'Duplicate project identifier' unless ids.uniq==ids
     areas.each do |key,a|
       raise "Use a simple filename for #{key}" unless key.match?(/\A[a-z0-9-]+\z/)
-      %w[title order summary topics].each { |field| a.fetch(field) }
+      %w[title summary topics].each { |field| a.fetch(field) }
       a['description'] ||= a['summary']
       bad=a.fetch('topics')-topics.keys
       raise "#{key}: unknown topics #{bad}" unless bad.empty?
@@ -143,13 +144,51 @@ module SiteRecords
     [groups,stats,issues]
   end
 
+  def profile_roles(profile,today=Date.today)
+    now=today.strftime('%Y-%m')
+    alerts=[]
+    %w[appointments leadership].each do |field|
+      rows=profile.fetch(field)
+      rows.each do |x|
+        first=ProjectRecords.month(x.fetch('start'))
+        last=x['end'] && ProjectRecords.month(x['end'],true)
+        raise "Invalid dates for #{x['title']}" if last && first>last
+        raise 'Use a boolean for primary' unless [true,false].include?(x.fetch('primary',false))
+        x['current']=first<=now && (!last || last>=now)
+        x['sort_start']=first
+        format_date=lambda { |v| v.to_s.size==7 ? Date.strptime(v.to_s,'%Y-%m').strftime('%b %Y') : v.to_s }
+        x['period']=[format_date.call(x['start']),x['end'] ? format_date.call(x['end']) : 'present'].uniq.join('–')
+        if field=='leadership' && x['current'] && last && last<=(today >> 3).strftime('%Y-%m')
+          alerts << "#{x['title']} ends #{last}"
+        end
+      end
+      rows.reject! { |x| x['sort_start']>now }
+      rows.sort_by! { |x| x['sort_start'] }.reverse!
+      active=rows.select { |x| x['current'] }
+      main=active.select { |x| x['primary'] }
+      chosen=main.first || active.first
+      if field=='appointments'
+        alerts << 'No current academic appointment' if active.empty?
+        alerts << 'Concurrent appointments: mark exactly one as primary' if active.size>1 && main.size!=1
+        profile['role']=chosen&.fetch('title') || ''
+        profile['institution']=chosen&.fetch('institution') || profile['institution']
+      else
+        alerts << 'Check concurrent leadership roles' if active.size>1
+        profile['position']=chosen&.fetch('title') || ''
+      end
+    end
+    profile['current_titles']=[profile['role'],profile['position']].reject(&:empty?)
+    alerts
+  end
+
+  def area_rank(key,area)
+    rank=area['order']
+    [rank.is_a?(Integer) && rank>0 ? rank : 999999,key]
+  end
+
   def enrich(data)
     p=data.fetch('profile')
-    job=p.fetch('appointments').select { |x| !x['end'] }.max_by { |x| x['start'] }
-    p['role']=job&.fetch('title') || ''
-    p['institution']=job&.fetch('institution') || p['institution']
-    p['leadership'].sort_by! { |x| -x['start'] }
-    p['position']=p['leadership'].find { |x| !x['end'] }&.fetch('title') || ''
+    profile_roles(p)
     entries=BibTeX.open('_bibliography/papers.bib').data.grep(BibTeX::Entry)
     groups,stats,_=supervision_data(data.fetch('supervisions'),entries)
     data['supervision_stats']=stats
@@ -210,7 +249,7 @@ module SiteRecords
       end
       true
     end
-    [p['appointments'],p['leadership'],appointments,data['teaching']].each do |rows|
+    [appointments,data['teaching']].each do |rows|
       rows.each { |r| r['period']=period(r) }
     end
     defaults = ['Current teaching', 'Previous teaching']

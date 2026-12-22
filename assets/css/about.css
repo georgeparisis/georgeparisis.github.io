@@ -2,7 +2,7 @@
 .iv-career li {position:relative;display:grid;grid-template-columns:8rem 1fr;align-items:baseline;padding:0 0 .7rem 1.15rem;line-height:1.5;text-align:left}
 .iv-career li:last-child {padding-bottom:0}
 .iv-career li::before {content:"";position:absolute;left:-5px;top:.45rem;width:9px;height:9px;border:1.5px solid #ac790f;background:#fffcf4;border-radius:50%}
-.iv-career li:first-child::before {background:#ac790f}
+.iv-career li.is-current::before {background:#ac790f}
 .iv-career span {font-size:.82rem;color:#805600;font-weight:600}
 .iv-career small {display:block;color:#6d6149;font-size:.84rem;margin-top:.12rem}
 @media(max-width:580px){.iv-career li {grid-template-columns:1fr;gap:.1rem}}

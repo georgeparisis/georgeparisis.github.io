@@ -34,7 +34,7 @@
   [data-theme=dark] .ivory a:hover,[data-theme=dark] .ivory summary:hover {color:#ffe7aa}
   [data-theme=dark] .ivory .iv-career span {color:var(--link)}
   [data-theme=dark] .ivory .iv-career li::before {border-color:var(--link);background:#191a19}
-  [data-theme=dark] .ivory .iv-career li:first-child::before {background:var(--link)}
+  [data-theme=dark] .ivory .iv-career li.is-current::before {background:var(--link)}
   [data-theme=dark] #selected-publications .pick {color:var(--ink)}
   [data-theme=dark] #pf :is(input[type=search],select) {background-color:var(--panel);border-color:#8d8778;color:var(--ink)}
   [data-theme=dark] #pf :is(.status,button:disabled) {color:var(--muted)}
