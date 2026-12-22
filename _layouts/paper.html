@@ -37,6 +37,13 @@ paper_detail: true
 <a href="{{ '/publications/' | relative_url }}{{ version.key | escape }}/">[{{ version.key | escape }}] {{ version.title | escape }}</a></p>
 {% endfor %}
 {% include research-links.html id=key %}
+{% assign grants = '' | split: ',' %}
+{% for grant in site.data.projects %}{% if grant.website and grant.papers contains key %}{% assign grants = grants | push: grant %}{% endif %}{% endfor %}
+{% if grants.size > 0 %}
+<section class="paper-projects"><h2>Related project{% if grants.size > 1 %}s{% endif %}</h2>
+{% for grant in grants %}<p><a href="{{ '/projects/' | relative_url }}#{{ grant.id }}">{{ grant.title | escape }}</a><br><small>{{ grant.funder | escape }} · {{ grant.years }}</small></p>{% endfor %}
+</section>
+{% endif %}
 <section id="bibtex">
 <div class="cite"><h2>BibTeX</h2><button id="copy-paper" type="button" aria-live="polite">Copy BibTeX</button></div>
 {% include paper-bib.html %}

@@ -1,4 +1,5 @@
 require 'bibtex'
+require_relative '../_plugins/project_records'
 require 'yaml'
 require 'json'
 require 'cgi'
@@ -102,11 +103,21 @@ names.each_value do |pairs|
   note[b,"Check surname variants #{pairs.uniq.inspect}"] if pairs.map(&:first).uniq.size>1
 end
 require_relative 'link_checker'
+project_section='Projects and funding'
+view=ProjectRecords.prepare(projects,data('project_settings'),SiteRecords.research['areas'])
+view['warnings'].each { |msg| note[project_section,msg] }
+project_links=Hash.new { |h,k| h[k]=[] }
+projects.each do |project|
+  Array(project['resources']).each do |link|
+    project_links[link['url']] << "Project #{project['id']} (#{link['label']})"
+  end
+end
 targets=resources.to_h do |url,pairs|
   ids=pairs.map(&:first).uniq
   note[r,"#{ids.join(', ')} use different resource fields for #{url}"] if pairs.map(&:last).uniq.size>1
   [url,ids]
 end
+project_links.each { |url,ids| (targets[url] ||= []).concat(ids) }
 sup_section='Supervision records'
 groups,stats,findings=SiteRecords.supervision_data(data('supervisions'),entries)
 findings.each { |msg| note[sup_section,msg] }
@@ -128,12 +139,17 @@ rows.each do |row|
   end
 end
 report=["# Monthly research review","","#{keys.size} papers · #{projects.size} projects · #{resources.size} distinct resource links · #{news.size} announcements","","Review only. A missing association can be intentional. A blocked request does not prove a resource is unavailable.",""]
-[b,r,sup_section,u].each do |section|
+[b,r,project_section,sup_section,u].each do |section|
   report << "## #{section} (#{issues[section].uniq.size})"
   report << "No findings." if issues[section].empty?
   issues[section].uniq.each{|s|report << "- <code>#{CGI.escapeHTML(s)}</code>"}
   report << ""
 end
+report << "## Project statistics"
+report.concat(view['stats'].map { |line| "- #{line}" })
+report << ''
+report << "Grant figures use count_grants categories only. These are recorded project values, not personal income or an audited funding total. Publication records cover all projects. Allocations are part of awards, not additional income. Missing amounts are omitted. Includes non-displayed records."
+report << ""
 report << "## Public supervision counts"
 report << "#{stats['active']} current PhD records · #{stats['completed']} completed PhDs · #{stats['associates']} research associate appointments"
 report << ""
@@ -146,7 +162,7 @@ report << "None currently apply." if exceptions.empty?
 exceptions.each { |line| report << "- #{CGI.escapeHTML(line)}" }
 report << ""
 report.concat(LinkChecker.report(rows))
-puts "::warning::Research records or links need review. See report." if [b,r,sup_section,u].any? { |section| issues[section].any? } || pending.any?
+puts "::warning::Research records or links need review. See report." if [b,r,project_section,sup_section,u].any? { |section| issues[section].any? } || pending.any?
 File.write('research-review.md',report.join("\n")+"\n")
 puts report
 File.open(ENV.fetch('GITHUB_STEP_SUMMARY','report.md'),'a'){|file|file.puts report}

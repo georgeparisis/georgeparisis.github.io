@@ -4,9 +4,11 @@ layout: default
 {% assign keys = page.paper_keys %}
 {% assign entries = site.pages | where: 'paper_detail', true | where_exp: 'p', 'keys contains p.key' | sort: 'entry.year' | reverse %}
 {% assign siblings = site.data.research_list %}
-{% assign projects = site.data.projects | sort: 'end' | reverse %}
+{% assign projects = site.data.projects | sort: 'sort_end' | reverse %}
 {% assign related = '' | split: ',' %}
 {% for project in projects %}
+  {% unless project.website %}{% continue %}{% endunless %}
+  {% if project.areas contains page.area_id %}{% assign related = related | push: project %}{% continue %}{% endif %}
   {% for k in project.papers %}
     {% if keys contains k %}{% assign related = related | push: project %}{% break %}{% endif %}
   {% endfor %}
@@ -51,7 +53,7 @@ layout: default
 <ul class="research-projects">
 {% for p in related %}
 <li><a href="{{ '/projects/' | relative_url }}#{{ p.id }}">{{ p.title | escape }}</a>
-<small>{{ p.funder | escape }} · {{ p.start | slice: 0,4 }}{% assign endyear = p.end | default: 'present' | slice: 0,4 %}{% assign startyear = p.start | slice: 0,4 %}{% unless p.end %}–present{% elsif endyear != startyear %}–{{ endyear }}{% endunless %}</small></li>
+<small>{{ p.funder | escape }} · {{ p.years }}</small></li>
 {% endfor %}
 </ul></section>
 {% endif %}

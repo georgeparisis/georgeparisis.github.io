@@ -1,0 +1,20 @@
+# Categories are shown in this order after upcoming and ongoing projects.
+show_stats: false
+categories:
+- id: lead
+  heading: Projects as PI or Co-PI
+  label: PI or Co-PI
+  anchor: research-projects-as-pi-or-co-pi
+  cv_heading: Research Projects (as Principal Investigator or Co-Principal Investigator)
+  count_grants: true
+  review_papers: true
+- id: associate
+  heading: Projects as Research Associate
+  label: Research Associate
+  anchor: research-projects-as-research-associate
+  cv_heading: Research Projects (as Research Associate)
+- id: consultancy
+  heading: Consultancy projects
+  label: Consultancy
+  anchor: consultancy-projects
+  cv_heading: Consultancy Projects

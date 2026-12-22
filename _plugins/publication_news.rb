@@ -1,5 +1,6 @@
 require 'bibtex'
 require 'date'
+require_relative 'project_records'
 require_relative 'paper_versions'
 require_relative 'site_records'
 
@@ -31,10 +32,11 @@ module Jekyll
           area['filter']=label if topic_keys.sort==area['papers'].sort
         end
         area['filter'] ||= area['title']
-        page.data.merge!('title'=>area['title'],'description'=>area['description'],'research_order'=>area['order'],
+        page.data.merge!('area_id'=>area['id'],'title'=>area['title'],'description'=>area['description'],'research_order'=>area['order'],
                          'paper_keys'=>area['papers'],'filter_name'=>area['filter'])
       end
       aliases, versions, duplicates = PaperVersions.resolve(entries, site.data.fetch('projects'), site.data.fetch('research_resources').fetch('labels',{}))
+      data['project_view']=ProjectRecords.prepare(data['projects'],data['project_settings'],research['areas'],site.time.to_date)
       site.data['paper_versions'] = versions
       duplicates.each_value { |ids| Jekyll.logger.warn "Check duplicate preprints: #{ids.join(', ')}" }
       aliases.each do |former, key|

@@ -79,12 +79,12 @@ for line in profile['education']:para(dates(line))
 title('Employment')
 for role in profile['appointments']:
     para(role['period']+': '+', '.join(role[k] for k in ('title','unit','institution') if role.get(k))+'.')
-for group,name in [('lead','Research Projects (as Principal Investigator or Co-Principal Investigator)'),('associate','Research Projects (as Research Associate)'),('consultancy','Consultancy Projects')]:
-    title(name)
-    group_projects=[x for x in projects if x['group']==group]
+for category in data['project_settings']['categories']:
+    group_projects=[x for x in projects if x['group']==category['id'] and x.get('cv',True)]
+    if not group_projects:continue
+    title(category['cv_heading'])
     for x in sorted(group_projects,key=lambda v:v.get('end') or '9999',reverse=True):
-        k=x['id']
-        a,b=x['start'],x.get('end') or 'present'
+        a,b=x['start'],x.get('end') or ('TBC' if x['phase']=='upcoming' else 'present')
         precise=x.get('cv_dates')
         if precise:
             if precise[0].startswith(a):a=precise[0]
@@ -93,10 +93,10 @@ for group,name in [('lead','Research Projects (as Principal Investigator or Co-P
         p=para()
         run(p,when+': '+x['title'],True)
         run(p,' ('+x['funder']+')')
-        if x.get('amount'):run(p,', '+x['amount']).underline=True
+        if x.get('amount') and x.get('cv_amount',True):run(p,', '+x['amount']).underline=True
         run(p,'.')
         if x.get('role'):run(p,' '+x['role']+'.',i=True)
-        if x.get('summary') and k!='pened':run(p,' '+x['summary'])
+        if x.get('summary') and x.get('cv_summary',True):run(p,' '+x['summary'])
         if x.get('cv_project_details'):run(p,' '+x['cv_project_details'])
 title('Publications',True)
 papers=[p for p in data['papers'] if p['type']!='misc']

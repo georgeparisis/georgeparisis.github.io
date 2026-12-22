@@ -6,44 +6,32 @@ permalink: /projects/
 nav: true
 ---
 
-{% assign now = site.time | date: '%Y-%m' %}
-{% assign current = '' | split: ',' %}
-{% assign past = '' | split: ',' %}
-{% assign ordered = site.data.projects | sort: 'start' | reverse %}
-{% for project in ordered %}
-  {% assign last = project.end | default: '9999-12' %}
-  {% if last.size == 4 %}{% assign last = last | append: '-12' %}{% endif %}
-  {% if last >= now %}{% assign current = current | push: project %}{% else %}{% assign past = past | push: project %}{% endif %}
-{% endfor %}
-{% assign past = past | sort: 'end' | reverse %}
-{% assign categories = 'current,lead,associate,consultancy' | split: ',' %}
+{% assign view = site.data.project_view %}
 {% capture panels %}
-{% for group in categories %}
-  {% assign items = past | where: 'group', group %}
-  {% case group %}
-  {% when 'current' %}{% assign items = current %}{% assign heading = 'Ongoing projects' %}{% assign label = 'Ongoing' %}{% assign anchor = 'ongoing' %}
-  {% when 'lead' %}{% assign heading = 'Projects as PI or Co-PI' %}{% assign label = 'PI or Co-PI' %}{% assign anchor = 'research-projects-as-pi-or-co-pi' %}
-  {% when 'associate' %}{% assign heading = 'Projects as Research Associate' %}{% assign label = 'Research Associate' %}{% assign anchor = 'research-projects-as-research-associate' %}
-  {% when 'consultancy' %}{% assign heading = 'Consultancy projects' %}{% assign label = 'Consultancy' %}{% assign anchor = 'consultancy-projects' %}
-  {% endcase %}
-  {% if items.size > 0 %}
-  {% capture nav %}{{ nav }}<a href="#{{ anchor }}">{{ label }} <span>({{ items.size }})</span></a>{% endcapture %}
+{% for section in view.groups %}
+{% assign items = section.items %}
+{% assign heading = section.heading %}
+{% assign anchor = section.anchor %}
+{% assign label = section.label %}
+{% capture nav %}{{ nav }}<a href="#{{ anchor }}">{{ label | escape }} <span>({{ items.size }})</span></a>{% endcapture %}
 <section id="{{ anchor }}">
-<h2>{{ heading }}</h2>
+<h2>{{ heading | escape }}</h2>
 {% for p in items %}
 {% assign start = p.start %}{% assign finish = p.end | default: 'present' %}
+{% if p.phase == 'upcoming' and p.end == nil %}{% assign finish = 'TBC' %}{% endif %}
 {% if start.size == 7 %}{% assign start = start | append: '-01' | date: '%b %Y' %}{% endif %}
 {% if finish.size == 7 %}{% assign finish = finish | append: '-01' | date: '%b %Y' %}{% endif %}
 <article id="{{ p.id }}">
 <div class="facts">
 <span class="dates">{{ start }}{% if finish != start %} – {{ finish }}{% endif %}</span>
 <span>{{ p.funder | escape }}</span>
-{% if p.amount %}<span class="award">{{ p.amount }}</span>{% endif %}
-{% if p.role %}<span>{{ p.role }}</span>{% elsif group == 'current' %}<span>{% if p.group == 'lead' %}PI or Co-PI{% elsif p.group == 'associate' %}Research Associate{% else %}Consultancy{% endif %}</span>{% endif %}
+{% if p.amount and p.website_amount != false %}<span class="award">{{ p.amount | escape }}</span>{% endif %}
+{% if p.role %}<span>{{ p.role | escape }}</span>{% elsif p.phase != 'past' %}<span>{{ p.category_label | escape }}</span>{% endif %}
 </div>
 <div>
 <h3>{{ p.title | escape }}</h3>
-{% if p.summary %}<p>{{ p.summary | escape }}</p>{% endif %}
+{% if p.summary and p.website_summary != false %}<p>{{ p.summary | escape }}</p>{% endif %}
+{% if p.resources.size > 0 %}<p>{% for link in p.resources %}<a href="{{ link.url | escape }}" target="_blank" rel="noopener noreferrer">{{ link.label | escape }} ↗</a>{% unless forloop.last %} · {% endunless %}{% endfor %}</p>{% endif %}
 {% if p.papers %}
 <details><summary>Related publications ({{ p.papers.size }})</summary>
 {% capture filter %}{% for k in p.papers %}@*[key={{ k }}]{% unless forloop.last %} || {% endunless %}{% endfor %}{% endcapture %}
@@ -54,11 +42,11 @@ nav: true
 </article>
 {% endfor %}
 </section>
-{% endif %}
 {% endfor %}
 {% endcapture %}
 <div class="gp-projects">
 <h1>Projects</h1>
 <nav aria-label="Project sections">{{ nav }}</nav>
+{% if view.public_stats.size > 0 %}<p>{{ view.public_stats | join: " · " | escape }}</p>{% endif %}
 {{ panels }}
 </div>
