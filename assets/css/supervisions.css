@@ -20,5 +20,5 @@
 .supervision-papers li {margin:.35rem 0}
 .iv-main .post .supervision-heading {font-size:clamp(23px,2.4vw,28px);margin:28px 0 18px}
 .iv-main .post p.supervised:has(+ .supervision-papers) {padding-bottom:0}
-.iv-main .post .supervision-papers {margin:0 0 0 5px;border-left:1px solid var(--rule);padding:0 0 14px calc(19px + 8.2rem)}
-@media(max-width:600px){.iv-main .post .supervision-papers {padding-left:19px}}
+.iv-main .post .supervision-papers {margin:0;padding:0 0 14px 8.2rem}
+@media(max-width:600px){.iv-main .post .supervision-papers {padding-left:0}}

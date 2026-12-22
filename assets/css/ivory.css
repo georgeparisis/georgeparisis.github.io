@@ -85,11 +85,7 @@ body.ivory {
 .topic-links strong {font-size:14px}
 .paper-announcement {margin:20px 0;font-size:15px}
 .iv-main .resource-out::after {content:" ↗";font-size:.82em}
-.iv-main .post p.supervised {display:grid;grid-template-columns:8.2rem minmax(0,1fr);position:relative;border-left:1px solid var(--rule);margin:0 0 0 5px;padding:0 0 18px 19px;line-height:1.55;text-align:left}
-.supervised::before {content:"";position:absolute;left:-5px;top:.48em;width:9px;height:9px;box-sizing:border-box;border:1.5px solid #000;background:#fff;border-radius:50%}
-.supervised.ongoing::before {background:#000}
-[data-theme=dark] .supervised::before {border-color:#fff;background:#191a19}
-[data-theme=dark] .supervised.ongoing::before {background:#fff}
+.iv-main .post p.supervised {display:grid;grid-template-columns:8.2rem minmax(0,1fr);margin:0;padding:0 0 18px;line-height:1.55;text-align:left}
 .supervised .term {color:var(--link);font-size:.85em;font-weight:600;line-height:1.85}
 .supervised strong {font-weight:600}
 .iv-main .post :is(#research-associates,#phd-students) {font-size:clamp(23px,2.4vw,28px);margin:28px 0 18px}
