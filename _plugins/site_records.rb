@@ -147,9 +147,33 @@ module SiteRecords
     [p['appointments'],p['leadership'],appointments,data['teaching'],*data['supervisions'].values].each do |rows|
       rows.each { |r| r['period']=period(r) }
     end
-    data['teaching_groups']=['Current teaching','Previous teaching'].map do |title|
-      rows=data['teaching'].select { |x| x['end'].nil? == (title=='Current teaching') }
-      {'title'=>title,'schools'=>rows.group_by { |x| [x['institution'],x['unit']] }.values}
+    defaults = ['Current teaching', 'Previous teaching']
+    modules = data.fetch('teaching')
+    modules.each do |m|
+      %w[website cv].each do |key|
+        raise "#{m['title']}: #{key} must be true or false" unless [true,false].include?(m.fetch(key,true))
+      end
+      heading = m['heading'].to_s.strip
+      m['teaching_heading'] = heading.empty? ? defaults[m['end'].nil? ? 0 : 1] : heading
+      urls = m.fetch('urls', {})
+      raise "#{m['title']}: urls must map module codes to links" unless urls.is_a?(Hash)
+      codes = Array(m['codes']).map(&:to_s)
+      urls.each do |code, link|
+        raise "#{m['title']}: unknown code #{code} in urls" unless codes.include?(code.to_s)
+        raise "#{m['title']}: invalid link for #{code}" unless link.to_s.match?(%r{\Ahttps?://[^\s]+\z}i)
+      end
+      unless urls.empty?
+        links = urls.transform_keys(&:to_s)
+        m['code_links'] = codes.map { |code| {'label'=>code, 'link'=>links[code] || m['url']} }
+      end
+    end
+    {'website'=>'teaching_groups','cv'=>'cv_teaching_groups'}.each do |flag, key|
+      groups = modules.select { |m| m.fetch(flag,true) }.group_by { |m| m['teaching_heading'] }
+      data[key] = (defaults | groups.keys).filter_map do |title|
+        next unless groups.key?(title)
+        schools = groups[title].group_by { |m| [m['institution'],m['unit']] }.values
+        {'title'=>title, 'custom'=>!defaults.include?(title), 'schools'=>schools}
+      end
     end
   end
 end

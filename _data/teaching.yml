@@ -1,3 +1,7 @@
+# Each entry appears on the website and CV unless you set website: false or cv: false.
+# Optional heading: Guest lectures overrides the automatic current/previous grouping.
+# To link individual codes, add urls: with one indented code: https://... per line.
+# Use the exact codes from codes. A single url: is the fallback for unlisted codes.
 # Use end: null for current modules. Optional cv_notes are keyed by module code.
 - title: Operating Systems
   institution: University of Sussex

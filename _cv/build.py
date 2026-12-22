@@ -132,7 +132,15 @@ for ident,name in [('research_associates','Research Associates'),('phd','PhD Stu
 title('Research Collaborations')
 para(history['collaborations'],keep=False)
 title('Teaching',True)
-for group in data['teaching_groups']:
+def teaching_projects():
+    para(dates('\n'.join(history['student_projects']))).alignment=0
+projects_written=False
+for group in data.get('cv_teaching_groups', data['teaching_groups']):
+    if group.get('custom'):
+        if not projects_written:
+            teaching_projects()
+            projects_written=True
+        para(group['title'],sub=True)
     for school in group['schools']:
         for m in school:
             for code in m.get('codes') or ['']:
@@ -141,7 +149,8 @@ for group in data['teaching_groups']:
                 notes=m.get('cv_notes',{}).get(code,[])
                 for line in notes:run(p,'\n'+line,size=9.5)
                 if not notes and m.get('description'):run(p,' '+m['description'].rstrip('.')+'.')
-para(dates('\n'.join(history['student_projects']))).alignment=0
+if not projects_written:
+    teaching_projects()
 sections=[section for section in data['service_sections'] if section.get('cv',True)]
 def grouped(name):
     return [item for section in sections if section.get('cv_group')==name for item in section['items']]
