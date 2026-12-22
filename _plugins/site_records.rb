@@ -93,13 +93,58 @@ module SiteRecords
         row['topic']=row.fetch('title').delete_suffix('.')+(co.empty? ? '' : " (with #{co.join(', ')})")
       end
     end
-    s=data.fetch('service')
-    s['conferences'].each do |c|
-      c['roles'].each do |role|
-        role['period']=role.fetch('years').map(&:to_i).uniq.sort.slice_when { |x,y| y!=x+1 }.map { |range| [range.first,range.last].uniq.join('–') }.join(', ')
-      end
+    service=data.fetch('service')
+    # Keep older data readable while the page and CV are upgraded.
+    if service.is_a?(Hash)
+      service=[
+        ['grants','Grant reviewing','list',nil],
+        ['conferences','Conference service','conferences',nil],
+        ['journals','Journal and magazine reviewing','venues',nil],
+        ['advisory','Advisory roles','appointments','memberships'],
+        ['university','University service','appointments','leadership']
+      ].map { |key,title,kind,group| {'heading'=>title,'type'=>kind,'cv_group'=>group,'items'=>service.fetch(key)} }
     end
-    [p['appointments'],p['leadership'],s['university'],s['advisory'],data['teaching'],*data['supervisions'].values].each do |rows|
+    service ||= []
+    raise 'service.yml must contain a list of sections' unless service.is_a?(Array)
+    appointments=[]
+    data['service_sections']=service.select.with_index do |section,i|
+      label="service.yml section #{i+1}"
+      raise "#{label}: expected a heading and type" unless section.is_a?(Hash)
+      items=section['items'] || []
+      raise "#{label}: items must be a list" unless items.is_a?(Array)
+      next false if items.empty?
+      kind=section['type']
+      raise "#{label}: missing heading" if section['heading'].to_s.strip.empty?
+      raise "#{label}: invalid type" unless %w[list venues conferences appointments].include?(kind)
+      raise "#{label}: use cv: true or cv: false" unless [true,false].include?(section.fetch('cv',true))
+      group=section['cv_group']
+      if group && !(kind=='appointments' && %w[leadership memberships].include?(group))
+        raise "#{label}: invalid cv_group for #{kind}"
+      end
+      items.each do |item|
+        case kind
+        when 'list','venues'
+          raise "#{label}: expected text, quote entries containing a colon" unless item.is_a?(String) && !item.strip.empty?
+        when 'appointments'
+          %w[role organisation start].each { |field| item.fetch(field) }
+          appointments << item
+        when 'conferences'
+          item.fetch('name')
+          roles=item.fetch('roles')
+          raise "#{label}: supply at least one conference role" unless roles.is_a?(Array) && roles.any?
+          roles.each do |role|
+            role.fetch('role')
+            years=role.fetch('years')
+            unless years.is_a?(Array) && years.any? && years.all? { |yr| yr.to_s.match?(/\A[0-9]{4}\z/) }
+              raise "#{label}: years must be a list of four-digit years"
+            end
+            role['period']=years.map(&:to_i).uniq.sort.slice_when { |x,y| y!=x+1 }.map { |range| [range.first,range.last].uniq.join('–') }.join(', ')
+          end
+        end
+      end
+      true
+    end
+    [p['appointments'],p['leadership'],appointments,data['teaching'],*data['supervisions'].values].each do |rows|
       rows.each { |r| r['period']=period(r) }
     end
     data['teaching_groups']=['Current teaching','Previous teaching'].map do |title|

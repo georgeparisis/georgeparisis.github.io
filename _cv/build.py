@@ -142,25 +142,35 @@ for group in data['teaching_groups']:
                 for line in notes:run(p,'\n'+line,size=9.5)
                 if not notes and m.get('description'):run(p,' '+m['description'].rstrip('.')+'.')
 para(dates('\n'.join(history['student_projects']))).alignment=0
-service=data['service']
-title('Leadership and University Service')
-roles=profile['leadership']+service['university']
+sections=[section for section in data['service_sections'] if section.get('cv',True)]
+def grouped(name):
+    return [item for section in sections if section.get('cv_group')==name for item in section['items']]
 def appointment(x):row(x['period'],x.get('role',x.get('title'))+', '+x['organisation']+'.')
+title('Leadership and University Service')
+roles=profile['leadership']+grouped('leadership')
 for x in sorted(roles,key=lambda x:x["period"],reverse=True):appointment(x)
 title('Memberships, Networks and Professional Service',True)
 para(history['membership'])
-for x in service['advisory']:appointment(x)
-para('Grant reviewing',sub=True)
-for item in service['grants']:para(item+'.')
-para('Conference service',sub=True)
-for c in service['conferences']:
-    row(c['name'],'. '.join(x['role']+' · '+x['period'] for x in c['roles'])+'.')
-para('Journal and magazine reviewing',sub=True)
-journals=service['journals']
-if journals:para((', '.join(journals[:-1])+' and ' if len(journals)>1 else '')+journals[-1]+'.')
+for x in grouped('memberships'):appointment(x)
+honours=[]
+for section in sections:
+    if section.get('cv_group'):
+        continue
+    para(section['heading'],sub=True)
+    items=section['items']
+    kind=section['type']
+    if kind=='list':
+        for item in items:para(item.rstrip('.')+'.')
+    elif kind=='appointments':
+        for item in items:appointment(item)
+    elif kind=='venues':
+        para((', '.join(items[:-1])+' and ' if len(items)>1 else '')+items[-1].rstrip('.')+'.')
+    elif kind=='conferences':
+        for c in items:
+            row(c['name'],'. '.join(x['role']+' · '+x['period'] for x in c['roles'])+'.')
+            if c.get('honour'):honours.append(c['name']+' '+c['honour']+'.')
 title('Prizes, Awards and Other Honours')
-for c in service['conferences']:
-    if c.get('honour'):para(c['name']+' '+c['honour']+'.')
+for honour in honours:para(honour)
 for s in history['awards']:para(s)
 assert len(roles)>0 and len(projects)>0
 doc.save(root/'George-Parisis-CV.docx')

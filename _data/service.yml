@@ -1,76 +1,81 @@
-# List individual years for each conference role. Consecutive years are grouped automatically.
-grants:
-- Member of the EPSRC College of Peer Reviewers
-- Member of the UKRI Talent Peer Review College
-- Expert reviewer for the Royal Society
-conferences:
-- name: IEEE ICDCS
-  roles:
-  - role: Technical programme committee member
-    years:
-    - 2027
-- name: IEEE INFOCOM
-  roles:
-  - role: Technical programme committee member
-    years:
-    - 2019
-    - 2020
-    - 2021
-    - 2022
-    - 2023
-    - 2024
-    - 2025
-    - 2026
-  honour: Distinguished Reviewer, 2019–2025
-- name: IEEE/IFIP International Workshop on Analytics for Network and Service Management (AnNet)
-  roles:
-  - role: Technical programme co-chair
-    years:
-    - 2023
-  - role: Technical programme committee member
-    years:
-    - 2019
-    - 2023
-- name: IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks (WoWMoM)
-  roles:
-  - role: Technical programme committee member
-    years:
-    - 2018
-    - 2021
-- name: 16th Mathematics of Networks meeting
-  roles:
-  - role: Local chair and organiser, University of Sussex
-    years:
-    - 2017
-  url: https://monmeetings.org/meeting16/
-journals:
-- IEEE Transactions on Networking
-- IEEE Transactions on Network and Service Management
-- IEEE Network
-- IEEE Journal on Selected Areas in Communications
-- IEEE Communications Magazine
-- ACM Transactions on Modeling and Computer Simulation
-- Computer Networks
-- Computer Communications
-advisory:
-- role: Member of the External Academic Board
-  organisation: Department of Informatics, Athens University of Economics and Business
-  start: 2025
-  end: null
-- role: Member of the Expert Working Group on Network Management
-  organisation: UK Telecoms Innovation Network (UKTIN)
-  start: 2023
-  end: 2025
-university:
-- role: Steering group member, Sussex Web State Project
-  organisation: University of Sussex
-  start: 2024
-  end: null
-- role: Steering group member, Sussex Cybersecurity Programme
-  organisation: University of Sussex
-  start: 2020
-  end: 2024
-- role: Academic misconduct investigator
-  organisation: School of Engineering and Informatics, University of Sussex
-  start: 2014
-  end: 2021
+# Each block is one section. Move the entire block to change its position.
+# Use list, venues, conferences or appointments. Empty sections are hidden.
+# Add cv: false under type to omit a whole section from the CV.
+# cv_group is optional for appointments. Omit it to use a separate CV heading.
+# Use end: null for an ongoing role. List conference years individually.
+- heading: Grant reviewing
+  type: list
+  items:
+  - Member of the EPSRC College of Peer Reviewers
+  - Member of the UKRI Talent Peer Review College
+  - Expert reviewer for the Royal Society
+
+- heading: Conference service
+  type: conferences
+  items:
+  - name: IEEE ICDCS
+    roles:
+    - role: Technical programme committee member
+      years: [2027]
+  - name: IEEE INFOCOM
+    roles:
+    - role: Technical programme committee member
+      years: [2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026]
+    honour: Distinguished Reviewer, 2019–2025
+  - name: IEEE/IFIP International Workshop on Analytics for Network and Service Management (AnNet)
+    roles:
+    - role: Technical programme co-chair
+      years: [2023]
+    - role: Technical programme committee member
+      years: [2019, 2023]
+  - name: IEEE International Symposium on a World of Wireless, Mobile and Multimedia Networks (WoWMoM)
+    roles:
+    - role: Technical programme committee member
+      years: [2018, 2021]
+  - name: 16th Mathematics of Networks meeting
+    roles:
+    - role: Local chair and organiser, University of Sussex
+      years: [2017]
+    url: https://monmeetings.org/meeting16/
+
+- heading: Journal and magazine reviewing
+  type: venues
+  items:
+  - IEEE Transactions on Networking
+  - IEEE Transactions on Network and Service Management
+  - IEEE Network
+  - IEEE Journal on Selected Areas in Communications
+  - IEEE Communications Magazine
+  - ACM Transactions on Modeling and Computer Simulation
+  - Computer Networks
+  - Computer Communications
+
+- heading: Advisory roles
+  type: appointments
+  cv_group: memberships
+  items:
+  - role: Member of the External Academic Board
+    organisation: Department of Informatics, Athens University of Economics and Business
+    start: 2025
+    end: null
+  - role: Member of the Expert Working Group on Network Management
+    organisation: UK Telecoms Innovation Network (UKTIN)
+    start: 2023
+    end: 2025
+
+- heading: University service
+  type: appointments
+  cv_group: leadership
+  items:
+  - role: Steering group member, Sussex Web State Project
+    organisation: University of Sussex
+    start: 2024
+    end: null
+  - role: Steering group member, Sussex Cybersecurity Programme
+    organisation: University of Sussex
+    start: 2020
+    end: 2024
+  - role: Academic misconduct investigator
+    organisation: School of Engineering and Informatics, University of Sussex
+    start: 2014
+    end: 2021
