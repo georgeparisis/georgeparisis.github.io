@@ -27,6 +27,7 @@
     with OMNeT++.
 - id: motor-controllers
   group: lead
+  review_skip: [papers]
   title: Developing an Industry 4.0-ready system for real-time management and monitoring of motor controllers
   start: 2022-06
   end: 2024-06
