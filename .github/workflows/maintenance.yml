@@ -24,6 +24,8 @@ jobs:
         with:
           ruby-version: '3.2.9'
           bundler-cache: true
+      - name: Test link classifications offline
+        run: bundle exec ruby _checks/link_checker_test.rb
       - name: Install image and PDF tools
         run: |
           sudo apt-get update -qq
@@ -37,3 +39,11 @@ jobs:
       - name: Check external links
         if: github.event_name == 'schedule' || inputs.external
         run: bundle exec ruby _checks/external.rb
+      - name: Save weekly link report
+        if: github.event_name == 'schedule' || inputs.external
+        uses: actions/upload-artifact@v7
+        with:
+          name: weekly-external-links
+          path: weekly-links.md
+          if-no-files-found: error
+          retention-days: 60

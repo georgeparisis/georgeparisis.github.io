@@ -19,6 +19,8 @@ jobs:
         with:
           ruby-version: '3.2.9'
           bundler-cache: true
+      - name: Test link classifications offline
+        run: bundle exec ruby _checks/link_checker_test.rb
       - name: Review research records and resources
         run: bundle exec ruby _checks/review.rb
       - name: Save downloadable report
